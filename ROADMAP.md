@@ -19,7 +19,7 @@ flowchart TB
 ## Stage 1: Foundations (≈6 weeks)
 
 **Read:** [00-math](00-math/), [01-ml-foundations](01-ml-foundations/)
-**Build:** [`code/01_micrograd.py`](code/01_micrograd.py): a scalar autograd engine and a tiny MLP.
+**Build:** [`code/01_micrograd.py`](code/01_micrograd.py): a scalar autograd engine and a tiny MLP. Then [`code/09_conv_numpy.py`](code/09_conv_numpy.py) (convolutions) and [`code/10_vae_gan.py`](code/10_vae_gan.py) (generative models).
 
 **Checkpoint: you can**
 - [ ] Multiply matrices in your head by shape: know what `(B, T, C) @ (C, 4C)` produces
@@ -27,6 +27,8 @@ flowchart TB
 - [ ] Explain backprop as reverse-mode automatic differentiation on a computational graph
 - [ ] Explain why AdamW, warmup, residual connections and normalization exist
 - [ ] Explain why RNNs struggled with long sequences and what attention fixed
+- [ ] Compute a convolution's output size, parameter count and receptive field, and explain why weight sharing suits images
+- [ ] Derive the VAE's ELBO, explain the reparameterization trick, and explain why GANs can mode-collapse
 
 ## Stage 2: How models work (≈6 weeks)
 
@@ -99,7 +101,7 @@ Rate yourself 0–3 on each row (0 = never heard of it, 1 = can explain it, 2 = 
 | Area | Skill | Module |
 |------|-------|--------|
 | Math | Linear algebra, gradients, probability, entropy/KL | 00 |
-| Deep learning | Backprop, optimizers, normalization, initialization | 01 |
+| Deep learning | Backprop, optimizers, normalization, initialization, CNNs, VAEs/GANs | 01 |
 | Architecture | Attention, transformer block, RoPE, GQA/MLA, MoE, hybrid attention | 02 |
 | LLM behavior | Objective, sampling, scaling laws, ICL | 03 |
 | Model selection | Knowing the landscape, multimodal, embeddings | 04 |

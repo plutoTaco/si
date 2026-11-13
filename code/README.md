@@ -12,6 +12,8 @@ Small, readable implementations of the core ideas in this curriculum. Each scrip
 | [`06_rag_from_scratch.py`](06_rag_from_scratch.py) | BM25, a vector index, Reciprocal Rank Fusion, query rewriting, recall@k/MRR evaluation, a grounded prompt | [09](../09-rag/01-retrieval-fundamentals.md) | numpy |
 | [`07_agent_harness.py`](07_agent_harness.py) | An agent harness: loop, tool registry, sandbox, permissions, hooks/sensors, stop checks, compaction, sub-agents, tracing. Offline scripted mode or live Claude | [11](../11-harness-engineering/04-build-a-harness.md) | stdlib (`anthropic` for `--live`) |
 | [`08_guardrails.py`](08_guardrails.py) | Layered guardrails (input heuristics, spotlighting, action policy, output sanitization) evaluated on attack and benign cases | [12](../12-guardrails-and-safety/02-guardrail-architecture.md) | stdlib |
+| [`09_conv_numpy.py`](09_conv_numpy.py) | Convolution forward (loops and im2col) and backward with gradient checks, pooling, receptive fields, parameter and FLOP counts, an edge detector | [01](../01-ml-foundations/05-convolutional-networks.md) | numpy |
+| [`10_vae_gan.py`](10_vae_gan.py) | A VAE (ELBO, reparameterization) and a GAN (non-saturating loss) on the same data, measured for sharpness vs mode coverage | [01](../01-ml-foundations/06-generative-models.md) | torch |
 
 ## Setup
 
@@ -25,7 +27,7 @@ Activate it (`source .venv/bin/activate` on macOS/Linux, `.venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-`numpy` covers scripts 03, 05 and 06. `torch` is only for `04_mini_gpt.py` (CPU is fine). `anthropic` is only for `07_agent_harness.py --live`.
+`numpy` covers scripts 03, 05, 06 and 09. `torch` is only for `04_mini_gpt.py` and `10_vae_gan.py` (CPU is fine). `anthropic` is only for `07_agent_harness.py --live`.
 
 ## Run
 
@@ -38,6 +40,8 @@ python 05_sampling.py
 python 06_rag_from_scratch.py
 python 07_agent_harness.py
 python 08_guardrails.py
+python 09_conv_numpy.py
+python 10_vae_gan.py
 ```
 
 Typical results on a laptop CPU:
@@ -52,6 +56,8 @@ Typical results on a laptop CPU:
 | 06 | < 1 s | BM25 50%, vector 75%, hybrid 83%, hybrid + rewriting 100% recall@3 |
 | 07 | < 1 s | Deny rule blocks `.env`, sandbox blocks `../`, stop hook rejects early finish, compaction, sub-agent |
 | 08 | < 1 s | 7 of 8 attacks blocked, 0 false positives; the paraphrased injection gets past the input filter, by design |
+| 09 | < 1 s | Loops and im2col agree; gradients match finite differences; a depthwise separable conv is ~8× cheaper; edges detected |
+| 10 | ~30 s | The VAE covers all 8 modes with blurrier samples; the GAN is sharper but can drop modes (exact numbers vary by run) |
 
 ## Live mode for the harness
 

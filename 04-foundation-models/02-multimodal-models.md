@@ -104,7 +104,7 @@ flowchart LR
 ```
 
 Key developments:
-- **Latent diffusion** ([Rombach et al., 2021](https://arxiv.org/abs/2112.10752)): diffuse in a compressed VAE latent space, not pixels. This is the basis of Stable Diffusion.
+- **Latent diffusion** ([Rombach et al., 2021](https://arxiv.org/abs/2112.10752)): diffuse in a compressed VAE latent space, not pixels. This is the basis of Stable Diffusion. (VAEs, and the GAN losses used to train their decoders, are covered in [01-ml-foundations/06](../01-ml-foundations/06-generative-models.md).)
 - **Classifier-free guidance** ([Ho & Salimans, 2022](https://arxiv.org/abs/2207.12598)): mix conditional and unconditional predictions, $\hat\epsilon = \epsilon_\theta(\mathbf{x}_t,\varnothing) + w\,[\epsilon_\theta(\mathbf{x}_t,\mathbf{c}) - \epsilon_\theta(\mathbf{x}_t,\varnothing)]$, to trade diversity for prompt adherence.
 - **Diffusion Transformers (DiT)** ([Peebles & Xie, 2022](https://arxiv.org/abs/2212.09748)): replace the U-Net with a transformer over latent patches. This scales like LLMs and underlies most modern image and video models.
 - **Flow matching / rectified flow** ([Lipman et al., 2022](https://arxiv.org/abs/2210.02747); [Liu et al., 2022](https://arxiv.org/abs/2209.03003)): learn a velocity field that transports noise to data along (nearly) straight paths. Fewer sampling steps, simpler training. Used in Stable Diffusion 3 ([Esser et al., 2024](https://arxiv.org/abs/2403.03206)) and FLUX.

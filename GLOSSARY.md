@@ -13,11 +13,13 @@ Short definitions with a pointer to where each term is explained in depth.
 | **ANN (approximate nearest neighbor)** | Fast vector search that trades a little recall for speed (HNSW, IVF, PQ) | [09](09-rag/01-retrieval-fundamentals.md) |
 | **Arithmetic intensity** | FLOPs per byte moved; decides whether a workload is compute- or memory-bound | [02](02-transformers/05-transformer-arithmetic.md) |
 | **Attention** | Each token computes a weighted average of other tokens' values, weighted by query–key similarity | [02](02-transformers/03-attention.md) |
+| **Autoencoder** | Network that compresses input to a small code and reconstructs it | [01](01-ml-foundations/06-generative-models.md) |
 | **Base model** | A pretrained model before instruction tuning: a document completer | [03](03-llms/) |
 | **BM25** | Classic lexical ranking function based on term frequency and rarity | [09](09-rag/01-retrieval-fundamentals.md) |
 | **BPE** | Byte-Pair Encoding: subword tokenizer built by merging frequent pairs | [02](02-transformers/01-tokenization.md) |
 | **Bradley–Terry model** | $P(a \succ b) = \sigma(r_a - r_b)$; the basis of reward models, DPO and Elo ratings | [05](05-training/05-alignment-rlhf-dpo.md) |
 | **Chain-of-thought (CoT)** | Generating intermediate reasoning steps before the answer | [06](06-reasoning/01-prompting-for-reasoning.md) |
+| **CNN (convolutional neural network)** | Network of learned local filters slid across the input, sharing weights across positions | [01](01-ml-foundations/05-convolutional-networks.md) |
 | **Chinchilla scaling** | Compute-optimal training uses ≈ 20 tokens per parameter | [03](03-llms/03-scaling-laws.md) |
 | **Compaction** | Summarizing an agent's history to continue within the context window | [08](08-context-engineering/02-context-engineering.md), [11](11-harness-engineering/03-long-running-agents.md) |
 | **Constitutional AI** | Alignment using AI feedback guided by written principles | [05](05-training/05-alignment-rlhf-dpo.md) |
@@ -31,11 +33,13 @@ Short definitions with a pointer to where each term is explained in depth.
 | **Diffusion model** | Generative model that learns to reverse a gradual noising process | [04](04-foundation-models/02-multimodal-models.md) |
 | **Distillation** | Training a small model to imitate a larger one | [05](05-training/07-distillation-and-synthetic-data.md) |
 | **DPO** | Direct Preference Optimization: preference learning without a reward model or RL loop | [05](05-training/05-alignment-rlhf-dpo.md) |
+| **ELBO** | Evidence lower bound: reconstruction term minus KL to the prior; the VAE training objective | [01](01-ml-foundations/06-generative-models.md) |
 | **Embedding** | A vector representation of a token, text or image | [02](02-transformers/02-embeddings-and-positions.md), [04](04-foundation-models/03-embedding-models.md) |
 | **Eval** | A test: inputs plus grading logic that measures whether a system does what you want | [13](13-evaluation/) |
 | **FlashAttention** | Exact attention computed in on-chip tiles with an online softmax, avoiding the T×T matrix in memory | [07](07-inference/01-kv-cache-and-attention-kernels.md) |
 | **Foundation model** | A model trained on broad data at scale, adaptable to many tasks | [04](04-foundation-models/) |
 | **FSDP / ZeRO** | Sharding parameters, gradients and optimizer state across data-parallel GPUs | [05](05-training/03-distributed-training.md) |
+| **GAN** | Generative adversarial network: a generator trained to fool a discriminator that tells real from fake | [01](01-ml-foundations/06-generative-models.md) |
 | **Goodput** | Requests per second that meet their latency SLOs | [07](07-inference/) |
 | **GQA** | Grouped-query attention: groups of query heads share K/V heads to shrink the KV cache | [02](02-transformers/03-attention.md) |
 | **GRPO** | Group Relative Policy Optimization: RL with group-normalized rewards as advantages, no critic | [05](05-training/06-rl-for-reasoning.md) |
@@ -68,6 +72,8 @@ Short definitions with a pointer to where each term is explained in depth.
 | **RAG** | Retrieval-Augmented Generation: retrieve relevant information into the context before generating | [09](09-rag/) |
 | **ReAct** | Agent pattern interleaving reasoning, actions and observations | [10](10-agents/01-agent-patterns.md) |
 | **Reasoning model** | An LLM trained with RL to think at length before answering (System 2) | [06](06-reasoning/03-reasoning-models.md) |
+| **Receptive field** | The region of the input that can influence one unit of a CNN layer | [01](01-ml-foundations/05-convolutional-networks.md) |
+| **Reparameterization trick** | Writing a sample as $\mu + \sigma \odot \epsilon$ so gradients flow through $\mu$ and $\sigma$ | [01](01-ml-foundations/06-generative-models.md) |
 | **Residual stream** | The shared vector each transformer layer reads from and adds to | [02](02-transformers/04-the-transformer-block.md) |
 | **Reward hacking** | Exploiting flaws in the reward signal instead of solving the task | [05](05-training/05-alignment-rlhf-dpo.md), [12](12-guardrails-and-safety/04-alignment-and-interpretability.md) |
 | **RLHF** | Reinforcement Learning from Human Feedback (reward model + RL) | [05](05-training/05-alignment-rlhf-dpo.md) |
@@ -90,3 +96,5 @@ Short definitions with a pointer to where each term is explained in depth.
 | **Tool calling** | The model emits structured requests that the application executes | [08](08-context-engineering/03-structured-outputs-and-tool-calling.md) |
 | **Top-p (nucleus) sampling** | Sample from the smallest token set with cumulative probability ≥ p | [03](03-llms/02-decoding-and-sampling.md) |
 | **TTFT / TPOT** | Time to first token / time per output token | [07](07-inference/) |
+| **VAE** | Variational autoencoder: probabilistic autoencoder trained on the ELBO, with a latent space you can sample from | [01](01-ml-foundations/06-generative-models.md) |
+| **VQ-VAE** | VAE with a discrete codebook latent; turns images and audio into tokens | [01](01-ml-foundations/06-generative-models.md) |

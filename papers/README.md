@@ -17,6 +17,14 @@ An annotated list of the papers and posts that define modern AI engineering, gro
 | ⭐ | Rumelhart, Hinton & Williams, [Learning representations by back-propagating errors](https://www.nature.com/articles/323533a0) (1986) | Backpropagation |
 | ⭐ | Kingma & Ba, [Adam](https://arxiv.org/abs/1412.6980) (2014); Loshchilov & Hutter, [AdamW](https://arxiv.org/abs/1711.05101) (2017) | The optimizer behind every LLM |
 | ⭐ | He et al., [Deep Residual Learning (ResNet)](https://arxiv.org/abs/1512.03385) (2015) | Residual connections make depth trainable |
+| ⭐ | Krizhevsky et al., [ImageNet Classification with Deep CNNs (AlexNet)](https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html) (2012) | The start of the deep learning era |
+| ⭐ | Kingma & Welling, [Auto-Encoding Variational Bayes (VAE)](https://arxiv.org/abs/1312.6114) (2013) | ELBO and the reparameterization trick |
+| ⭐ | Goodfellow et al., [Generative Adversarial Networks](https://arxiv.org/abs/1406.2661) (2014) | Adversarial training |
+| | LeCun et al., [Gradient-Based Learning Applied to Document Recognition (LeNet)](http://yann.lecun.com/exdb/publis/pdf/lecun-98.pdf) (1998) | The original practical CNN |
+| | Simonyan & Zisserman, [VGG](https://arxiv.org/abs/1409.1556) (2014); Ronneberger et al., [U-Net](https://arxiv.org/abs/1505.04597) (2015) | Deep 3×3 stacks; encoder–decoder with skips |
+| | Liu et al., [A ConvNet for the 2020s (ConvNeXt)](https://arxiv.org/abs/2201.03545) (2022) | Modernized CNNs vs ViTs |
+| | van den Oord et al., [VQ-VAE](https://arxiv.org/abs/1711.00937) (2017) | Discrete latents; image and audio tokenizers |
+| | Arjovsky et al., [Wasserstein GAN](https://arxiv.org/abs/1701.07875) (2017); Karras et al., [StyleGAN](https://arxiv.org/abs/1812.04948) (2018) | Stabler GAN training; photorealism |
 | | Ba et al., [Layer Normalization](https://arxiv.org/abs/1607.06450) (2016); Zhang & Sennrich, [RMSNorm](https://arxiv.org/abs/1910.07467) (2019) | Normalization in transformers |
 | | Srivastava et al., [Dropout](https://jmlr.org/papers/v15/srivastava14a.html) (2014) | Regularization |
 | | Hochreiter & Schmidhuber, [LSTM](https://www.bioinf.jku.at/publications/older/2604.pdf) (1997) | Gated recurrence; ancestor of modern linear RNNs |

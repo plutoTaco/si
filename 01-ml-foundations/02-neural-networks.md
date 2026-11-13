@@ -96,7 +96,7 @@ An architecture encodes assumptions about the data:
 | Architecture | Inductive bias | Best for |
 |--------------|----------------|----------|
 | MLP | None (fully connected) | Tabular, small inputs |
-| CNN | Locality + translation equivariance (weight sharing over space) | Images (pre-ViT), audio |
+| CNN ([deep dive](05-convolutional-networks.md)) | Locality + translation equivariance (weight sharing over space) | Images (pre-ViT), audio |
 | RNN | Sequential processing, shared weights over time | Sequences (pre-transformer) |
 | Transformer | Almost none: all-to-all interaction, learned via attention | Everything, given enough data |
 | GNN | Permutation invariance over graph neighbors | Molecules, graphs |

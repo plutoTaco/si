@@ -38,7 +38,7 @@ flowchart LR
 | # | Module | What you will understand |
 |---|--------|--------------------------|
 | 00 | [Math Foundations](00-math/) | Linear algebra, calculus & autodiff, probability, information theory, optimization: exactly the parts deep learning uses |
-| 01 | [ML & Deep Learning Foundations](01-ml-foundations/) | Learning from data, neural networks, backprop, training deep nets, sequence models before transformers |
+| 01 | [ML & Deep Learning Foundations](01-ml-foundations/) | Learning from data, neural networks, backprop, training deep nets, sequence models before transformers, CNNs, autoencoders, VAEs and GANs |
 | 02 | [Transformers](02-transformers/) | Tokenization, embeddings, positional encoding (RoPE), attention math, the transformer block, parameter/FLOP/memory arithmetic, MoE, GQA/MLA, hybrid linear attention |
 | 03 | [Large Language Models](03-llms/) | How an LLM works end to end, the language-modeling objective, decoding & sampling, scaling laws, in-context learning |
 | 04 | [Foundation Models](04-foundation-models/) | The foundation-model paradigm, model landscape, multimodal models (ViT, CLIP, VLMs, diffusion), embedding models |
@@ -57,7 +57,7 @@ Supporting material:
 
 - [ROADMAP.md](ROADMAP.md): a staged learning path with checkpoints and a skills matrix
 - [papers/](papers/): an annotated reading list of the papers that define the field, ordered by priority
-- [code/](code/): from-scratch implementations (autograd, BPE tokenizer, attention, mini-GPT, sampling, RAG, agent harness, guardrails)
+- [code/](code/): from-scratch implementations (autograd, BPE tokenizer, attention, mini-GPT, sampling, RAG, agent harness, guardrails, convolutions, VAE vs GAN)
 - [projects/](projects/): capstone projects that tie modules together
 - [GLOSSARY.md](GLOSSARY.md): terms you will see everywhere
 
@@ -95,7 +95,7 @@ cd code
 python 01_micrograd.py
 ```
 
-Most scripts need only Python 3.10+ and NumPy. `04_mini_gpt.py` needs PyTorch. See [code/README.md](code/README.md).
+Most scripts need only Python 3.10+ and NumPy. `04_mini_gpt.py` and `10_vae_gan.py` need PyTorch. See [code/README.md](code/README.md).
 
 ## Core references used throughout
 
