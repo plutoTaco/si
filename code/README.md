@@ -1,0 +1,71 @@
+# Code: Build It to Understand It
+
+Small, readable implementations of the core ideas in this curriculum. Each script is self-contained, prints what it's doing, and includes checks (`assert`s) that verify the math or the behavior.
+
+| Script | Builds | Module | Needs |
+|--------|--------|--------|-------|
+| [`01_micrograd.py`](01_micrograd.py) | Reverse-mode autodiff (backprop) from scratch; gradient checks; an MLP trained with it | [00](../00-math/02-calculus-and-autodiff.md), [01](../01-ml-foundations/02-neural-networks.md) | stdlib |
+| [`02_bpe_tokenizer.py`](02_bpe_tokenizer.py) | Byte-level BPE tokenizer trained on this repo; lossless round-trip; shows why non-English text costs more tokens | [02](../02-transformers/01-tokenization.md) | stdlib |
+| [`03_attention_numpy.py`](03_attention_numpy.py) | Scaled dot-product attention, causal mask, the √d scaling, RoPE (relative-position check), GQA, RMSNorm, SwiGLU, a full block, and a KV cache that matches the full forward pass | [02](../02-transformers/03-attention.md) | numpy |
+| [`04_mini_gpt.py`](04_mini_gpt.py) | A modern GPT (RMSNorm, RoPE, causal attention, SwiGLU, tied embeddings) trained on this repo's text with AdamW, warmup + cosine, clipping; then sampling | [02](../02-transformers/04-the-transformer-block.md), [05](../05-training/02-pretraining.md) | torch |
+| [`05_sampling.py`](05_sampling.py) | Temperature, top-k, top-p, min-p, repetition penalty, entropy | [03](../03-llms/02-decoding-and-sampling.md) | numpy |
+| [`06_rag_from_scratch.py`](06_rag_from_scratch.py) | BM25, a vector index, Reciprocal Rank Fusion, query rewriting, recall@k/MRR evaluation, a grounded prompt | [09](../09-rag/01-retrieval-fundamentals.md) | numpy |
+| [`07_agent_harness.py`](07_agent_harness.py) | An agent harness: loop, tool registry, sandbox, permissions, hooks/sensors, stop checks, compaction, sub-agents, tracing. Offline scripted mode or live Claude | [11](../11-harness-engineering/04-build-a-harness.md) | stdlib (`anthropic` for `--live`) |
+| [`08_guardrails.py`](08_guardrails.py) | Layered guardrails (input heuristics, spotlighting, action policy, output sanitization) evaluated on attack and benign cases | [12](../12-guardrails-and-safety/02-guardrail-architecture.md) | stdlib |
+
+## Setup
+
+```bash
+python -m venv .venv
+```
+
+Activate it (`source .venv/bin/activate` on macOS/Linux, `.venv\Scripts\activate` on Windows), then:
+
+```bash
+pip install -r requirements.txt
+```
+
+`numpy` covers scripts 03, 05 and 06. `torch` is only for `04_mini_gpt.py` (CPU is fine). `anthropic` is only for `07_agent_harness.py --live`.
+
+## Run
+
+```bash
+python 01_micrograd.py
+python 02_bpe_tokenizer.py
+python 03_attention_numpy.py
+python 04_mini_gpt.py
+python 05_sampling.py
+python 06_rag_from_scratch.py
+python 07_agent_harness.py
+python 08_guardrails.py
+```
+
+Typical results on a laptop CPU:
+
+| Script | Takes | You should see |
+|--------|-------|----------------|
+| 01 | ~20 s | Autodiff matches finite differences; dL/dz = p − y; accuracy climbs to ~95% |
+| 02 | ~30 s | Merges like `in`, ` the`, `ing`; lossless round-trips; Hindi and emoji fall back to bytes |
+| 03 | < 1 s | Var(q·k) ≈ d, RoPE scores depend only on offset, KV-cache decode equals full forward |
+| 04 | a few min | Loss from ~4.8 (= ln 128) to ~1.6, then Markdown-flavored generated text |
+| 05 | < 1 s | Entropy rising with temperature; truncation removing the nonsense tail |
+| 06 | < 1 s | BM25 50%, vector 75%, hybrid 83%, hybrid + rewriting 100% recall@3 |
+| 07 | < 1 s | Deny rule blocks `.env`, sandbox blocks `../`, stop hook rejects early finish, compaction, sub-agent |
+| 08 | < 1 s | 7 of 8 attacks blocked, 0 false positives; the paraphrased injection gets past the input filter, by design |
+
+## Live mode for the harness
+
+```bash
+pip install anthropic
+python 07_agent_harness.py --live --interactive
+```
+
+Uses the Anthropic SDK's default credential resolution (`ANTHROPIC_API_KEY`, or a profile from `ant auth login`). The live backend uses `claude-opus-5-5` with automatic prompt caching and server-side refusal fallbacks enabled; see [11-harness-engineering/04](../11-harness-engineering/04-build-a-harness.md). Live runs cost API credits.
+
+## Exercises
+
+Each module's "Check yourself" section and [`11-harness-engineering/04`](../11-harness-engineering/04-build-a-harness.md#6-exercises) list extensions. Good next steps:
+1. Replace the character vocabulary in `04_mini_gpt.py` with the BPE tokenizer from `02`.
+2. Add a KV cache to `GPT.generate` and measure the speedup.
+3. Add a cross-encoder reranker (or an LLM reranker) to `06_rag_from_scratch.py` and measure MRR.
+4. Port `08_guardrails.py`'s action rail into `07_agent_harness.py`'s `PermissionPolicy`.

@@ -1,0 +1,3 @@
+numpy>=1.26
+torch>=2.3          # only for 04_mini_gpt.py
+anthropic>=2.8      # only for 07_agent_harness.py --live

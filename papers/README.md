@@ -1,0 +1,263 @@
+# The Reading List
+
+An annotated list of the papers and posts that define modern AI engineering, grouped by topic and ordered by priority.
+
+- ⭐ **Tier 1: must read.** Read the whole paper. You should be able to explain it to someone else.
+- **Tier 2: important.** Read the abstract, intro, key figures and conclusion; go deeper when you need it.
+- Links point to arXiv (or the official page). Each topic folder in this repo cites these in context.
+
+> How to read a paper efficiently: (1) title, abstract, figures, conclusion; (2) intro and method; (3) experiments, asking "what would make this result wrong?"; (4) reimplement the core idea in a notebook. Keep notes in your own words.
+
+---
+
+## 1. Foundations of deep learning
+
+| | Paper | Why it matters |
+|---|-------|----------------|
+| ⭐ | Rumelhart, Hinton & Williams, [Learning representations by back-propagating errors](https://www.nature.com/articles/323533a0) (1986) | Backpropagation |
+| ⭐ | Kingma & Ba, [Adam](https://arxiv.org/abs/1412.6980) (2014); Loshchilov & Hutter, [AdamW](https://arxiv.org/abs/1711.05101) (2017) | The optimizer behind every LLM |
+| ⭐ | He et al., [Deep Residual Learning (ResNet)](https://arxiv.org/abs/1512.03385) (2015) | Residual connections make depth trainable |
+| | Ba et al., [Layer Normalization](https://arxiv.org/abs/1607.06450) (2016); Zhang & Sennrich, [RMSNorm](https://arxiv.org/abs/1910.07467) (2019) | Normalization in transformers |
+| | Srivastava et al., [Dropout](https://jmlr.org/papers/v15/srivastava14a.html) (2014) | Regularization |
+| | Hochreiter & Schmidhuber, [LSTM](https://www.bioinf.jku.at/publications/older/2604.pdf) (1997) | Gated recurrence; ancestor of modern linear RNNs |
+| | Mikolov et al., [word2vec](https://arxiv.org/abs/1301.3781) (2013) | Learned word embeddings |
+| | Sutton, [The Bitter Lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) (2019) | The philosophy behind scaling |
+
+## 2. Attention and transformers
+
+| | Paper | Why it matters |
+|---|-------|----------------|
+| ⭐ | Bahdanau et al., [Neural MT by Jointly Learning to Align and Translate](https://arxiv.org/abs/1409.0473) (2014) | The invention of attention |
+| ⭐ | Vaswani et al., [Attention Is All You Need](https://arxiv.org/abs/1706.03762) (2017) | The transformer |
+| ⭐ | Radford et al., [GPT-2](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf) (2019) | Decoder-only LMs as multitask learners |
+| ⭐ | Su et al., [RoFormer (RoPE)](https://arxiv.org/abs/2104.09864) (2021) | The standard positional encoding |
+| ⭐ | Elhage et al., [A Mathematical Framework for Transformer Circuits](https://transformer-circuits.pub/2021/framework/index.html) (2021) | The residual-stream mental model |
+| | Devlin et al., [BERT](https://arxiv.org/abs/1810.04805) (2018) | Encoder-only pretraining |
+| | Raffel et al., [T5](https://arxiv.org/abs/1910.10683) (2019) | Text-to-text, systematic ablations |
+| | Shazeer, [GLU Variants Improve Transformer (SwiGLU)](https://arxiv.org/abs/2002.05202) (2020) | The modern FFN |
+| | Xiong et al., [Pre-LN Transformer](https://arxiv.org/abs/2002.04745) (2020) | Why pre-norm trains stably |
+| | Shazeer, [MQA](https://arxiv.org/abs/1911.02150) (2019); Ainslie et al., [GQA](https://arxiv.org/abs/2305.13245) (2023) | KV-cache-efficient attention |
+| | Press et al., [ALiBi](https://arxiv.org/abs/2108.12409) (2021); Peng et al., [YaRN](https://arxiv.org/abs/2309.00071) (2023) | Length extrapolation and context extension |
+| | Sennrich et al., [BPE for NMT](https://arxiv.org/abs/1508.07909) (2015) | Subword tokenization |
+
+## 3. Architecture frontiers: MoE, linear attention, hybrids
+
+| | Paper | Why it matters |
+|---|-------|----------------|
+| ⭐ | DeepSeek-AI, [DeepSeek-V3](https://arxiv.org/abs/2412.19437) (2024) | MLA, fine-grained MoE, aux-loss-free balancing, FP8, MTP at scale |
+| ⭐ | Gu & Dao, [Mamba](https://arxiv.org/abs/2312.00752) (2023) | Selective state-space models |
+| | Shazeer et al., [Outrageously Large Neural Networks (MoE)](https://arxiv.org/abs/1701.06538) (2017); Fedus et al., [Switch Transformer](https://arxiv.org/abs/2101.03961) (2021) | Sparse experts |
+| | Jiang et al., [Mixtral of Experts](https://arxiv.org/abs/2401.04088) (2024); Dai et al., [DeepSeekMoE](https://arxiv.org/abs/2401.06066) (2024) | Open MoE recipes |
+| | DeepSeek-AI, [DeepSeek-V2 (MLA)](https://arxiv.org/abs/2405.04434) (2024) | Multi-head latent attention |
+| | Katharopoulos et al., [Transformers are RNNs (linear attention)](https://arxiv.org/abs/2006.16236) (2020) | Linear attention as recurrence |
+| | Dao & Gu, [Mamba-2 / State Space Duality](https://arxiv.org/abs/2405.21060) (2024) | SSMs ≈ linear attention |
+| | Yang et al., [Gated Delta Networks](https://arxiv.org/abs/2412.06464) (2024) | The linear layer in Qwen3-Next-style hybrids |
+| | Kimi Team, [Kimi Linear](https://arxiv.org/abs/2510.26692) (2025) | Hybrid linear attention at scale |
+| | Yuan et al., [Native Sparse Attention](https://arxiv.org/abs/2502.11089) (2025) | Trainable sparse attention |
+| | Lieber et al., [Jamba](https://arxiv.org/abs/2403.19887) (2024) | Early SSM–attention–MoE hybrid |
+
+## 4. LLMs, scaling and emergence
+
+| | Paper | Why it matters |
+|---|-------|----------------|
+| ⭐ | Brown et al., [GPT-3: Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165) (2020) | In-context learning from scale |
+| ⭐ | Kaplan et al., [Scaling Laws for Neural LMs](https://arxiv.org/abs/2001.08361) (2020) | Power laws in N, D, C |
+| ⭐ | Hoffmann et al., [Chinchilla](https://arxiv.org/abs/2203.15556) (2022) | Compute-optimal ≈ 20 tokens/param |
+| ⭐ | Grattafiori et al., [The Llama 3 Herd of Models](https://arxiv.org/abs/2407.21783) (2024) | The most detailed open account of a frontier-class pipeline |
+| | Olsson et al., [In-context Learning and Induction Heads](https://arxiv.org/abs/2209.11895) (2022) | A mechanism for ICL |
+| | Wei et al., [Emergent Abilities](https://arxiv.org/abs/2206.07682) (2022); Schaeffer et al., [Mirage?](https://arxiv.org/abs/2304.15004) (2023) | The emergence debate |
+| | Sardana et al., [Beyond Chinchilla-Optimal](https://arxiv.org/abs/2401.00448) (2023) | Why models are over-trained for inference |
+| | Muennighoff et al., [Scaling Data-Constrained LMs](https://arxiv.org/abs/2305.16264) (2023) | The data wall |
+| | Delétang et al., [Language Modeling Is Compression](https://arxiv.org/abs/2309.10668) (2023) | Prediction = compression |
+| | Holtzman et al., [Neural Text Degeneration (nucleus sampling)](https://arxiv.org/abs/1904.09751) (2019) | Decoding |
+| | Kalai et al., [Why Language Models Hallucinate](https://arxiv.org/abs/2509.04664) (2025) | Hallucination from training and eval incentives |
+
+## 5. Foundation models and multimodality
+
+| | Paper | Why it matters |
+|---|-------|----------------|
+| ⭐ | Bommasani et al., [On the Opportunities and Risks of Foundation Models](https://arxiv.org/abs/2108.07258) (2021) | Defines the paradigm |
+| ⭐ | Dosovitskiy et al., [ViT](https://arxiv.org/abs/2010.11929) (2020) | Images as tokens |
+| ⭐ | Radford et al., [CLIP](https://arxiv.org/abs/2103.00020) (2021) | Contrastive image–text alignment |
+| | Liu et al., [LLaVA](https://arxiv.org/abs/2304.08485) (2023); Alayrac et al., [Flamingo](https://arxiv.org/abs/2204.14198) (2022) | Vision-language models |
+| | Ho et al., [DDPM](https://arxiv.org/abs/2006.11239) (2020); Rombach et al., [Latent Diffusion](https://arxiv.org/abs/2112.10752) (2021) | Diffusion image generation |
+| | Peebles & Xie, [DiT](https://arxiv.org/abs/2212.09748) (2022); Lipman et al., [Flow Matching](https://arxiv.org/abs/2210.02747) (2022) | Modern image/video generators |
+| | Radford et al., [Whisper](https://arxiv.org/abs/2212.04356) (2022) | Speech recognition at scale |
+| | Reimers & Gurevych, [Sentence-BERT](https://arxiv.org/abs/1908.10084) (2019); Kusupati et al., [Matryoshka](https://arxiv.org/abs/2205.13147) (2022) | Embedding models |
+
+## 6. Training: data, systems, fine-tuning
+
+| | Paper | Why it matters |
+|---|-------|----------------|
+| ⭐ | Penedo et al., [FineWeb](https://arxiv.org/abs/2406.17557) (2024) | Web data curation at scale |
+| ⭐ | Rajbhandari et al., [ZeRO](https://arxiv.org/abs/1910.02054) (2019) | Sharded data parallelism (FSDP) |
+| ⭐ | Hu et al., [LoRA](https://arxiv.org/abs/2106.09685) (2021); Dettmers et al., [QLoRA](https://arxiv.org/abs/2305.14314) (2023) | Parameter-efficient fine-tuning |
+| | Li et al., [DCLM](https://arxiv.org/abs/2406.11794) (2024); Lee et al., [Deduplication](https://arxiv.org/abs/2107.06499) (2021) | Data quality |
+| | Shoeybi et al., [Megatron-LM](https://arxiv.org/abs/1909.08053) (2019); Narayanan et al., [3D parallelism](https://arxiv.org/abs/2104.04473) (2021) | Tensor and pipeline parallelism |
+| | Micikevicius et al., [Mixed Precision Training](https://arxiv.org/abs/1710.03740) (2017) | BF16/FP16 training |
+| | Liu et al., [Ring Attention](https://arxiv.org/abs/2310.01889) (2023) | Million-token training |
+| | Yang et al., [µP / Tensor Programs V](https://arxiv.org/abs/2203.03466) (2022); Liu et al., [Muon is Scalable](https://arxiv.org/abs/2502.16982) (2025) | Hyperparameter transfer; new optimizers |
+| | Zhou et al., [LIMA](https://arxiv.org/abs/2305.11206) (2023) | Quality over quantity in SFT |
+| | Hinton et al., [Distillation](https://arxiv.org/abs/1503.02531) (2015); Agarwal et al., [On-Policy Distillation (GKD)](https://arxiv.org/abs/2306.13649) (2023) | Distillation |
+| | Shumailov et al., [Model Collapse](https://www.nature.com/articles/s41586-024-07566-y) (2024) | Risks of synthetic data |
+
+## 7. Alignment and post-training
+
+| | Paper | Why it matters |
+|---|-------|----------------|
+| ⭐ | Ouyang et al., [InstructGPT](https://arxiv.org/abs/2203.02155) (2022) | The RLHF recipe behind ChatGPT |
+| ⭐ | Rafailov et al., [DPO](https://arxiv.org/abs/2305.18290) (2023) | Preference optimization without RL |
+| ⭐ | Bai et al., [Constitutional AI](https://arxiv.org/abs/2212.08073) (2022) | RLAIF and principle-based training |
+| | Christiano et al., [Deep RL from Human Preferences](https://arxiv.org/abs/1706.03741) (2017) | Origin of RLHF |
+| | Schulman et al., [PPO](https://arxiv.org/abs/1707.06347) (2017) | The RL algorithm in classic RLHF |
+| | Bai et al., [Helpful and Harmless Assistant](https://arxiv.org/abs/2204.05862) (2022) | HH training at scale |
+| | Gao et al., [Reward Model Overoptimization](https://arxiv.org/abs/2210.10760) (2022) | Goodhart's law, measured |
+| | Lambert et al., [Tülu 3](https://arxiv.org/abs/2411.15124) (2024) | Fully open post-training; RLVR |
+| | Guan et al., [Deliberative Alignment](https://arxiv.org/abs/2412.16339) (2024) | Reasoning over safety specs |
+| | Casper et al., [Open Problems of RLHF](https://arxiv.org/abs/2307.15217) (2023) | Limitations |
+
+## 8. Reasoning and test-time compute (System 1 → System 2)
+
+| | Paper | Why it matters |
+|---|-------|----------------|
+| ⭐ | Wei et al., [Chain-of-Thought Prompting](https://arxiv.org/abs/2201.11903) (2022) | Reasoning by generating steps |
+| ⭐ | Wang et al., [Self-Consistency](https://arxiv.org/abs/2203.11171) (2022) | Parallel test-time compute |
+| ⭐ | Lightman et al., [Let's Verify Step by Step](https://arxiv.org/abs/2305.20050) (2023) | Process supervision |
+| ⭐ | Snell et al., [Scaling Test-Time Compute Optimally](https://arxiv.org/abs/2408.03314) (2024) | Inference compute vs parameters |
+| ⭐ | DeepSeek-AI, [DeepSeek-R1](https://arxiv.org/abs/2501.12948) (2025) | Open reasoning-model recipe via RL |
+| ⭐ | Shao et al., [DeepSeekMath (GRPO)](https://arxiv.org/abs/2402.03300) (2024) | The RL algorithm behind open reasoning models |
+| ⭐ | Li et al., [From System 1 to System 2: A Survey of Reasoning LLMs](https://arxiv.org/abs/2502.17419) (2025) | The landscape, framed as fast vs slow thinking |
+| | OpenAI, [Learning to Reason with LLMs](https://openai.com/index/learning-to-reason-with-llms/) (2024) | o1 and RL scaling |
+| | Kojima et al., [Zero-Shot Reasoners](https://arxiv.org/abs/2205.11916) (2022) | "Let's think step by step" |
+| | Yao et al., [Tree of Thoughts](https://arxiv.org/abs/2305.10601) (2023) | Search over thoughts |
+| | Zelikman et al., [STaR](https://arxiv.org/abs/2203.14465) (2022) | Bootstrapping reasoning |
+| | Brown et al., [Large Language Monkeys](https://arxiv.org/abs/2407.21787) (2024) | Repeated sampling scales coverage |
+| | Muennighoff et al., [s1](https://arxiv.org/abs/2501.19393) (2025) | Budget forcing |
+| | Yu et al., [DAPO](https://arxiv.org/abs/2503.14476) (2025); Liu et al., [Dr. GRPO](https://arxiv.org/abs/2503.20783) (2025) | Fixes to GRPO |
+| | Yue et al., [Does RL Really Incentivize Reasoning Beyond the Base Model?](https://arxiv.org/abs/2504.13837) (2025) | The capability-vs-elicitation debate |
+| | Merrill & Sabharwal, [Expressive Power of Transformers with CoT](https://arxiv.org/abs/2310.07923) (2023) | Why CoT adds computational power |
+| | Chen et al., [Reasoning Models Don't Always Say What They Think](https://arxiv.org/abs/2505.05410) (2025) | CoT faithfulness |
+| | Korbak et al., [CoT Monitorability](https://arxiv.org/abs/2507.11473) (2025) | CoT as a safety opportunity |
+| | Bjorck et al. (NVIDIA), [GR00T N1](https://arxiv.org/abs/2503.14734) (2025) | Dual-system (System 1 / System 2) robot foundation model |
+
+## 9. Inference and serving
+
+| | Paper | Why it matters |
+|---|-------|----------------|
+| ⭐ | Dao et al., [FlashAttention](https://arxiv.org/abs/2205.14135) (2022) | IO-aware exact attention |
+| ⭐ | Kwon et al., [PagedAttention / vLLM](https://arxiv.org/abs/2309.06180) (2023) | KV-cache memory management |
+| ⭐ | Leviathan et al., [Speculative Decoding](https://arxiv.org/abs/2211.17192) (2022) | Lossless faster decoding |
+| | Pope et al., [Efficiently Scaling Transformer Inference](https://arxiv.org/abs/2211.05102) (2022) | Inference systems analysis |
+| | Yu et al., [Orca](https://www.usenix.org/conference/osdi22/presentation/yu) (OSDI 2022) | Continuous batching |
+| | Zheng et al., [SGLang / RadixAttention](https://arxiv.org/abs/2312.07104) (2023) | Prefix caching |
+| | Zhong et al., [DistServe](https://arxiv.org/abs/2401.09670) (2024) | Prefill/decode disaggregation |
+| | Frantar et al., [GPTQ](https://arxiv.org/abs/2210.17323) (2022); Lin et al., [AWQ](https://arxiv.org/abs/2306.00978) (2023) | Weight quantization |
+| | Dettmers et al., [LLM.int8()](https://arxiv.org/abs/2208.07339) (2022); Xiao et al., [SmoothQuant](https://arxiv.org/abs/2211.10438) (2022) | Outliers and activation quantization |
+| | Li et al., [EAGLE](https://arxiv.org/abs/2401.15077) (2024) | Feature-level speculative drafting |
+
+## 10. RAG and retrieval
+
+| | Paper | Why it matters |
+|---|-------|----------------|
+| ⭐ | Lewis et al., [Retrieval-Augmented Generation](https://arxiv.org/abs/2005.11401) (2020) | Defines RAG |
+| ⭐ | Karpukhin et al., [Dense Passage Retrieval](https://arxiv.org/abs/2004.04906) (2020) | Dense retrieval |
+| ⭐ | Anthropic, [Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval) (2024) | Practical chunk contextualization |
+| ⭐ | Liu et al., [Lost in the Middle](https://arxiv.org/abs/2307.03172) (2023) | How models use long contexts |
+| | Malkov & Yashunin, [HNSW](https://arxiv.org/abs/1603.09320) (2016) | The ANN index behind most vector DBs |
+| | Khattab & Zaharia, [ColBERT](https://arxiv.org/abs/2004.12832) (2020) | Late interaction retrieval |
+| | Gao et al., [RAG Survey](https://arxiv.org/abs/2312.10997) (2023) | Taxonomy of RAG techniques |
+| | Asai et al., [Self-RAG](https://arxiv.org/abs/2310.11511) (2023); Yan et al., [CRAG](https://arxiv.org/abs/2401.15884) (2024) | Self-correcting retrieval |
+| | Edge et al., [GraphRAG](https://arxiv.org/abs/2404.16130) (2024) | Global questions over corpora |
+| | Gao et al., [HyDE](https://arxiv.org/abs/2212.10496) (2022) | Hypothetical-document query expansion |
+| | Barnett et al., [Seven Failure Points of RAG](https://arxiv.org/abs/2401.05856) (2024) | Error taxonomy |
+| | Es et al., [RAGAS](https://arxiv.org/abs/2309.15217) (2023) | RAG evaluation |
+| | Thakur et al., [BEIR](https://arxiv.org/abs/2104.08663) (2021); Muennighoff et al., [MTEB](https://arxiv.org/abs/2210.07316) (2022) | Retrieval and embedding benchmarks |
+
+## 11. Agents, tools and context engineering
+
+| | Paper / post | Why it matters |
+|---|-------|----------------|
+| ⭐ | Yao et al., [ReAct](https://arxiv.org/abs/2210.03629) (2022) | Reasoning + acting loop |
+| ⭐ | Anthropic, [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) (2024) | Workflows vs agents; the five patterns |
+| ⭐ | Anthropic, [Effective Context Engineering for AI Agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) (2025) | Context as a finite resource |
+| ⭐ | Yang et al., [SWE-agent: Agent-Computer Interfaces](https://arxiv.org/abs/2405.15793) (2024) | Interface design changes agent performance |
+| ⭐ | Anthropic, [How We Built Our Multi-Agent Research System](https://www.anthropic.com/engineering/multi-agent-research-system) (2025) | Orchestrator–workers in production |
+| | Schick et al., [Toolformer](https://arxiv.org/abs/2302.04761) (2023) | Self-taught tool use |
+| | Shinn et al., [Reflexion](https://arxiv.org/abs/2303.11366) (2023) | Verbal reinforcement |
+| | Wang et al., [CodeAct](https://arxiv.org/abs/2402.01030) (2024) | Code as the action space |
+| | Packer et al., [MemGPT](https://arxiv.org/abs/2310.08560) (2023); Park et al., [Generative Agents](https://arxiv.org/abs/2304.03442) (2023) | Agent memory |
+| | Sumers et al., [CoALA](https://arxiv.org/abs/2309.02427) (2023) | Cognitive architecture for language agents |
+| | Cemri et al., [Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/abs/2503.13657) (2025) | Multi-agent failure taxonomy |
+| | Cognition, [Don't Build Multi-Agents](https://cognition.ai/blog/dont-build-multi-agents) (2025) | The counterargument |
+| | Anthropic, [Writing Effective Tools for Agents](https://www.anthropic.com/engineering/writing-tools-for-agents) (2025) | Tool design |
+| | Chroma, [Context Rot](https://research.trychroma.com/context-rot) (2025) | Degradation with input length |
+| | [Model Context Protocol specification](https://modelcontextprotocol.io/specification/latest) | The tool/data integration standard |
+| | Kwa et al., [Measuring AI Ability to Complete Long Tasks](https://arxiv.org/abs/2503.14499) (METR, 2025) | Time-horizon metric |
+
+## 12. Harness engineering
+
+| | Post | Why it matters |
+|---|------|----------------|
+| ⭐ | OpenAI (Lopopolo), [Harness Engineering: Leveraging Codex in an Agent-First World](https://openai.com/index/harness-engineering/) (2026) | Engineering the environment instead of the code |
+| ⭐ | Böckeler, [Harness Engineering for Coding Agent Users](https://martinfowler.com/articles/harness-engineering.html) (martinfowler.com, 2026) | Guides and sensors; computational vs inferential |
+| ⭐ | Anthropic, [Effective Harnesses for Long-Running Agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) (2025) | Initializer + worker pattern, progress files |
+| | Böckeler, [Maintainability Sensors for Coding Agents](https://martinfowler.com/articles/sensors-for-coding-agents.html) (2026) | Where and when sensors run |
+| | Anthropic, [Claude Code Best Practices](https://www.anthropic.com/engineering/claude-code-best-practices) (2025) | Practical harness usage |
+| | HumanLayer, [12-Factor Agents](https://github.com/humanlayer/12-factor-agents) | Principles for production agents |
+
+## 13. Security, guardrails and safety
+
+| | Paper / resource | Why it matters |
+|---|-------|----------------|
+| ⭐ | Greshake et al., [Indirect Prompt Injection](https://arxiv.org/abs/2302.12173) (2023) | The core agent security threat |
+| ⭐ | OWASP, [Top 10 for LLM Apps (2025)](https://genai.owasp.org/llm-top-10/) and [for Agentic Apps (2026)](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) | Industry threat taxonomies |
+| ⭐ | Beurer-Kellner et al., [Design Patterns for Securing LLM Agents](https://arxiv.org/abs/2506.08837) (2025) | Architectural defenses |
+| ⭐ | Debenedetti et al., [CaMeL: Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813) (2025) | Capability-based agent security |
+| ⭐ | Amodei et al., [Concrete Problems in AI Safety](https://arxiv.org/abs/1606.06565) (2016) | The safety research agenda |
+| | Willison, [The Lethal Trifecta](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) (2025) | A rule of thumb for exfiltration risk |
+| | Wei et al., [Jailbroken](https://arxiv.org/abs/2307.02483) (2023); Zou et al., [GCG](https://arxiv.org/abs/2307.15043) (2023) | Why safety training fails |
+| | Nasr et al., [The Attacker Moves Second](https://arxiv.org/abs/2510.09023) (2025) | Adaptive attacks break published defenses |
+| | Wallace et al., [Instruction Hierarchy](https://arxiv.org/abs/2404.13208) (2024); Hines et al., [Spotlighting](https://arxiv.org/abs/2403.14720) (2024) | Model-level injection defenses |
+| | Inan et al., [Llama Guard](https://arxiv.org/abs/2312.06674) (2023); Sharma et al., [Constitutional Classifiers](https://arxiv.org/abs/2501.18837) (2025) | Safety classifiers |
+| | Hubinger et al., [Sleeper Agents](https://arxiv.org/abs/2401.05566) (2024); Greenblatt et al., [Alignment Faking](https://arxiv.org/abs/2412.14093) (2024) | Deception that survives training |
+| | Meinke et al., [In-context Scheming](https://arxiv.org/abs/2412.04984) (2024) | Scheming capability evals |
+| | Elhage et al., [Toy Models of Superposition](https://arxiv.org/abs/2209.10652) (2022); [Scaling Monosemanticity](https://transformer-circuits.pub/2024/scaling-monosemanticity/) (2024) | Mechanistic interpretability |
+| | Greenblatt et al., [AI Control](https://arxiv.org/abs/2312.06942) (2023); Burns et al., [Weak-to-Strong](https://arxiv.org/abs/2312.09390) (2023) | Oversight of strong models |
+
+## 14. Evaluation
+
+| | Paper / resource | Why it matters |
+|---|-------|----------------|
+| ⭐ | Zheng et al., [LLM-as-a-Judge (MT-Bench, Chatbot Arena)](https://arxiv.org/abs/2306.05685) (2023) | Judges and their biases |
+| ⭐ | Jimenez et al., [SWE-bench](https://arxiv.org/abs/2310.06770) (2023) | Real-world agent evaluation |
+| ⭐ | Hamel Husain & Shreya Shankar, [LLM Evals FAQ](https://hamel.dev/blog/posts/evals-faq/) | The practitioner's guide |
+| | Liang et al., [HELM](https://arxiv.org/abs/2211.09110) (2022) | Holistic evaluation |
+| | Miller, [Adding Error Bars to Evals](https://arxiv.org/abs/2411.00640) (2024) | Statistics for evals |
+| | Yao et al., [τ-bench](https://arxiv.org/abs/2406.12045) (2024) | Tool agents and pass^k |
+| | Rein et al., [GPQA](https://arxiv.org/abs/2311.12022) (2023); Phan et al., [Humanity's Last Exam](https://arxiv.org/abs/2501.14249) (2025) | Frontier knowledge benchmarks |
+| | Shankar et al., [Who Validates the Validators?](https://arxiv.org/abs/2404.12272) (2024) | Aligning judges with humans |
+| | Singh et al., [The Leaderboard Illusion](https://arxiv.org/abs/2504.20879) (2025) | Leaderboard pitfalls |
+| | Anthropic, [Demystifying Evals for AI Agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) (2026) | Agent eval practice |
+
+---
+
+## Books and courses
+
+| Resource | Covers |
+|----------|--------|
+| ⭐ Prince, [Understanding Deep Learning](https://udlbook.github.io/udlbook/) (2023, free) | Modern deep learning, rigorous and visual |
+| ⭐ Deisenroth et al., [Mathematics for Machine Learning](https://mml-book.github.io/) (free) | The math |
+| ⭐ Karpathy, [Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html) | Building micrograd → GPT |
+| ⭐ Chip Huyen, *AI Engineering* (O'Reilly, 2025) | Building applications on foundation models |
+| ⭐ Stanford [CS336: Language Modeling from Scratch](https://stanford-cs336.github.io/) | Building and training LMs end to end |
+| Google DeepMind, [How to Scale Your Model](https://jax-ml.github.io/scaling-book/) | Systems for training and inference |
+| Hugging Face, [The Ultra-Scale Playbook](https://huggingface.co/spaces/nanotron/ultrascale-playbook) | Distributed training |
+| Nathan Lambert, [RLHF Book](https://rlhfbook.com/) | Post-training |
+| Raschka, *Build a Large Language Model (From Scratch)* (2024) | Code-first LLMs |
+| Goodfellow et al., [Deep Learning](https://www.deeplearningbook.org/) (2016) | Classic reference |
+| Sutton & Barto, [Reinforcement Learning: An Introduction](http://incompleteideas.net/book/the-book-2nd.html) | RL foundations |
+| Jurafsky & Martin, [Speech and Language Processing](https://web.stanford.edu/~jurafsky/slp3/) | NLP foundations |
+
+## Blogs worth following
+
+[Lilian Weng](https://lilianweng.github.io/) · [Sebastian Raschka](https://magazine.sebastianraschka.com/) · [Simon Willison](https://simonwillison.net/) · [Jay Alammar](https://jalammar.github.io/) · [Chip Huyen](https://huyenchip.com/blog/) · [Hamel Husain](https://hamel.dev/) · [Eugene Yan](https://eugeneyan.com/) · [Nathan Lambert (Interconnects)](https://www.interconnects.ai/) · [Transformer Circuits](https://transformer-circuits.pub/) · [Anthropic Engineering](https://www.anthropic.com/engineering) · [OpenAI Research](https://openai.com/research/) · [Google DeepMind Blog](https://deepmind.google/discover/blog/) · [Epoch AI](https://epoch.ai/)
