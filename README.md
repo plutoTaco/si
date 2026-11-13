@@ -112,3 +112,7 @@ Most scripts need only Python 3.10+ and NumPy. `04_mini_gpt.py` needs PyTorch. S
 - OWASP, [Top 10 for LLM Applications 2025](https://genai.owasp.org/llm-top-10/) and [Top 10 for Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
 
 Full list: [papers/README.md](papers/README.md).
+
+## License
+
+[MIT](LICENSE). Linked papers, posts and external resources remain under their authors' own licenses.
