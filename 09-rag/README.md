@@ -61,10 +61,12 @@ flowchart LR
 2. [Building the Pipeline](02-building-the-pipeline.md): parsing, chunking, contextual retrieval, reranking, prompting for grounded answers, permissions, freshness
 3. [Advanced RAG](03-advanced-rag.md): query transformations, multi-hop, Self-RAG/CRAG, RAPTOR, GraphRAG, agentic search, multimodal RAG
 4. [Evaluating RAG](04-evaluating-rag.md): retrieval metrics, faithfulness, answer quality, failure taxonomy, building a golden set
+5. [Knowledge Graphs & Graph-Based Retrieval](05-knowledge-graphs.md): triples and ontologies, RDF vs property graphs, SPARQL and Cypher, building KGs with LLMs, entity resolution, text-to-Cypher, GraphRAG and hybrid graph+vector retrieval, KG embeddings (TransE), when a graph is worth it
 
 ## Hands-on
 
 - [`code/06_rag_from_scratch.py`](../code/06_rag_from_scratch.py): BM25 + vector search + RRF fusion + a grounded prompt, pure Python/NumPy
+- [`code/12_knowledge_graph.py`](../code/12_knowledge_graph.py): a triple store with pattern queries, multi-hop paths, entity resolution, LLM-ready context, and TransE link prediction
 
 ## Must-read papers & posts
 
@@ -76,3 +78,4 @@ flowchart LR
 - Edge et al., [From Local to Global: A GraphRAG Approach](https://arxiv.org/abs/2404.16130) (2024)
 - Barnett et al., [Seven Failure Points When Engineering a RAG System](https://arxiv.org/abs/2401.05856) (2024)
 - Es et al., [RAGAS: Automated Evaluation of RAG](https://arxiv.org/abs/2309.15217) (2023)
+- Hogan et al., [Knowledge Graphs](https://arxiv.org/abs/2003.02320) (2021) and Pan et al., [Unifying LLMs and Knowledge Graphs: A Roadmap](https://arxiv.org/abs/2306.08302) (2023)

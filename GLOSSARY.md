@@ -34,12 +34,15 @@ Short definitions with a pointer to where each term is explained in depth.
 | **Distillation** | Training a small model to imitate a larger one | [05](05-training/07-distillation-and-synthetic-data.md) |
 | **DPO** | Direct Preference Optimization: preference learning without a reward model or RL loop | [05](05-training/05-alignment-rlhf-dpo.md) |
 | **ELBO** | Evidence lower bound: reconstruction term minus KL to the prior; the VAE training objective | [01](01-ml-foundations/06-generative-models.md) |
+| **Entity resolution** | Deciding which names or records refer to the same real-world entity, and merging them under one ID | [09](09-rag/05-knowledge-graphs.md) |
 | **Embedding** | A vector representation of a token, text or image | [02](02-transformers/02-embeddings-and-positions.md), [04](04-foundation-models/03-embedding-models.md) |
 | **Eval** | A test: inputs plus grading logic that measures whether a system does what you want | [13](13-evaluation/) |
 | **FlashAttention** | Exact attention computed in on-chip tiles with an online softmax, avoiding the T×T matrix in memory | [07](07-inference/01-kv-cache-and-attention-kernels.md) |
 | **Foundation model** | A model trained on broad data at scale, adaptable to many tasks | [04](04-foundation-models/) |
 | **FSDP / ZeRO** | Sharding parameters, gradients and optimizer state across data-parallel GPUs | [05](05-training/03-distributed-training.md) |
 | **GAN** | Generative adversarial network: a generator trained to fool a discriminator that tells real from fake | [01](01-ml-foundations/06-generative-models.md) |
+| **GCN** | Graph convolutional network: each layer averages neighbor features (degree-normalized) and applies a shared linear map | [01](01-ml-foundations/07-graph-neural-networks.md) |
+| **GNN** | Graph neural network: learns on graphs by passing messages between connected nodes | [01](01-ml-foundations/07-graph-neural-networks.md) |
 | **Goodput** | Requests per second that meet their latency SLOs | [07](07-inference/) |
 | **GQA** | Grouped-query attention: groups of query heads share K/V heads to shrink the KV cache | [02](02-transformers/03-attention.md) |
 | **GRPO** | Group Relative Policy Optimization: RL with group-normalized rewards as advantages, no critic | [05](05-training/06-rl-for-reasoning.md) |
@@ -53,16 +56,21 @@ Short definitions with a pointer to where each term is explained in depth.
 | **In-context learning** | Learning a task from instructions or examples in the prompt, without weight updates | [03](03-llms/04-in-context-learning-and-emergence.md) |
 | **Induction head** | Attention circuit that copies what followed an earlier occurrence of the current token | [03](03-llms/04-in-context-learning-and-emergence.md) |
 | **Instruction hierarchy** | Training models to prioritize system > user > tool-output instructions | [12](12-guardrails-and-safety/02-guardrail-architecture.md) |
+| **Knowledge graph** | Entities connected by typed relations, stored as triples, queried by pattern matching (Cypher, SPARQL) | [09](09-rag/05-knowledge-graphs.md) |
 | **KL divergence** | Extra information cost of using distribution q instead of p; the RLHF regularizer | [00](00-math/04-information-theory.md) |
 | **KV cache** | Stored keys and values of previous tokens, reused at each decode step | [02](02-transformers/03-attention.md), [07](07-inference/01-kv-cache-and-attention-kernels.md) |
 | **Lethal trifecta** | Private data + untrusted content + external communication = exfiltration risk | [12](12-guardrails-and-safety/01-threat-model.md) |
+| **Link prediction** | Predicting missing edges in a graph (recommendations, knowledge-graph completion) | [01](01-ml-foundations/07-graph-neural-networks.md), [09](09-rag/05-knowledge-graphs.md) |
 | **Linear attention** | Attention with a kernel that allows a fixed-size recurrent state; O(T) cost | [02](02-transformers/06-architecture-variants.md) |
 | **LLM-as-judge** | Using an LLM to grade outputs against criteria | [13](13-evaluation/02-llm-as-judge.md) |
 | **LoRA / QLoRA** | Fine-tuning low-rank weight updates (on a 4-bit base for QLoRA) | [05](05-training/04-fine-tuning-and-peft.md) |
 | **MCP** | Model Context Protocol: open standard connecting AI applications to tools and data | [10](10-agents/02-tools-and-mcp.md) |
+| **Message passing** | GNN layer where each node aggregates messages from its neighbors and updates its state | [01](01-ml-foundations/07-graph-neural-networks.md) |
 | **MFU** | Model FLOPs Utilization: useful FLOP/s ÷ hardware peak | [02](02-transformers/05-transformer-arithmetic.md) |
 | **MLA** | Multi-head Latent Attention: caches a compressed latent instead of full K/V | [02](02-transformers/06-architecture-variants.md) |
 | **MoE** | Mixture-of-Experts: a router sends each token to a few of many expert FFNs | [02](02-transformers/06-architecture-variants.md) |
+| **Ontology** | The schema of a knowledge graph: entity types, relation types and constraints | [09](09-rag/05-knowledge-graphs.md) |
+| **Over-smoothing** | Node representations in a deep GNN converging to the same vector after repeated averaging | [01](01-ml-foundations/07-graph-neural-networks.md) |
 | **Perplexity** | $e^{\text{cross-entropy}}$: effective branching factor of the model's predictions | [00](00-math/04-information-theory.md) |
 | **Prefill** | Processing the prompt in one parallel pass to build the KV cache; compute-bound | [07](07-inference/) |
 | **Prefix (prompt) caching** | Reusing the KV cache of a repeated prompt prefix across requests | [07](07-inference/01-kv-cache-and-attention-kernels.md) |
@@ -92,9 +100,12 @@ Short definitions with a pointer to where each term is explained in depth.
 | **System 1 / System 2** | Fast, intuitive answering vs. slow, deliberate reasoning; in LLMs, direct answers vs. test-time thinking | [06](06-reasoning/) |
 | **Temperature** | Divides logits before softmax; lower is more deterministic | [03](03-llms/02-decoding-and-sampling.md) |
 | **Test-time compute** | Spending more inference computation (thinking, sampling, search) to improve answers | [06](06-reasoning/02-test-time-compute.md) |
+| **Text-to-Cypher / SPARQL** | An LLM translating a question into a graph query that an engine executes | [09](09-rag/05-knowledge-graphs.md) |
 | **Tokenizer** | Maps text to integer token IDs and back | [02](02-transformers/01-tokenization.md) |
 | **Tool calling** | The model emits structured requests that the application executes | [08](08-context-engineering/03-structured-outputs-and-tool-calling.md) |
 | **Top-p (nucleus) sampling** | Sample from the smallest token set with cumulative probability ≥ p | [03](03-llms/02-decoding-and-sampling.md) |
+| **TransE** | Knowledge-graph embedding where a relation is a translation: $\mathbf{h} + \mathbf{r} \approx \mathbf{t}$ | [09](09-rag/05-knowledge-graphs.md) |
+| **Triple** | The atomic fact of a knowledge graph: (head, relation, tail) | [09](09-rag/05-knowledge-graphs.md) |
 | **TTFT / TPOT** | Time to first token / time per output token | [07](07-inference/) |
 | **VAE** | Variational autoencoder: probabilistic autoencoder trained on the ELBO, with a latent space you can sample from | [01](01-ml-foundations/06-generative-models.md) |
 | **VQ-VAE** | VAE with a discrete codebook latent; turns images and audio into tokens | [01](01-ml-foundations/06-generative-models.md) |

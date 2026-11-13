@@ -19,7 +19,7 @@ flowchart TB
 ## Stage 1: Foundations (≈6 weeks)
 
 **Read:** [00-math](00-math/), [01-ml-foundations](01-ml-foundations/)
-**Build:** [`code/01_micrograd.py`](code/01_micrograd.py): a scalar autograd engine and a tiny MLP. Then [`code/09_conv_numpy.py`](code/09_conv_numpy.py) (convolutions) and [`code/10_vae_gan.py`](code/10_vae_gan.py) (generative models).
+**Build:** [`code/01_micrograd.py`](code/01_micrograd.py): a scalar autograd engine and a tiny MLP. Then [`code/09_conv_numpy.py`](code/09_conv_numpy.py) (convolutions), [`code/10_vae_gan.py`](code/10_vae_gan.py) (generative models) and [`code/11_gnn_numpy.py`](code/11_gnn_numpy.py) (graph neural networks).
 
 **Checkpoint: you can**
 - [ ] Multiply matrices in your head by shape: know what `(B, T, C) @ (C, 4C)` produces
@@ -29,6 +29,7 @@ flowchart TB
 - [ ] Explain why RNNs struggled with long sequences and what attention fixed
 - [ ] Compute a convolution's output size, parameter count and receptive field, and explain why weight sharing suits images
 - [ ] Derive the VAE's ELBO, explain the reparameterization trick, and explain why GANs can mode-collapse
+- [ ] Write the GCN update, explain message passing and permutation equivariance, and explain over-smoothing
 
 ## Stage 2: How models work (≈6 weeks)
 
@@ -71,12 +72,13 @@ flowchart TB
 ## Stage 5: Building systems (≈7 weeks)
 
 **Read:** [08-context-engineering](08-context-engineering/), [09-rag](09-rag/), [10-agents](10-agents/), [11-harness-engineering](11-harness-engineering/)
-**Build:** [`code/06_rag_from_scratch.py`](code/06_rag_from_scratch.py), [`code/07_agent_harness.py`](code/07_agent_harness.py)
+**Build:** [`code/06_rag_from_scratch.py`](code/06_rag_from_scratch.py), [`code/12_knowledge_graph.py`](code/12_knowledge_graph.py), [`code/07_agent_harness.py`](code/07_agent_harness.py)
 
 **Checkpoint: you can**
 - [ ] Explain context rot and the techniques for managing a finite context budget
 - [ ] Build a hybrid (BM25 + dense) retriever with reranking and measure recall@k
 - [ ] Explain when you need RAG, when long context is enough, and when an agent should search instead
+- [ ] Explain when a knowledge graph beats vector search, write a multi-hop Cypher query, and describe how to build a KG from text with LLMs
 - [ ] Pick the simplest agent pattern for a problem (chain, router, orchestrator, evaluator-optimizer, autonomous loop)
 - [ ] Design tools an agent can use well, and expose them over MCP
 - [ ] Build an agent harness with a tool registry, permission checks, hooks, compaction and subagents
@@ -101,7 +103,7 @@ Rate yourself 0–3 on each row (0 = never heard of it, 1 = can explain it, 2 = 
 | Area | Skill | Module |
 |------|-------|--------|
 | Math | Linear algebra, gradients, probability, entropy/KL | 00 |
-| Deep learning | Backprop, optimizers, normalization, initialization, CNNs, VAEs/GANs | 01 |
+| Deep learning | Backprop, optimizers, normalization, initialization, CNNs, VAEs/GANs, GNNs | 01 |
 | Architecture | Attention, transformer block, RoPE, GQA/MLA, MoE, hybrid attention | 02 |
 | LLM behavior | Objective, sampling, scaling laws, ICL | 03 |
 | Model selection | Knowing the landscape, multimodal, embeddings | 04 |
@@ -110,7 +112,7 @@ Rate yourself 0–3 on each row (0 = never heard of it, 1 = can explain it, 2 = 
 | Reasoning | CoT, test-time compute, reasoning models | 06 |
 | Inference | KV cache, kernels, quantization, speculative decoding, serving | 07 |
 | Context | Prompting, context engineering, structured outputs, tool calling | 08 |
-| Retrieval | Indexing, hybrid search, reranking, RAG evaluation | 09 |
+| Retrieval | Indexing, hybrid search, reranking, knowledge graphs, RAG evaluation | 09 |
 | Agents | Patterns, tools, MCP, memory, multi-agent | 10 |
 | Harnesses | Agent loop, permissions, hooks, guides/sensors, long-running agents | 11 |
 | Security | Threat modeling, prompt injection, guardrails, sandboxing | 12 |

@@ -99,7 +99,7 @@ An architecture encodes assumptions about the data:
 | CNN ([deep dive](05-convolutional-networks.md)) | Locality + translation equivariance (weight sharing over space) | Images (pre-ViT), audio |
 | RNN | Sequential processing, shared weights over time | Sequences (pre-transformer) |
 | Transformer | Almost none: all-to-all interaction, learned via attention | Everything, given enough data |
-| GNN | Permutation invariance over graph neighbors | Molecules, graphs |
+| GNN ([deep dive](07-graph-neural-networks.md)) | Permutation invariance over graph neighbors | Molecules, graphs |
 
 The transformer's weak inductive bias is why it needs lots of data, and why with lots of data it wins: it learns the right structure instead of having it imposed. This is one instance of Sutton's ["The Bitter Lesson"](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) (2019): general methods that scale with compute beat clever hand-engineering.
 

@@ -38,7 +38,7 @@ flowchart LR
 | # | Module | What you will understand |
 |---|--------|--------------------------|
 | 00 | [Math Foundations](00-math/) | Linear algebra, calculus & autodiff, probability, information theory, optimization: exactly the parts deep learning uses |
-| 01 | [ML & Deep Learning Foundations](01-ml-foundations/) | Learning from data, neural networks, backprop, training deep nets, sequence models before transformers, CNNs, autoencoders, VAEs and GANs |
+| 01 | [ML & Deep Learning Foundations](01-ml-foundations/) | Learning from data, neural networks, backprop, training deep nets, sequence models before transformers, CNNs, autoencoders, VAEs and GANs, graph neural networks |
 | 02 | [Transformers](02-transformers/) | Tokenization, embeddings, positional encoding (RoPE), attention math, the transformer block, parameter/FLOP/memory arithmetic, MoE, GQA/MLA, hybrid linear attention |
 | 03 | [Large Language Models](03-llms/) | How an LLM works end to end, the language-modeling objective, decoding & sampling, scaling laws, in-context learning |
 | 04 | [Foundation Models](04-foundation-models/) | The foundation-model paradigm, model landscape, multimodal models (ViT, CLIP, VLMs, diffusion), embedding models |
@@ -46,7 +46,7 @@ flowchart LR
 | 06 | [Reasoning: System 1 → System 2](06-reasoning/) | Fast vs slow thinking in models, chain-of-thought, test-time compute scaling, how reasoning models are built and where they fail |
 | 07 | [Inference & Serving](07-inference/) | Prefill vs decode, KV cache, FlashAttention, PagedAttention, quantization, speculative decoding, batching and disaggregated serving |
 | 08 | [Prompt & Context Engineering](08-context-engineering/) | Prompting that works, context as a scarce resource, context rot, compaction, structured outputs, tool calling |
-| 09 | [Retrieval-Augmented Generation](09-rag/) | Sparse/dense/hybrid retrieval, ANN indexes, chunking, contextual retrieval, reranking, GraphRAG, agentic RAG, RAG evaluation |
+| 09 | [Retrieval-Augmented Generation](09-rag/) | Sparse/dense/hybrid retrieval, ANN indexes, chunking, contextual retrieval, reranking, GraphRAG, agentic RAG, RAG evaluation, knowledge graphs |
 | 10 | [Agents](10-agents/) | Workflows vs agents, ReAct and agent patterns, tool design, MCP & A2A, memory, multi-agent systems |
 | 11 | [Harness Engineering](11-harness-engineering/) | Agent = Model + Harness: agent loop, tools, permissions, hooks, guides & sensors, compaction, subagents, long-running agents, building one from scratch |
 | 12 | [Guardrails & Safety](12-guardrails-and-safety/) | Threat models (OWASP LLM & Agentic Top 10), prompt injection, layered guardrail architecture, secure-by-design agents, alignment & interpretability |
@@ -57,7 +57,7 @@ Supporting material:
 
 - [ROADMAP.md](ROADMAP.md): a staged learning path with checkpoints and a skills matrix
 - [papers/](papers/): an annotated reading list of the papers that define the field, ordered by priority
-- [code/](code/): from-scratch implementations (autograd, BPE tokenizer, attention, mini-GPT, sampling, RAG, agent harness, guardrails, convolutions, VAE vs GAN)
+- [code/](code/): from-scratch implementations (autograd, BPE tokenizer, attention, mini-GPT, sampling, RAG, agent harness, guardrails, convolutions, VAE vs GAN, graph neural network, knowledge graph)
 - [projects/](projects/): capstone projects that tie modules together
 - [GLOSSARY.md](GLOSSARY.md): terms you will see everywhere
 

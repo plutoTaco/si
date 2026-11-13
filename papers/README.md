@@ -25,6 +25,11 @@ An annotated list of the papers and posts that define modern AI engineering, gro
 | | Liu et al., [A ConvNet for the 2020s (ConvNeXt)](https://arxiv.org/abs/2201.03545) (2022) | Modernized CNNs vs ViTs |
 | | van den Oord et al., [VQ-VAE](https://arxiv.org/abs/1711.00937) (2017) | Discrete latents; image and audio tokenizers |
 | | Arjovsky et al., [Wasserstein GAN](https://arxiv.org/abs/1701.07875) (2017); Karras et al., [StyleGAN](https://arxiv.org/abs/1812.04948) (2018) | Stabler GAN training; photorealism |
+| ⭐ | Kipf & Welling, [Graph Convolutional Networks](https://arxiv.org/abs/1609.02907) (2016) | The standard GNN baseline |
+| | Gilmer et al., [Neural Message Passing for Quantum Chemistry](https://arxiv.org/abs/1704.01212) (2017) | The message-passing framework |
+| | Hamilton et al., [GraphSAGE](https://arxiv.org/abs/1706.02216) (2017); Veličković et al., [Graph Attention Networks](https://arxiv.org/abs/1710.10903) (2017) | Inductive, scalable GNNs; attention over neighbors |
+| | Xu et al., [How Powerful are Graph Neural Networks? (GIN)](https://arxiv.org/abs/1810.00826) (2018) | Expressivity and the Weisfeiler–Lehman limit |
+| | Bronstein et al., [Geometric Deep Learning](https://arxiv.org/abs/2104.13478) (2021) | CNNs, GNNs and transformers as one family |
 | | Ba et al., [Layer Normalization](https://arxiv.org/abs/1607.06450) (2016); Zhang & Sennrich, [RMSNorm](https://arxiv.org/abs/1910.07467) (2019) | Normalization in transformers |
 | | Srivastava et al., [Dropout](https://jmlr.org/papers/v15/srivastava14a.html) (2014) | Regularization |
 | | Hochreiter & Schmidhuber, [LSTM](https://www.bioinf.jku.at/publications/older/2604.pdf) (1997) | Gated recurrence; ancestor of modern linear RNNs |
@@ -177,6 +182,10 @@ An annotated list of the papers and posts that define modern AI engineering, gro
 | | Asai et al., [Self-RAG](https://arxiv.org/abs/2310.11511) (2023); Yan et al., [CRAG](https://arxiv.org/abs/2401.15884) (2024) | Self-correcting retrieval |
 | | Edge et al., [GraphRAG](https://arxiv.org/abs/2404.16130) (2024) | Global questions over corpora |
 | | Gao et al., [HyDE](https://arxiv.org/abs/2212.10496) (2022) | Hypothetical-document query expansion |
+| ⭐ | Hogan et al., [Knowledge Graphs](https://arxiv.org/abs/2003.02320) (2021) | The comprehensive KG survey |
+| | Pan et al., [Unifying LLMs and Knowledge Graphs: A Roadmap](https://arxiv.org/abs/2306.08302) (2023) | How LLMs and KGs combine |
+| | Bordes et al., [TransE](https://papers.nips.cc/paper/2013/hash/1cecc7a77928ca8133fa24c4dd3a2d21-Abstract.html) (2013); Sun et al., [RotatE](https://arxiv.org/abs/1902.10197) (2019) | Knowledge-graph embeddings and link prediction |
+| | Peng et al., [Graph RAG Survey](https://arxiv.org/abs/2408.08921) (2024); Gutiérrez et al., [HippoRAG](https://arxiv.org/abs/2405.14831) (2024) | Graph-based retrieval for LLMs |
 | | Barnett et al., [Seven Failure Points of RAG](https://arxiv.org/abs/2401.05856) (2024) | Error taxonomy |
 | | Es et al., [RAGAS](https://arxiv.org/abs/2309.15217) (2023) | RAG evaluation |
 | | Thakur et al., [BEIR](https://arxiv.org/abs/2104.08663) (2021); Muennighoff et al., [MTEB](https://arxiv.org/abs/2210.07316) (2022) | Retrieval and embedding benchmarks |

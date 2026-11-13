@@ -51,7 +51,7 @@ flowchart LR
     KG --> LQ["Local query: start at matched<br/>entities, expand neighborhood"]
 ```
 
-Trade-offs: excellent for sensemaking over a corpus and for relationship-heavy domains; **expensive indexing** (many LLM calls) and harder to keep fresh. Lighter variants (LightRAG and others) reduce cost. Use it when your questions are genuinely about relationships or corpus-wide themes.
+Trade-offs: excellent for sensemaking over a corpus and for relationship-heavy domains; **expensive indexing** (many LLM calls) and harder to keep fresh. Lighter variants (LightRAG and others) reduce cost. Use it when your questions are genuinely about relationships or corpus-wide themes. Knowledge graphs in general (data models, query languages, construction, embeddings) are covered in [05-knowledge-graphs](05-knowledge-graphs.md).
 
 ## 6. Agentic RAG and agentic search
 

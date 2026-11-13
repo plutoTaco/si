@@ -42,7 +42,7 @@ flowchart TB
 - **File-based memory**: the agent reads and writes Markdown files (`NOTES.md`, a memory directory, project instruction files). Transparent, human-editable, version-controllable, works with any model. Widely used by coding agents.
 - **Vector memory**: embed memories and retrieve by similarity to the current context. Good for large, unstructured memory; retrieval errors are invisible.
 - **Structured profiles / key-value**: explicit fields (preferences, settings), easy to inspect and edit.
-- **Knowledge graphs**: entities and relations extracted from interactions (e.g., [Zep/Graphiti](https://arxiv.org/abs/2501.13956)), good for evolving facts with timestamps.
+- **Knowledge graphs**: entities and relations extracted from interactions (e.g., [Zep/Graphiti](https://arxiv.org/abs/2501.13956)), good for evolving facts with timestamps. See [09-rag/05](../09-rag/05-knowledge-graphs.md) for how KGs are built and queried.
 - **OS-style virtual context**: MemGPT ([Packer et al., 2023](https://arxiv.org/abs/2310.08560)) treats the context window like RAM and external stores like disk, with the model paging information in and out via tool calls (the basis of Letta).
 - **Memory tools in APIs**: several model providers offer built-in memory tools or managed memory features.
 

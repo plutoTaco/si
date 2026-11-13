@@ -14,6 +14,8 @@ Small, readable implementations of the core ideas in this curriculum. Each scrip
 | [`08_guardrails.py`](08_guardrails.py) | Layered guardrails (input heuristics, spotlighting, action policy, output sanitization) evaluated on attack and benign cases | [12](../12-guardrails-and-safety/02-guardrail-architecture.md) | stdlib |
 | [`09_conv_numpy.py`](09_conv_numpy.py) | Convolution forward (loops and im2col) and backward with gradient checks, pooling, receptive fields, parameter and FLOP counts, an edge detector | [01](../01-ml-foundations/05-convolutional-networks.md) | numpy |
 | [`10_vae_gan.py`](10_vae_gan.py) | A VAE (ELBO, reparameterization) and a GAN (non-saturating loss) on the same data, measured for sharpness vs mode coverage | [01](../01-ml-foundations/06-generative-models.md) | torch |
+| [`11_gnn_numpy.py`](11_gnn_numpy.py) | A 2-layer GCN with a hand-written backward pass; semi-supervised node classification vs an MLP; permutation equivariance; over-smoothing | [01](../01-ml-foundations/07-graph-neural-networks.md) | numpy |
+| [`12_knowledge_graph.py`](12_knowledge_graph.py) | Entity resolution, a triple store with pattern queries, multi-hop paths, LLM-ready graph context, TransE link prediction | [09](../09-rag/05-knowledge-graphs.md) | numpy |
 
 ## Setup
 
@@ -27,7 +29,7 @@ Activate it (`source .venv/bin/activate` on macOS/Linux, `.venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-`numpy` covers scripts 03, 05, 06 and 09. `torch` is only for `04_mini_gpt.py` and `10_vae_gan.py` (CPU is fine). `anthropic` is only for `07_agent_harness.py --live`.
+`numpy` covers scripts 03, 05, 06, 09, 11 and 12. `torch` is only for `04_mini_gpt.py` and `10_vae_gan.py` (CPU is fine). `anthropic` is only for `07_agent_harness.py --live`.
 
 ## Run
 
@@ -42,6 +44,8 @@ python 07_agent_harness.py
 python 08_guardrails.py
 python 09_conv_numpy.py
 python 10_vae_gan.py
+python 11_gnn_numpy.py
+python 12_knowledge_graph.py
 ```
 
 Typical results on a laptop CPU:
@@ -58,6 +62,8 @@ Typical results on a laptop CPU:
 | 08 | < 1 s | 7 of 8 attacks blocked, 0 false positives; the paraphrased injection gets past the input filter, by design |
 | 09 | < 1 s | Loops and im2col agree; gradients match finite differences; a depthwise separable conv is ~8× cheaper; edges detected |
 | 10 | ~30 s | The VAE covers all 8 modes with blurrier samples; the GAN is sharper but can drop modes (exact numbers vary by run) |
+| 11 | < 1 s | With 9 labeled nodes out of 180, the GCN reaches ~99% vs ~66% for the MLP; node representations collapse as averaging layers pile up |
+| 12 | ~1 s | Five name variants resolve to three canonical entities; the 4-hop risk query finds Widget X; TransE ranks the held-out supplier in the top 10 for 9–10 of 10 test triples |
 
 ## Live mode for the harness
 
