@@ -40,7 +40,7 @@ For agents, multiply by the number of sequential turns, plus tool execution time
 | **Response / semantic caching** | Repeat questions cost ~0 | Semantic caches can return wrong answers for subtly different questions; scope by user/tenant to avoid leaks |
 | **Speculative execution / prefetch** | Latency (start likely next steps early) | Wasted work when wrong |
 | **Fine-tune / [distill](../05-training/08-knowledge-distillation.md) a small model** for a high-volume narrow task | Large cost and latency reduction at scale | Data, training and maintenance overhead |
-| **Self-host open models** at high, steady volume | Can beat API prices at high utilization | Ops burden; utilization is everything ([07-inference/04](../07-inference/04-serving-systems.md)) |
+| **Self-host open models** at high, steady volume | Can beat API prices at high utilization | Ops burden; utilization is everything ([07-inference/04](../07-inference/04-serving-systems.md), [04-foundation-models/04](../04-foundation-models/04-open-vs-closed-models.md)) |
 
 Always validate a lever against your eval suite: many "savings" quietly cost quality.
 

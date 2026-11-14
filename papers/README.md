@@ -30,6 +30,12 @@ An annotated list of the papers and posts that define modern AI engineering, gro
 | | Hamilton et al., [GraphSAGE](https://arxiv.org/abs/1706.02216) (2017); Veličković et al., [Graph Attention Networks](https://arxiv.org/abs/1710.10903) (2017) | Inductive, scalable GNNs; attention over neighbors |
 | | Xu et al., [How Powerful are Graph Neural Networks? (GIN)](https://arxiv.org/abs/1810.00826) (2018) | Expressivity and the Weisfeiler–Lehman limit |
 | | Bronstein et al., [Geometric Deep Learning](https://arxiv.org/abs/2104.13478) (2021) | CNNs, GNNs and transformers as one family |
+| ⭐ | Mnih et al., [Human-level control through deep RL (DQN)](https://www.nature.com/articles/nature14236) (Nature, 2015) | Deep Q-learning from pixels |
+| ⭐ | Schulman et al., [Proximal Policy Optimization](https://arxiv.org/abs/1707.06347) (2017) | The default policy-gradient algorithm, and RLHF's |
+| | Watkins & Dayan, [Q-learning](https://link.springer.com/article/10.1007/BF00992698) (1992); Williams, [REINFORCE](https://link.springer.com/article/10.1007/BF00992696) (1992) | The two foundational model-free algorithms |
+| | Sutton et al., [Policy Gradient Methods with Function Approximation](https://papers.nips.cc/paper/1999/hash/464d828b85b0bed98e80ade0a5c43b0f-Abstract.html) (2000) | The policy gradient theorem |
+| | Schulman et al., [GAE](https://arxiv.org/abs/1506.02438) (2015); Haarnoja et al., [Soft Actor-Critic](https://arxiv.org/abs/1801.01290) (2018) | Advantage estimation; maximum-entropy RL |
+| | Silver et al., [AlphaGo Zero](https://www.nature.com/articles/nature24270) (2017); Schrittwieser et al., [MuZero](https://arxiv.org/abs/1911.08265) (2019) | Self-play, search and learned models |
 | | Ba et al., [Layer Normalization](https://arxiv.org/abs/1607.06450) (2016); Zhang & Sennrich, [RMSNorm](https://arxiv.org/abs/1910.07467) (2019) | Normalization in transformers |
 | | Srivastava et al., [Dropout](https://jmlr.org/papers/v15/srivastava14a.html) (2014) | Regularization |
 | | Hochreiter & Schmidhuber, [LSTM](https://www.bioinf.jku.at/publications/older/2604.pdf) (1997) | Gated recurrence; ancestor of modern linear RNNs |
@@ -97,6 +103,11 @@ An annotated list of the papers and posts that define modern AI engineering, gro
 | | Peebles & Xie, [DiT](https://arxiv.org/abs/2212.09748) (2022); Lipman et al., [Flow Matching](https://arxiv.org/abs/2210.02747) (2022) | Modern image/video generators |
 | | Radford et al., [Whisper](https://arxiv.org/abs/2212.04356) (2022) | Speech recognition at scale |
 | | Reimers & Gurevych, [Sentence-BERT](https://arxiv.org/abs/1908.10084) (2019); Kusupati et al., [Matryoshka](https://arxiv.org/abs/2205.13147) (2022) | Embedding models |
+| ⭐ | Kapoor et al., [On the Societal Impact of Open Foundation Models](https://arxiv.org/abs/2403.07918) (2024) | The marginal-risk framework for open weights |
+| | Open Source Initiative, [Open Source AI Definition 1.0](https://opensource.org/ai/open-source-ai-definition) (2024) | What "open source" means for AI |
+| | Solaiman, [The Gradient of Generative AI Release](https://arxiv.org/abs/2302.04844) (2023); White et al., [Model Openness Framework](https://arxiv.org/abs/2403.13784) (2024) | Openness as a spectrum |
+| | Bommasani et al., [Foundation Model Transparency Index](https://arxiv.org/abs/2310.12941) (2023) | How much developers disclose |
+| | Wallace et al., [Estimating Worst-Case Frontier Risks of Open-Weight LLMs](https://arxiv.org/abs/2508.03153) (2025) | Pre-release risk evaluation for open weights |
 
 ## 6. Training: data, systems, fine-tuning
 

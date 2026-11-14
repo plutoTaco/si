@@ -51,7 +51,7 @@ Treat each generated token as an action. **PPO** ([Schulman et al., 2017](https:
 \mathcal{L}^{\text{CLIP}} = \mathbb{E}_t\Big[\min\big(\rho_t A_t,\; \text{clip}(\rho_t, 1-\epsilon, 1+\epsilon)\,A_t\big)\Big], \qquad \rho_t = \frac{\pi_\theta(a_t|s_t)}{\pi_{\text{old}}(a_t|s_t)}
 ```
 
-Advantages $A_t$ come from a learned **value model** (critic) via GAE ([Schulman et al., 2015](https://arxiv.org/abs/1506.02438)). RLHF-PPO therefore juggles **four models**: policy, reference, reward model, value model. That is expensive and finicky, which motivated simpler methods.
+Advantages $A_t$ come from a learned **value model** (critic) via GAE ([Schulman et al., 2015](https://arxiv.org/abs/1506.02438)). RLHF-PPO therefore juggles **four models**: policy, reference, reward model, value model. That is expensive and finicky, which motivated simpler methods. (Where PPO comes from, and how policy gradients and critics work, is derived step by step in [01-ml-foundations/09](../01-ml-foundations/09-deep-rl-and-policy-gradients.md).)
 
 ## 3. Failure modes of preference optimization
 

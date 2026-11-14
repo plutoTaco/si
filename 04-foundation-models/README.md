@@ -46,6 +46,11 @@ Modules [05](../05-training/) (training) and [06](../06-reasoning/) (reasoning) 
 1. [The Model Landscape](01-model-landscape.md): frontier labs, open-weight families, how to choose a model
 2. [Multimodal Models](02-multimodal-models.md): ViT, CLIP, vision-language models, speech, diffusion and flow matching, omni models
 3. [Embedding Models](03-embedding-models.md): contrastive learning, sentence embeddings, Matryoshka, rerankers, MTEB
+4. [Open vs Closed Models](04-open-vs-closed-models.md): open-weight vs open-source vs closed, the openness spectrum, licenses, the capability gap, a decision framework, deployment options, API vs self-hosting economics, safety and the openness debate, supply-chain security, hybrid strategies
+
+## Hands-on
+
+- [`code/15_model_sizing.py`](../code/15_model_sizing.py): GPU memory for open models (weights + KV cache) and the break-even point between self-hosting and an API
 
 ## Types of foundation models
 
@@ -70,3 +75,4 @@ Modules [05](../05-training/) (training) and [06](../06-reasoning/) (reasoning) 
 - Rombach et al., [Latent Diffusion Models](https://arxiv.org/abs/2112.10752) (2021)
 - OpenAI, [GPT-4 Technical Report](https://arxiv.org/abs/2303.08774) (2023)
 - Gemini Team, [Gemini: A Family of Highly Capable Multimodal Models](https://arxiv.org/abs/2312.11805) (2023)
+- Kapoor et al., [On the Societal Impact of Open Foundation Models](https://arxiv.org/abs/2403.07918) (2024) and the OSI's [Open Source AI Definition](https://opensource.org/ai/open-source-ai-definition) (2024)

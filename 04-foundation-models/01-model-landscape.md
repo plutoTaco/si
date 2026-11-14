@@ -37,7 +37,7 @@ flowchart TB
 | Operational burden | Low | High (serving, scaling, upgrades) |
 | Licensing | Terms of service | Varies: MIT/Apache-2.0 for many; custom licenses with restrictions for others |
 
-"Open-weight" ≠ "open-source." Most releases share weights but not training data or full training code. Fully open releases (e.g., AI2's OLMo series with data, code and checkpoints) matter for research and reproducibility.
+"Open-weight" ≠ "open-source." Most releases share weights but not training data or full training code. Fully open releases (e.g., AI2's OLMo series with data, code and checkpoints) matter for research and reproducibility. Licenses, the capability gap, economics, safety and how to choose are covered in depth in [04-open-vs-closed-models](04-open-vs-closed-models.md).
 
 ## 2. Architecture trends across the landscape
 

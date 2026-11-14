@@ -4,6 +4,8 @@
 
 ## 1. RL in one page (for LLMs)
 
+> New to RL? The fundamentals (MDPs, value functions, Q-learning) are in [01-ml-foundations/08](../01-ml-foundations/08-reinforcement-learning.md), and the policy gradient derivation, actor-critic and PPO in [01-ml-foundations/09](../01-ml-foundations/09-deep-rl-and-policy-gradients.md).
+
 | RL concept | LLM meaning |
 |-----------|-------------|
 | State $s_t$ | Prompt + tokens generated so far (+ tool outputs, in agents) |

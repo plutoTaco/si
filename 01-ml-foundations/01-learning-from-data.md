@@ -10,7 +10,7 @@ Machine learning replaces hand-written rules with a **parameterized function** $
 |----------|--------|---------|---------|
 | **Supervised** | Labeled pairs $(x, y)$ | Image → "cat" | Supervised fine-tuning (SFT) on (prompt, ideal response) |
 | **Self-supervised** | Labels derived from the data itself | Predict a masked/next word | **Pretraining**: predict token $t$ from tokens $<t$ on trillions of tokens |
-| **Reinforcement learning** | Scalar reward for actions | Win/lose a game | RLHF, RL from verifiable rewards (reasoning models) |
+| **Reinforcement learning** ([deep dive](08-reinforcement-learning.md)) | Scalar reward for actions | Win/lose a game | RLHF, RL from verifiable rewards (reasoning models) |
 
 ```mermaid
 flowchart LR

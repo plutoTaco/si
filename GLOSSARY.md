@@ -6,7 +6,9 @@ Short definitions with a pointer to where each term is explained in depth.
 |------|-----------|--------|
 | **A2A (Agent2Agent)** | Open protocol for agents from different vendors to delegate tasks to each other | [10](10-agents/02-tools-and-mcp.md) |
 | **Activation checkpointing** | Recomputing activations during backward instead of storing them, to save memory | [05](05-training/03-distributed-training.md) |
+| **Actor-critic** | RL method that learns a policy (actor) together with a value function (critic) that supplies low-variance advantage estimates | [01](01-ml-foundations/09-deep-rl-and-policy-gradients.md) |
 | **Adam / AdamW** | Adaptive optimizer with momentum and per-parameter step sizes; AdamW decouples weight decay | [00](00-math/05-optimization.md) |
+| **Advantage** | $A(s,a) = Q(s,a) - V(s)$: how much better an action is than the policy's average in that state | [01](01-ml-foundations/08-reinforcement-learning.md) |
 | **Agent** | An LLM using tools in a loop, choosing its own steps, to achieve a goal | [10](10-agents/) |
 | **Agent Skills** | Folders with a `SKILL.md` that agents load on demand (progressive disclosure) | [10](10-agents/02-tools-and-mcp.md) |
 | **AGENTS.md** | A repository file with instructions for coding agents | [11](11-harness-engineering/02-guides-and-sensors.md) |
@@ -15,30 +17,35 @@ Short definitions with a pointer to where each term is explained in depth.
 | **Attention** | Each token computes a weighted average of other tokens' values, weighted by query–key similarity | [02](02-transformers/03-attention.md) |
 | **Autoencoder** | Network that compresses input to a small code and reconstructs it | [01](01-ml-foundations/06-generative-models.md) |
 | **Base model** | A pretrained model before instruction tuning: a document completer | [03](03-llms/) |
+| **Bellman equation** | Recursive definition of value: immediate reward plus the discounted value of the next state | [01](01-ml-foundations/08-reinforcement-learning.md) |
 | **BM25** | Classic lexical ranking function based on term frequency and rarity | [09](09-rag/01-retrieval-fundamentals.md) |
 | **BPE** | Byte-Pair Encoding: subword tokenizer built by merging frequent pairs | [02](02-transformers/01-tokenization.md) |
 | **Bradley–Terry model** | $P(a \succ b) = \sigma(r_a - r_b)$; the basis of reward models, DPO and Elo ratings | [05](05-training/05-alignment-rlhf-dpo.md) |
 | **Chain-of-thought (CoT)** | Generating intermediate reasoning steps before the answer | [06](06-reasoning/01-prompting-for-reasoning.md) |
-| **CNN (convolutional neural network)** | Network of learned local filters slid across the input, sharing weights across positions | [01](01-ml-foundations/05-convolutional-networks.md) |
 | **Chinchilla scaling** | Compute-optimal training uses ≈ 20 tokens per parameter | [03](03-llms/03-scaling-laws.md) |
+| **Closed (proprietary) model** | A model available only through an API or app; weights and training data stay private | [04](04-foundation-models/04-open-vs-closed-models.md) |
+| **CNN (convolutional neural network)** | Network of learned local filters slid across the input, sharing weights across positions | [01](01-ml-foundations/05-convolutional-networks.md) |
 | **Compaction** | Summarizing an agent's history to continue within the context window | [08](08-context-engineering/02-context-engineering.md), [11](11-harness-engineering/03-long-running-agents.md) |
 | **Constitutional AI** | Alignment using AI feedback guided by written principles | [05](05-training/05-alignment-rlhf-dpo.md) |
 | **Context distillation** | Training a model to behave, without a long prompt, the way it behaved with it | [05](05-training/08-knowledge-distillation.md) |
 | **Context engineering** | Deciding everything the model sees on each call, and keeping it small and relevant | [08](08-context-engineering/) |
 | **Context rot** | Degradation of model performance as input length grows | [08](08-context-engineering/02-context-engineering.md) |
-| **Continuous batching** | Scheduling requests in and out of a batch at every decode step | [07](07-inference/04-serving-systems.md) |
 | **Contextual retrieval** | Prepending LLM-written document context to each chunk before indexing | [09](09-rag/02-building-the-pipeline.md) |
+| **Continuous batching** | Scheduling requests in and out of a batch at every decode step | [07](07-inference/04-serving-systems.md) |
 | **Cross-encoder / reranker** | Model scoring a (query, document) pair jointly; accurate but slow | [04](04-foundation-models/03-embedding-models.md) |
 | **Cross-entropy** | $-\log p(\text{correct token})$ averaged; the LM training loss | [00](00-math/04-information-theory.md) |
 | **Dark knowledge** | What a teacher's probabilities on the *wrong* classes reveal about similarity; lost in hard labels | [05](05-training/08-knowledge-distillation.md) |
 | **Decode** | Generating output tokens one at a time; memory-bandwidth-bound | [07](07-inference/) |
 | **Diffusion model** | Generative model that learns to reverse a gradual noising process | [04](04-foundation-models/02-multimodal-models.md) |
+| **Discount factor (γ)** | Weight on future rewards in RL; sets an effective horizon of about 1/(1 − γ) steps | [01](01-ml-foundations/08-reinforcement-learning.md) |
 | **Distillation** | Training a small student model to imitate a larger teacher, usually on its soft probabilities or outputs | [05](05-training/08-knowledge-distillation.md) |
 | **DPO** | Direct Preference Optimization: preference learning without a reward model or RL loop | [05](05-training/05-alignment-rlhf-dpo.md) |
+| **DQN** | Deep Q-network: Q-learning with a neural network, experience replay and a target network | [01](01-ml-foundations/08-reinforcement-learning.md) |
 | **ELBO** | Evidence lower bound: reconstruction term minus KL to the prior; the VAE training objective | [01](01-ml-foundations/06-generative-models.md) |
-| **Entity resolution** | Deciding which names or records refer to the same real-world entity, and merging them under one ID | [09](09-rag/05-knowledge-graphs.md) |
 | **Embedding** | A vector representation of a token, text or image | [02](02-transformers/02-embeddings-and-positions.md), [04](04-foundation-models/03-embedding-models.md) |
+| **Entity resolution** | Deciding which names or records refer to the same real-world entity, and merging them under one ID | [09](09-rag/05-knowledge-graphs.md) |
 | **Eval** | A test: inputs plus grading logic that measures whether a system does what you want | [13](13-evaluation/) |
+| **Exploration vs exploitation** | The RL trade-off between trying actions to learn more and using the best-known action | [01](01-ml-foundations/08-reinforcement-learning.md) |
 | **FlashAttention** | Exact attention computed in on-chip tiles with an online softmax, avoiding the T×T matrix in memory | [07](07-inference/01-kv-cache-and-attention-kernels.md) |
 | **Foundation model** | A model trained on broad data at scale, adaptable to many tasks | [04](04-foundation-models/) |
 | **FSDP / ZeRO** | Sharding parameters, gradients and optimizer state across data-parallel GPUs | [05](05-training/03-distributed-training.md) |
@@ -58,27 +65,35 @@ Short definitions with a pointer to where each term is explained in depth.
 | **In-context learning** | Learning a task from instructions or examples in the prompt, without weight updates | [03](03-llms/04-in-context-learning-and-emergence.md) |
 | **Induction head** | Attention circuit that copies what followed an earlier occurrence of the current token | [03](03-llms/04-in-context-learning-and-emergence.md) |
 | **Instruction hierarchy** | Training models to prioritize system > user > tool-output instructions | [12](12-guardrails-and-safety/02-guardrail-architecture.md) |
-| **Knowledge graph** | Entities connected by typed relations, stored as triples, queried by pattern matching (Cypher, SPARQL) | [09](09-rag/05-knowledge-graphs.md) |
 | **KL divergence** | Extra information cost of using distribution q instead of p; the RLHF regularizer | [00](00-math/04-information-theory.md) |
+| **Knowledge graph** | Entities connected by typed relations, stored as triples, queried by pattern matching (Cypher, SPARQL) | [09](09-rag/05-knowledge-graphs.md) |
 | **KV cache** | Stored keys and values of previous tokens, reused at each decode step | [02](02-transformers/03-attention.md), [07](07-inference/01-kv-cache-and-attention-kernels.md) |
 | **Lethal trifecta** | Private data + untrusted content + external communication = exfiltration risk | [12](12-guardrails-and-safety/01-threat-model.md) |
-| **Link prediction** | Predicting missing edges in a graph (recommendations, knowledge-graph completion) | [01](01-ml-foundations/07-graph-neural-networks.md), [09](09-rag/05-knowledge-graphs.md) |
 | **Linear attention** | Attention with a kernel that allows a fixed-size recurrent state; O(T) cost | [02](02-transformers/06-architecture-variants.md) |
+| **Link prediction** | Predicting missing edges in a graph (recommendations, knowledge-graph completion) | [01](01-ml-foundations/07-graph-neural-networks.md), [09](09-rag/05-knowledge-graphs.md) |
 | **LLM-as-judge** | Using an LLM to grade outputs against criteria | [13](13-evaluation/02-llm-as-judge.md) |
 | **LoRA / QLoRA** | Fine-tuning low-rank weight updates (on a 4-bit base for QLoRA) | [05](05-training/04-fine-tuning-and-peft.md) |
+| **Marginal risk** | The extra risk a model release adds beyond what existing models and tools already allow; the main frame for open-weights safety | [04](04-foundation-models/04-open-vs-closed-models.md) |
 | **MCP** | Model Context Protocol: open standard connecting AI applications to tools and data | [10](10-agents/02-tools-and-mcp.md) |
+| **MDP** | Markov decision process: states, actions, transition probabilities, rewards and a discount factor | [01](01-ml-foundations/08-reinforcement-learning.md) |
 | **Message passing** | GNN layer where each node aggregates messages from its neighbors and updates its state | [01](01-ml-foundations/07-graph-neural-networks.md) |
 | **MFU** | Model FLOPs Utilization: useful FLOP/s ÷ hardware peak | [02](02-transformers/05-transformer-arithmetic.md) |
 | **MLA** | Multi-head Latent Attention: caches a compressed latent instead of full K/V | [02](02-transformers/06-architecture-variants.md) |
 | **MoE** | Mixture-of-Experts: a router sends each token to a few of many expert FFNs | [02](02-transformers/06-architecture-variants.md) |
+| **Multi-armed bandit** | One-state RL problem of choosing among options with unknown payoffs; basis of adaptive A/B tests and routing | [01](01-ml-foundations/08-reinforcement-learning.md) |
 | **On-policy distillation** | The student generates; the teacher scores each of its tokens; fixes exposure bias | [05](05-training/08-knowledge-distillation.md) |
 | **Ontology** | The schema of a knowledge graph: entity types, relation types and constraints | [09](09-rag/05-knowledge-graphs.md) |
+| **Open-source AI (OSI definition)** | A model released with weights, full training and inference code, and detailed training-data information under terms that allow use, study, modification and sharing | [04](04-foundation-models/04-open-vs-closed-models.md) |
+| **Open-weight model** | A model whose weights can be downloaded and run, under a license that may restrict some uses; usually without training data | [04](04-foundation-models/04-open-vs-closed-models.md) |
 | **Over-smoothing** | Node representations in a deep GNN converging to the same vector after repeated averaging | [01](01-ml-foundations/07-graph-neural-networks.md) |
 | **Perplexity** | $e^{\text{cross-entropy}}$: effective branching factor of the model's predictions | [00](00-math/04-information-theory.md) |
+| **Policy gradient** | Optimizing a policy directly by raising the log-probability of actions in proportion to their advantage | [01](01-ml-foundations/09-deep-rl-and-policy-gradients.md) |
+| **PPO** | Proximal Policy Optimization: policy gradient with a clipped probability ratio so each update stays small | [01](01-ml-foundations/09-deep-rl-and-policy-gradients.md), [05](05-training/05-alignment-rlhf-dpo.md) |
 | **Prefill** | Processing the prompt in one parallel pass to build the KV cache; compute-bound | [07](07-inference/) |
 | **Prefix (prompt) caching** | Reusing the KV cache of a repeated prompt prefix across requests | [07](07-inference/01-kv-cache-and-attention-kernels.md) |
-| **Prompt injection** | Instructions in data (direct or via retrieved content) that hijack a model | [12](12-guardrails-and-safety/01-threat-model.md) |
 | **PRM / ORM** | Process / outcome reward model: scores each reasoning step / only the final result | [06](06-reasoning/02-test-time-compute.md) |
+| **Prompt injection** | Instructions in data (direct or via retrieved content) that hijack a model | [12](12-guardrails-and-safety/01-threat-model.md) |
+| **Q-learning** | Off-policy RL that learns optimal action values from experience: $Q \leftarrow Q + \alpha[r + \gamma \max Q' - Q]$ | [01](01-ml-foundations/08-reinforcement-learning.md) |
 | **Quantization** | Representing weights/activations/KV in fewer bits (FP8, INT4, FP4) | [07](07-inference/02-quantization.md) |
 | **RAG** | Retrieval-Augmented Generation: retrieve relevant information into the context before generating | [09](09-rag/) |
 | **ReAct** | Agent pattern interleaving reasoning, actions and observations | [10](10-agents/01-agent-patterns.md) |
@@ -92,6 +107,7 @@ Short definitions with a pointer to where each term is explained in depth.
 | **RMSNorm** | Normalization by root-mean-square, without mean centering | [01](01-ml-foundations/03-training-deep-networks.md) |
 | **RoPE** | Rotary position embedding: rotates Q and K by position so scores depend on relative distance | [02](02-transformers/02-embeddings-and-positions.md) |
 | **RRF** | Reciprocal Rank Fusion: combine rankings by summing $1/(k + \text{rank})$ | [09](09-rag/01-retrieval-fundamentals.md) |
+| **Safetensors** | A safe file format for model weights; unlike pickle-based checkpoints, loading it cannot execute code | [04](04-foundation-models/04-open-vs-closed-models.md) |
 | **Sandbox** | Isolated environment (filesystem, network, process) limiting what an agent's actions can affect | [11](11-harness-engineering/01-anatomy-of-a-harness.md) |
 | **Scaling laws** | Power-law relationships between loss and parameters, data, compute | [03](03-llms/03-scaling-laws.md) |
 | **Self-consistency** | Sampling many reasoning chains and majority-voting the answers | [06](06-reasoning/01-prompting-for-reasoning.md) |
@@ -111,4 +127,5 @@ Short definitions with a pointer to where each term is explained in depth.
 | **Triple** | The atomic fact of a knowledge graph: (head, relation, tail) | [09](09-rag/05-knowledge-graphs.md) |
 | **TTFT / TPOT** | Time to first token / time per output token | [07](07-inference/) |
 | **VAE** | Variational autoencoder: probabilistic autoencoder trained on the ELBO, with a latent space you can sample from | [01](01-ml-foundations/06-generative-models.md) |
+| **Value function** | Expected future return from a state ($V$) or a state–action pair ($Q$) under a policy | [01](01-ml-foundations/08-reinforcement-learning.md) |
 | **VQ-VAE** | VAE with a discrete codebook latent; turns images and audio into tokens | [01](01-ml-foundations/06-generative-models.md) |

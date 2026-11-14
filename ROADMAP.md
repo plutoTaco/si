@@ -19,7 +19,7 @@ flowchart TB
 ## Stage 1: Foundations (≈6 weeks)
 
 **Read:** [00-math](00-math/), [01-ml-foundations](01-ml-foundations/)
-**Build:** [`code/01_micrograd.py`](code/01_micrograd.py): a scalar autograd engine and a tiny MLP. Then [`code/09_conv_numpy.py`](code/09_conv_numpy.py) (convolutions), [`code/10_vae_gan.py`](code/10_vae_gan.py) (generative models) and [`code/11_gnn_numpy.py`](code/11_gnn_numpy.py) (graph neural networks).
+**Build:** [`code/01_micrograd.py`](code/01_micrograd.py): a scalar autograd engine and a tiny MLP. Then [`code/09_conv_numpy.py`](code/09_conv_numpy.py) (convolutions), [`code/10_vae_gan.py`](code/10_vae_gan.py) (generative models), [`code/11_gnn_numpy.py`](code/11_gnn_numpy.py) (graph neural networks) and [`code/14_rl_numpy.py`](code/14_rl_numpy.py) (reinforcement learning).
 
 **Checkpoint: you can**
 - [ ] Multiply matrices in your head by shape: know what `(B, T, C) @ (C, 4C)` produces
@@ -30,11 +30,12 @@ flowchart TB
 - [ ] Compute a convolution's output size, parameter count and receptive field, and explain why weight sharing suits images
 - [ ] Derive the VAE's ELBO, explain the reparameterization trick, and explain why GANs can mode-collapse
 - [ ] Write the GCN update, explain message passing and permutation equivariance, and explain over-smoothing
+- [ ] Write the Bellman equations and the Q-learning update, explain exploration vs exploitation, and derive the policy gradient with a baseline
 
 ## Stage 2: How models work (≈6 weeks)
 
 **Read:** [02-transformers](02-transformers/), [03-llms](03-llms/), [04-foundation-models](04-foundation-models/)
-**Build:** [`code/02_bpe_tokenizer.py`](code/02_bpe_tokenizer.py), [`code/03_attention_numpy.py`](code/03_attention_numpy.py), [`code/04_mini_gpt.py`](code/04_mini_gpt.py), [`code/05_sampling.py`](code/05_sampling.py)
+**Build:** [`code/02_bpe_tokenizer.py`](code/02_bpe_tokenizer.py), [`code/03_attention_numpy.py`](code/03_attention_numpy.py), [`code/04_mini_gpt.py`](code/04_mini_gpt.py), [`code/05_sampling.py`](code/05_sampling.py), [`code/15_model_sizing.py`](code/15_model_sizing.py)
 
 **Checkpoint: you can**
 - [ ] Write scaled dot-product attention from memory, with shapes and the causal mask
@@ -44,6 +45,7 @@ flowchart TB
 - [ ] Explain RoPE, GQA and MoE and why modern models use them
 - [ ] Explain temperature, top-p and why greedy decoding repeats itself
 - [ ] State the Chinchilla result and why production models are "over-trained" anyway
+- [ ] Explain open-weight vs open-source vs closed models, read a model license, and decide between an API and self-hosting for a given use case, including GPU sizing and the cost break-even
 
 ## Stage 3: How models are made (≈6 weeks)
 
@@ -105,9 +107,10 @@ Rate yourself 0–3 on each row (0 = never heard of it, 1 = can explain it, 2 = 
 |------|-------|--------|
 | Math | Linear algebra, gradients, probability, entropy/KL | 00 |
 | Deep learning | Backprop, optimizers, normalization, initialization, CNNs, VAEs/GANs, GNNs | 01 |
+| Reinforcement learning | MDPs, Bellman equations, bandits, Q-learning, policy gradients, actor-critic, PPO | 01 |
 | Architecture | Attention, transformer block, RoPE, GQA/MLA, MoE, hybrid attention | 02 |
 | LLM behavior | Objective, sampling, scaling laws, ICL | 03 |
-| Model selection | Knowing the landscape, multimodal, embeddings | 04 |
+| Model selection | Knowing the landscape, open vs closed trade-offs and licenses, multimodal, embeddings | 04 |
 | Training | Data, pretraining, distributed training, PEFT | 05 |
 | Post-training | SFT, RLHF, DPO, GRPO/RLVR, distillation | 05 |
 | Reasoning | CoT, test-time compute, reasoning models | 06 |

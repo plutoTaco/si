@@ -25,6 +25,8 @@ Every learning system in this repo, from a 2-layer MLP to a trillion-parameter M
 5. [Convolutional Neural Networks](05-convolutional-networks.md): the convolution operation, shapes and costs, receptive fields, backprop through convolutions, LeNet → AlexNet → ResNet → ConvNeXt, U-Nets, CNNs vs ViTs
 6. [Generative Models: Autoencoders, VAEs and GANs](06-generative-models.md): autoencoders, the ELBO and reparameterization trick, the GAN minimax game, mode collapse, normalizing flows, and where each lives inside today's generative systems
 7. [Graphs & Graph Neural Networks](07-graph-neural-networks.md): graph basics (adjacency, Laplacian), permutation symmetry, message passing, GCN, GraphSAGE, GAT, GIN and the Weisfeiler–Lehman limit, over-smoothing, graph transformers, applications from molecules to weather
+8. [Reinforcement Learning Fundamentals](08-reinforcement-learning.md): MDPs, returns and discounting, value functions, Bellman equations, bandits and exploration, dynamic programming, Monte Carlo vs TD, SARSA and Q-learning, DQN, the deadly triad
+9. [Policy Gradients & Deep RL](09-deep-rl-and-policy-gradients.md): the policy gradient theorem, REINFORCE, baselines and advantages, actor-critic and GAE, TRPO and PPO, SAC, model-based RL and AlphaZero, imitation and offline RL, reward design, and how it all maps onto RL for LLMs
 
 ## Historical timeline
 
@@ -33,15 +35,16 @@ timeline
     title Ideas that transformers inherited
     1958 : Perceptron (Rosenblatt)
     1986 : Backpropagation popularized (Rumelhart, Hinton, Williams)
+    1992 : Q-learning convergence (Watkins & Dayan) · REINFORCE (Williams) · TD-Gammon
     1997 : LSTM (Hochreiter & Schmidhuber)
     1998 : LeNet-5 convolutional network (LeCun)
     2003 : Neural probabilistic language model (Bengio)
     2012 : AlexNet, deep learning on GPUs
-    2013 : word2vec embeddings · Variational autoencoders
+    2013 : word2vec embeddings · Variational autoencoders · DQN plays Atari from pixels
     2014 : Seq2seq, Adam, Dropout, GANs
     2015 : Attention for translation (Bahdanau), BatchNorm, ResNet
-    2016 : LayerNorm, GELU · Graph convolutional networks
-    2017 : Transformer (Attention Is All You Need)
+    2016 : LayerNorm, GELU · Graph convolutional networks · AlphaGo
+    2017 : Transformer (Attention Is All You Need) · PPO
 ```
 
 ## Hands-on
@@ -50,11 +53,13 @@ timeline
 - [`code/09_conv_numpy.py`](../code/09_conv_numpy.py): convolution forward and backward from scratch, im2col, pooling, receptive fields
 - [`code/10_vae_gan.py`](../code/10_vae_gan.py): a VAE and a GAN trained on the same data, measured for sharpness vs mode coverage
 - [`code/11_gnn_numpy.py`](../code/11_gnn_numpy.py): a graph convolutional network from scratch, semi-supervised node classification, over-smoothing
+- [`code/14_rl_numpy.py`](../code/14_rl_numpy.py): bandits, value iteration, Q-learning and REINFORCE on the same gridworld
 
 ## Best external resources
 
 - ⭐ Karpathy, [Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html): lectures 1–5 cover this whole module by building it
 - ⭐ Prince, [Understanding Deep Learning](https://udlbook.github.io/udlbook/) (free PDF, 2023)
+- ⭐ Sutton & Barto, [Reinforcement Learning: An Introduction](http://incompleteideas.net/book/the-book-2nd.html) (free): the RL textbook
 - Goodfellow, Bengio & Courville, [Deep Learning](https://www.deeplearningbook.org/) (2016): the classic reference
 - Zhang et al., [Dive into Deep Learning](https://d2l.ai/): runnable notebooks
 - Stanford [CS231n](https://cs231n.github.io/) notes: the clearest writing on backprop and training
