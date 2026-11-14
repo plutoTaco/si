@@ -2,6 +2,8 @@
 
 ## 1. Knowledge distillation
 
+> This section is the short version. The math, the LLM variants, reasoning and context distillation, and a full recipe are in [08-knowledge-distillation](08-knowledge-distillation.md).
+
 Train a small **student** to imitate a large **teacher** ([Hinton et al., 2015](https://arxiv.org/abs/1503.02531)). The student learns from the teacher's full output distribution, which carries far more information per example than a single correct label.
 
 ```mermaid

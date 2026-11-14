@@ -16,6 +16,7 @@ Small, readable implementations of the core ideas in this curriculum. Each scrip
 | [`10_vae_gan.py`](10_vae_gan.py) | A VAE (ELBO, reparameterization) and a GAN (non-saturating loss) on the same data, measured for sharpness vs mode coverage | [01](../01-ml-foundations/06-generative-models.md) | torch |
 | [`11_gnn_numpy.py`](11_gnn_numpy.py) | A 2-layer GCN with a hand-written backward pass; semi-supervised node classification vs an MLP; permutation equivariance; over-smoothing | [01](../01-ml-foundations/07-graph-neural-networks.md) | numpy |
 | [`12_knowledge_graph.py`](12_knowledge_graph.py) | Entity resolution, a triple store with pattern queries, multi-hop paths, LLM-ready graph context, TransE link prediction | [09](../09-rag/05-knowledge-graphs.md) | numpy |
+| [`13_distillation.py`](13_distillation.py) | Dark knowledge and temperature, the KD gradient (checked numerically), forward vs reverse KL, and a teacher → student comparison of hard labels, soft labels and a transfer set | [05](../05-training/08-knowledge-distillation.md) | numpy |
 
 ## Setup
 
@@ -29,7 +30,7 @@ Activate it (`source .venv/bin/activate` on macOS/Linux, `.venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-`numpy` covers scripts 03, 05, 06, 09, 11 and 12. `torch` is only for `04_mini_gpt.py` and `10_vae_gan.py` (CPU is fine). `anthropic` is only for `07_agent_harness.py --live`.
+`numpy` covers scripts 03, 05, 06, 09, 11, 12 and 13. `torch` is only for `04_mini_gpt.py` and `10_vae_gan.py` (CPU is fine). `anthropic` is only for `07_agent_harness.py --live`.
 
 ## Run
 
@@ -46,6 +47,7 @@ python 09_conv_numpy.py
 python 10_vae_gan.py
 python 11_gnn_numpy.py
 python 12_knowledge_graph.py
+python 13_distillation.py
 ```
 
 Typical results on a laptop CPU:
@@ -64,6 +66,7 @@ Typical results on a laptop CPU:
 | 10 | ~30 s | The VAE covers all 8 modes with blurrier samples; the GAN is sharper but can drop modes (exact numbers vary by run) |
 | 11 | < 1 s | With 9 labeled nodes out of 180, the GCN reaches ~99% vs ~66% for the MLP; node representations collapse as averaging layers pile up |
 | 12 | ~1 s | Five name variants resolve to three canonical entities; the 4-hop risk query finds Widget X; TransE ranks the held-out supplier in the top 10 for 9–10 of 10 test triples |
+| 13 | ~30 s | A student with 7% of the teacher's parameters: ~88% accuracy from 80 hard labels, ~93% with soft labels, ~100% with a teacher-labeled transfer set; forward KL lands between two modes, reverse KL on one |
 
 ## Live mode for the harness
 

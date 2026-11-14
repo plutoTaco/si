@@ -50,6 +50,7 @@ Since 2024–25, the post-training share of compute has grown sharply: RL on ver
 5. [Alignment: RLHF, DPO & Constitutional AI](05-alignment-rlhf-dpo.md): reward models, PPO, DPO derivation, RLAIF
 6. [RL for Reasoning & Agents](06-rl-for-reasoning.md): policy gradients, GRPO, RLVR, the DeepSeek-R1 recipe, agentic RL
 7. [Distillation & Synthetic Data](07-distillation-and-synthetic-data.md): knowledge distillation, on-policy distillation, synthetic data pipelines, model collapse
+8. [Knowledge Distillation (deep dive)](08-knowledge-distillation.md): dark knowledge, the temperature-scaled KD loss and its gradient, forward vs reverse KL, feature/relation/self-distillation, token-level, sequence-level and on-policy LLM distillation, reasoning and context distillation, distillation for retrieval, speculative decoding and diffusion, a practical recipe, risks
 
 ## Must-read papers
 

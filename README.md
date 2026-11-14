@@ -42,7 +42,7 @@ flowchart LR
 | 02 | [Transformers](02-transformers/) | Tokenization, embeddings, positional encoding (RoPE), attention math, the transformer block, parameter/FLOP/memory arithmetic, MoE, GQA/MLA, hybrid linear attention |
 | 03 | [Large Language Models](03-llms/) | How an LLM works end to end, the language-modeling objective, decoding & sampling, scaling laws, in-context learning |
 | 04 | [Foundation Models](04-foundation-models/) | The foundation-model paradigm, model landscape, multimodal models (ViT, CLIP, VLMs, diffusion), embedding models |
-| 05 | [Training & Alignment](05-training/) | Data pipelines, pretraining, distributed training, fine-tuning & PEFT (LoRA), RLHF/DPO, RL for reasoning (GRPO, RLVR), distillation & synthetic data |
+| 05 | [Training & Alignment](05-training/) | Data pipelines, pretraining, distributed training, fine-tuning & PEFT (LoRA), RLHF/DPO, RL for reasoning (GRPO, RLVR), knowledge distillation, synthetic data |
 | 06 | [Reasoning: System 1 → System 2](06-reasoning/) | Fast vs slow thinking in models, chain-of-thought, test-time compute scaling, how reasoning models are built and where they fail |
 | 07 | [Inference & Serving](07-inference/) | Prefill vs decode, KV cache, FlashAttention, PagedAttention, quantization, speculative decoding, batching and disaggregated serving |
 | 08 | [Prompt & Context Engineering](08-context-engineering/) | Prompting that works, context as a scarce resource, context rot, compaction, structured outputs, tool calling |
@@ -57,7 +57,7 @@ Supporting material:
 
 - [ROADMAP.md](ROADMAP.md): a staged learning path with checkpoints and a skills matrix
 - [papers/](papers/): an annotated reading list of the papers that define the field, ordered by priority
-- [code/](code/): from-scratch implementations (autograd, BPE tokenizer, attention, mini-GPT, sampling, RAG, agent harness, guardrails, convolutions, VAE vs GAN, graph neural network, knowledge graph)
+- [code/](code/): from-scratch implementations (autograd, BPE tokenizer, attention, mini-GPT, sampling, RAG, agent harness, guardrails, convolutions, VAE vs GAN, graph neural network, knowledge graph, distillation)
 - [projects/](projects/): capstone projects that tie modules together
 - [GLOSSARY.md](GLOSSARY.md): terms you will see everywhere
 

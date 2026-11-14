@@ -106,7 +106,7 @@ Train a student $q$ to match a teacher's full distribution $p$ (soft labels), no
 \mathcal{L}_{\text{KD}} = \tau^2\, D_{\mathrm{KL}}\big(p_{\text{teacher}}^{(\tau)} \,\|\, q_{\text{student}}^{(\tau)}\big)
 ```
 
-Soft labels carry "dark knowledge" about which wrong answers are *almost* right ([Hinton et al., 2015](https://arxiv.org/abs/1503.02531)). See [05-training/07](../05-training/07-distillation-and-synthetic-data.md).
+Soft labels carry "dark knowledge" about which wrong answers are *almost* right ([Hinton et al., 2015](https://arxiv.org/abs/1503.02531)). See [05-training/08](../05-training/08-knowledge-distillation.md), which also explains why the direction of the KL matters for small students.
 
 ## Key resources
 

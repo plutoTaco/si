@@ -87,7 +87,7 @@ Test-time compute shifts cost from training (paid once) to inference (paid per q
 Reasoning can multiply output tokens 10–100× and latency from seconds to minutes. Engineering levers:
 - **Route** easy queries to non-thinking modes; set budgets per task type
 - **Cache** stable prompt prefixes ([07-inference](../07-inference/))
-- **Distill** reasoning into small models for high-volume tasks ([05-training/07](../05-training/07-distillation-and-synthetic-data.md))
+- **Distill** reasoning into small models for high-volume tasks, or distill System 2 answers into a System 1 model ([05-training/08](../05-training/08-knowledge-distillation.md))
 - **Measure cost per successful task**, not cost per token
 
 ## Key resources

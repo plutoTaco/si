@@ -49,7 +49,7 @@ Chinchilla minimizes *training* compute. But a deployed model serves billions of
 | Llama 3 8B | 8B | 15T | ~1,900 |
 | Qwen3 small dense models | 0.6–8B | ~36T | 4,500+ |
 
-Loss keeps improving (slowly) far past 20 tokens/param ([Sardana et al., 2023, "Beyond Chinchilla-Optimal"](https://arxiv.org/abs/2401.00448)). Small, heavily over-trained models (often further improved by distillation from larger ones) are the workhorses of production.
+Loss keeps improving (slowly) far past 20 tokens/param ([Sardana et al., 2023, "Beyond Chinchilla-Optimal"](https://arxiv.org/abs/2401.00448)). Small, heavily over-trained models (often further improved by [distillation](../05-training/08-knowledge-distillation.md) from larger ones) are the workhorses of production.
 
 ## 4. Data constraints
 

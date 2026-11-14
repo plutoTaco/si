@@ -111,7 +111,12 @@ An annotated list of the papers and posts that define modern AI engineering, gro
 | | Liu et al., [Ring Attention](https://arxiv.org/abs/2310.01889) (2023) | Million-token training |
 | | Yang et al., [µP / Tensor Programs V](https://arxiv.org/abs/2203.03466) (2022); Liu et al., [Muon is Scalable](https://arxiv.org/abs/2502.16982) (2025) | Hyperparameter transfer; new optimizers |
 | | Zhou et al., [LIMA](https://arxiv.org/abs/2305.11206) (2023) | Quality over quantity in SFT |
-| | Hinton et al., [Distillation](https://arxiv.org/abs/1503.02531) (2015); Agarwal et al., [On-Policy Distillation (GKD)](https://arxiv.org/abs/2306.13649) (2023) | Distillation |
+| ⭐ | Hinton et al., [Distilling the Knowledge in a Neural Network](https://arxiv.org/abs/1503.02531) (2015) | Knowledge distillation and dark knowledge |
+| | Agarwal et al., [On-Policy Distillation (GKD)](https://arxiv.org/abs/2306.13649) (2023); Gu et al., [MiniLLM](https://arxiv.org/abs/2306.08543) (2023) | On-policy and reverse-KL distillation for LLMs |
+| | Kim & Rush, [Sequence-Level Knowledge Distillation](https://arxiv.org/abs/1606.07947) (2016); Hsieh et al., [Distilling Step-by-Step](https://arxiv.org/abs/2305.02301) (2023) | Distilling from teacher outputs and rationales |
+| | Sanh et al., [DistilBERT](https://arxiv.org/abs/1910.01108) (2019); Gemma Team, [Gemma 2](https://arxiv.org/abs/2408.00118) (2024); Muralidharan et al., [Minitron](https://arxiv.org/abs/2407.14679) (2024) | Distillation for building small models |
+| | Gudibande et al., [The False Promise of Imitating Proprietary LLMs](https://arxiv.org/abs/2305.15717) (2023) | Imitation copies style faster than capability |
+| | Yu et al., [Distilling System 2 into System 1](https://arxiv.org/abs/2407.06023) (2024) | Making slow reasoning fast |
 | | Shumailov et al., [Model Collapse](https://www.nature.com/articles/s41586-024-07566-y) (2024) | Risks of synthetic data |
 
 ## 7. Alignment and post-training

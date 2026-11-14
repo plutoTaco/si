@@ -23,15 +23,17 @@ Short definitions with a pointer to where each term is explained in depth.
 | **Chinchilla scaling** | Compute-optimal training uses ≈ 20 tokens per parameter | [03](03-llms/03-scaling-laws.md) |
 | **Compaction** | Summarizing an agent's history to continue within the context window | [08](08-context-engineering/02-context-engineering.md), [11](11-harness-engineering/03-long-running-agents.md) |
 | **Constitutional AI** | Alignment using AI feedback guided by written principles | [05](05-training/05-alignment-rlhf-dpo.md) |
+| **Context distillation** | Training a model to behave, without a long prompt, the way it behaved with it | [05](05-training/08-knowledge-distillation.md) |
 | **Context engineering** | Deciding everything the model sees on each call, and keeping it small and relevant | [08](08-context-engineering/) |
 | **Context rot** | Degradation of model performance as input length grows | [08](08-context-engineering/02-context-engineering.md) |
 | **Continuous batching** | Scheduling requests in and out of a batch at every decode step | [07](07-inference/04-serving-systems.md) |
 | **Contextual retrieval** | Prepending LLM-written document context to each chunk before indexing | [09](09-rag/02-building-the-pipeline.md) |
 | **Cross-encoder / reranker** | Model scoring a (query, document) pair jointly; accurate but slow | [04](04-foundation-models/03-embedding-models.md) |
 | **Cross-entropy** | $-\log p(\text{correct token})$ averaged; the LM training loss | [00](00-math/04-information-theory.md) |
+| **Dark knowledge** | What a teacher's probabilities on the *wrong* classes reveal about similarity; lost in hard labels | [05](05-training/08-knowledge-distillation.md) |
 | **Decode** | Generating output tokens one at a time; memory-bandwidth-bound | [07](07-inference/) |
 | **Diffusion model** | Generative model that learns to reverse a gradual noising process | [04](04-foundation-models/02-multimodal-models.md) |
-| **Distillation** | Training a small model to imitate a larger one | [05](05-training/07-distillation-and-synthetic-data.md) |
+| **Distillation** | Training a small student model to imitate a larger teacher, usually on its soft probabilities or outputs | [05](05-training/08-knowledge-distillation.md) |
 | **DPO** | Direct Preference Optimization: preference learning without a reward model or RL loop | [05](05-training/05-alignment-rlhf-dpo.md) |
 | **ELBO** | Evidence lower bound: reconstruction term minus KL to the prior; the VAE training objective | [01](01-ml-foundations/06-generative-models.md) |
 | **Entity resolution** | Deciding which names or records refer to the same real-world entity, and merging them under one ID | [09](09-rag/05-knowledge-graphs.md) |
@@ -69,6 +71,7 @@ Short definitions with a pointer to where each term is explained in depth.
 | **MFU** | Model FLOPs Utilization: useful FLOP/s ÷ hardware peak | [02](02-transformers/05-transformer-arithmetic.md) |
 | **MLA** | Multi-head Latent Attention: caches a compressed latent instead of full K/V | [02](02-transformers/06-architecture-variants.md) |
 | **MoE** | Mixture-of-Experts: a router sends each token to a few of many expert FFNs | [02](02-transformers/06-architecture-variants.md) |
+| **On-policy distillation** | The student generates; the teacher scores each of its tokens; fixes exposure bias | [05](05-training/08-knowledge-distillation.md) |
 | **Ontology** | The schema of a knowledge graph: entity types, relation types and constraints | [09](09-rag/05-knowledge-graphs.md) |
 | **Over-smoothing** | Node representations in a deep GNN converging to the same vector after repeated averaging | [01](01-ml-foundations/07-graph-neural-networks.md) |
 | **Perplexity** | $e^{\text{cross-entropy}}$: effective branching factor of the model's predictions | [00](00-math/04-information-theory.md) |
@@ -98,7 +101,7 @@ Short definitions with a pointer to where each term is explained in depth.
 | **Sub-agent** | A child agent with its own context and restricted tools that returns a condensed result | [10](10-agents/04-multi-agent-systems.md), [11](11-harness-engineering/01-anatomy-of-a-harness.md) |
 | **SwiGLU** | Gated FFN: $(\text{SiLU}(xW_1) \odot xW_3)W_2$ | [01](01-ml-foundations/02-neural-networks.md) |
 | **System 1 / System 2** | Fast, intuitive answering vs. slow, deliberate reasoning; in LLMs, direct answers vs. test-time thinking | [06](06-reasoning/) |
-| **Temperature** | Divides logits before softmax; lower is more deterministic | [03](03-llms/02-decoding-and-sampling.md) |
+| **Temperature** | Divides logits before softmax; lower is more deterministic; higher softens targets in distillation | [03](03-llms/02-decoding-and-sampling.md), [05](05-training/08-knowledge-distillation.md) |
 | **Test-time compute** | Spending more inference computation (thinking, sampling, search) to improve answers | [06](06-reasoning/02-test-time-compute.md) |
 | **Text-to-Cypher / SPARQL** | An LLM translating a question into a graph query that an engine executes | [09](09-rag/05-knowledge-graphs.md) |
 | **Tokenizer** | Maps text to integer token IDs and back | [02](02-transformers/01-tokenization.md) |

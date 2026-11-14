@@ -48,13 +48,14 @@ flowchart TB
 ## Stage 3: How models are made (≈6 weeks)
 
 **Read:** [05-training](05-training/), [06-reasoning](06-reasoning/)
-**Build:** fine-tune a small open model with LoRA on a task you care about (see [projects/](projects/)).
+**Build:** [`code/13_distillation.py`](code/13_distillation.py), then fine-tune a small open model with LoRA on a task you care about (see [projects/](projects/)).
 
 **Checkpoint: you can**
 - [ ] Draw the full lifecycle: data → pretraining → mid-training → SFT → preference optimization → RL
 - [ ] Explain data, tensor, pipeline and FSDP/ZeRO parallelism and when each is used
 - [ ] Derive why LoRA saves memory and what rank means
 - [ ] Explain RLHF with PPO, then explain DPO and why it removes the reward model
+- [ ] Write the distillation loss with temperature, explain forward vs reverse KL for a small student, and choose between token-level, sequence-level and on-policy distillation
 - [ ] Explain GRPO and RL from verifiable rewards and why it produced reasoning models
 - [ ] Explain "System 1 vs System 2" in LLMs and how test-time compute trades for parameters
 
