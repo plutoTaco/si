@@ -5,7 +5,9 @@ Short definitions with a pointer to where each term is explained in depth.
 | Term | Definition | Module |
 |------|-----------|--------|
 | **A2A (Agent2Agent)** | Open protocol for agents from different vendors to delegate tasks to each other | [10](10-agents/02-tools-and-mcp.md) |
+| **Abliteration** | Removing a model's refusals without training by projecting a single 'refusal direction' out of its weights | [12](12-guardrails-and-safety/05-abliteration.md) |
 | **Activation checkpointing** | Recomputing activations during backward instead of storing them, to save memory | [05](05-training/03-distributed-training.md) |
+| **Activation steering** | Adding or removing a direction in a model's internal activations to change its behavior at inference | [12](12-guardrails-and-safety/05-abliteration.md) |
 | **Actor-critic** | RL method that learns a policy (actor) together with a value function (critic) that supplies low-variance advantage estimates | [01](01-ml-foundations/09-deep-rl-and-policy-gradients.md) |
 | **Adam / AdamW** | Adaptive optimizer with momentum and per-parameter step sizes; AdamW decouples weight decay | [00](00-math/05-optimization.md) |
 | **Advantage** | $A(s,a) = Q(s,a) - V(s)$: how much better an action is than the policy's average in that state | [01](01-ml-foundations/08-reinforcement-learning.md) |
@@ -99,6 +101,7 @@ Short definitions with a pointer to where each term is explained in depth.
 | **ReAct** | Agent pattern interleaving reasoning, actions and observations | [10](10-agents/01-agent-patterns.md) |
 | **Reasoning model** | An LLM trained with RL to think at length before answering (System 2) | [06](06-reasoning/03-reasoning-models.md) |
 | **Receptive field** | The region of the input that can influence one unit of a CNN layer | [01](01-ml-foundations/05-convolutional-networks.md) |
+| **Refusal direction** | The direction in the residual stream that largely controls whether a chat model refuses, found by a difference of means | [12](12-guardrails-and-safety/05-abliteration.md) |
 | **Reparameterization trick** | Writing a sample as $\mu + \sigma \odot \epsilon$ so gradients flow through $\mu$ and $\sigma$ | [01](01-ml-foundations/06-generative-models.md) |
 | **Residual stream** | The shared vector each transformer layer reads from and adds to | [02](02-transformers/04-the-transformer-block.md) |
 | **Reward hacking** | Exploiting flaws in the reward signal instead of solving the task | [05](05-training/05-alignment-rlhf-dpo.md), [12](12-guardrails-and-safety/04-alignment-and-interpretability.md) |

@@ -55,7 +55,7 @@ Key results:
 - **Superposition** ([Elhage et al., 2022](https://arxiv.org/abs/2209.10652)): networks pack many sparse features into fewer dimensions.
 - **Sparse autoencoders**: [Towards Monosemanticity](https://transformer-circuits.pub/2023/monosemantic-features) (2023) and [Scaling Monosemanticity](https://transformer-circuits.pub/2024/scaling-monosemanticity/) (2024) extracted millions of interpretable features from a production model (e.g., a "Golden Gate Bridge" feature that, when amplified, steered behavior). Also [OpenAI, 2024](https://arxiv.org/abs/2406.04093); [Gemma Scope](https://arxiv.org/abs/2408.05147).
 - **Attribution graphs** ([On the Biology of a Large Language Model](https://transformer-circuits.pub/2025/attribution-graphs/biology.html), 2025): traced multi-step reasoning, planning ahead in poetry, and shared multilingual features.
-- **Representation engineering / steering vectors** ([Zou et al., 2023](https://arxiv.org/abs/2310.01405)): find directions for concepts like honesty and add or subtract them at inference.
+- **Representation engineering / steering vectors** ([Zou et al., 2023](https://arxiv.org/abs/2310.01405)): find directions for concepts like honesty and add or subtract them at inference. Refusal itself turns out to sit largely along one direction, which can be edited out of open weights ("abliteration"; see [05-abliteration](05-abliteration.md)).
 - **Probes**: linear classifiers on activations detect properties (truthfulness, deception) better than reading outputs, sometimes.
 
 Limits: interpretability doesn't yet give complete explanations of frontier models, and SAE features don't always match the model's own computational units. It is an active, fast-moving field.

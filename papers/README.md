@@ -253,6 +253,9 @@ An annotated list of the papers and posts that define modern AI engineering, gro
 | | Wallace et al., [Instruction Hierarchy](https://arxiv.org/abs/2404.13208) (2024); Hines et al., [Spotlighting](https://arxiv.org/abs/2403.14720) (2024) | Model-level injection defenses |
 | | Inan et al., [Llama Guard](https://arxiv.org/abs/2312.06674) (2023); Sharma et al., [Constitutional Classifiers](https://arxiv.org/abs/2501.18837) (2025) | Safety classifiers |
 | | Hubinger et al., [Sleeper Agents](https://arxiv.org/abs/2401.05566) (2024); Greenblatt et al., [Alignment Faking](https://arxiv.org/abs/2412.14093) (2024) | Deception that survives training |
+| ⭐ | Arditi et al., [Refusal in Language Models Is Mediated by a Single Direction](https://arxiv.org/abs/2406.11717) (2024) | The finding behind abliteration |
+| | Qi et al., [Safety Alignment Should Be Made More Than Just a Few Tokens Deep](https://arxiv.org/abs/2406.05946) (2024) | Why safety training is shallow |
+| | O'Brien et al., [Deep Ignorance](https://arxiv.org/abs/2508.06601) (2025); Zou et al., [Circuit Breakers](https://arxiv.org/abs/2406.04313) (2024); Tamirisa et al., [Tamper-Resistant Safeguards](https://arxiv.org/abs/2408.00761) (2024) | Safeguards that survive weight tampering |
 | | Meinke et al., [In-context Scheming](https://arxiv.org/abs/2412.04984) (2024) | Scheming capability evals |
 | | Elhage et al., [Toy Models of Superposition](https://arxiv.org/abs/2209.10652) (2022); [Scaling Monosemanticity](https://transformer-circuits.pub/2024/scaling-monosemanticity/) (2024) | Mechanistic interpretability |
 | | Greenblatt et al., [AI Control](https://arxiv.org/abs/2312.06942) (2023); Burns et al., [Weak-to-Strong](https://arxiv.org/abs/2312.09390) (2023) | Oversight of strong models |

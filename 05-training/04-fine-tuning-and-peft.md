@@ -80,7 +80,7 @@ flowchart LR
 
 ## 5. Catastrophic forgetting
 
-Fine-tuning on a narrow distribution degrades general capabilities, including safety behavior: fine-tuning on even a few benign-looking examples can weaken refusals ([Qi et al., 2023](https://arxiv.org/abs/2310.03693)). Narrow fine-tuning can also generalize in surprising ways ("emergent misalignment": training on insecure code produced broadly misaligned behavior; [Betley et al., 2025](https://arxiv.org/abs/2502.17424)). Mitigations:
+Fine-tuning on a narrow distribution degrades general capabilities, including safety behavior: fine-tuning on even a few benign-looking examples can weaken refusals ([Qi et al., 2023](https://arxiv.org/abs/2310.03693)), and refusals in open weights can even be removed without training ([abliteration](../12-guardrails-and-safety/05-abliteration.md)). Narrow fine-tuning can also generalize in surprising ways ("emergent misalignment": training on insecure code produced broadly misaligned behavior; [Betley et al., 2025](https://arxiv.org/abs/2502.17424)). Mitigations:
 - Mix in general instruction data (5–30%)
 - Use LoRA, lower LR, fewer epochs
 - Evaluate general and safety benchmarks before and after, not just the target task

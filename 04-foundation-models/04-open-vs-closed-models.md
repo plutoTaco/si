@@ -134,7 +134,7 @@ API cost is linear in tokens. Self-hosting cost is mostly fixed per GPU-hour, so
 
 **Arguments for openness:** independent research and auditing, transparency about capabilities and failure modes, competition and lower prices, data sovereignty for organizations and countries, resilience against a single provider's decisions, and education.
 
-**Arguments for caution:** released weights can't be recalled or patched; safety training can be removed cheaply with fine-tuning ([Qi et al., 2023](https://arxiv.org/abs/2310.03693)); misuse can't be monitored; and at high capability levels, misuse risks (cyber, bio) become serious.
+**Arguments for caution:** released weights can't be recalled or patched; safety training can be removed cheaply with fine-tuning ([Qi et al., 2023](https://arxiv.org/abs/2310.03693)) or, without any training, by editing out the refusal direction ([abliteration](../12-guardrails-and-safety/05-abliteration.md)); misuse can't be monitored; and at high capability levels, misuse risks (cyber, bio) become serious.
 
 **Marginal risk** is the useful frame: what additional risk does releasing this model create, compared with what is already possible using closed models, the internet and existing tools ([Kapoor et al., 2024](https://arxiv.org/abs/2403.07918))? In practice:
 - Labs run **dangerous-capability evaluations before open releases**, including deliberately fine-tuning the model to be as capable as possible at a harmful task to estimate the worst case (e.g., OpenAI's analysis before releasing gpt-oss: [Wallace et al., 2025](https://arxiv.org/abs/2508.03153)).

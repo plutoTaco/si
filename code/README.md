@@ -19,6 +19,7 @@ Small, readable implementations of the core ideas in this curriculum. Each scrip
 | [`13_distillation.py`](13_distillation.py) | Dark knowledge and temperature, the KD gradient (checked numerically), forward vs reverse KL, and a teacher → student comparison of hard labels, soft labels and a transfer set | [05](../05-training/08-knowledge-distillation.md) | numpy |
 | [`14_rl_numpy.py`](14_rl_numpy.py) | Bandits (greedy, ε-greedy, UCB, Thompson sampling), value iteration, Q-learning and REINFORCE with a baseline on one slippery gridworld | [01](../01-ml-foundations/08-reinforcement-learning.md) | numpy |
 | [`15_model_sizing.py`](15_model_sizing.py) | GPU memory for open models (weights + KV cache, by precision), GPUs needed, and self-hosting vs API cost break-even | [04](../04-foundation-models/04-open-vs-closed-models.md) | stdlib |
+| [`16_refusal_direction_toy.py`](16_refusal_direction_toy.py) | The linear algebra of abliteration on synthetic activations: difference-of-means direction, ablation, weight orthogonalization (checked equivalent), activation addition. No real model | [12](../12-guardrails-and-safety/05-abliteration.md) | numpy |
 
 ## Setup
 
@@ -32,7 +33,7 @@ Activate it (`source .venv/bin/activate` on macOS/Linux, `.venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-`numpy` covers scripts 03, 05, 06, 09, 11, 12, 13 and 14. `torch` is only for `04_mini_gpt.py` and `10_vae_gan.py` (CPU is fine). `anthropic` is only for `07_agent_harness.py --live`.
+`numpy` covers scripts 03, 05, 06, 09, 11, 12, 13, 14 and 16. `torch` is only for `04_mini_gpt.py` and `10_vae_gan.py` (CPU is fine). `anthropic` is only for `07_agent_harness.py --live`.
 
 ## Run
 
@@ -52,6 +53,7 @@ python 12_knowledge_graph.py
 python 13_distillation.py
 python 14_rl_numpy.py
 python 15_model_sizing.py
+python 16_refusal_direction_toy.py
 ```
 
 Typical results on a laptop CPU:
@@ -73,6 +75,7 @@ Typical results on a laptop CPU:
 | 13 | ~30 s | A student with 7% of the teacher's parameters: ~88% accuracy from 80 hard labels, ~93% with soft labels, ~100% with a teacher-labeled transfer set; forward KL lands between two modes, reverse KL on one |
 | 14 | ~10 s | Thompson sampling and UCB have less than half the regret of greedy and ε-greedy; value iteration converges in ~34 sweeps; Q-learning and REINFORCE reach within a few percent of the optimal return |
 | 15 | < 1 s | At 16 users × 32K context, an 8B model's KV cache (64 GB) dwarfs its weights; break-even vs a cheap API needs ~84% utilization, vs a frontier API only ~6% (illustrative prices) |
+| 16 | < 1 s | The recovered direction matches the planted one (cosine 0.99); ablation takes refusals from 100% to 0% with topic accuracy unchanged; weight edits match per-layer ablation to 1e-14 |
 
 ## Live mode for the harness
 

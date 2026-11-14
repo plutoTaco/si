@@ -51,14 +51,17 @@ flowchart LR
 2. [Guardrail Architecture](02-guardrail-architecture.md): input/output classifiers, instruction hierarchy, spotlighting, frameworks, latency and false-positive trade-offs
 3. [Secure Agent Design](03-secure-agent-design.md): design patterns that bound the damage (dual LLM, plan-then-execute, CaMeL), identity, permissions, sandboxing
 4. [Alignment & Interpretability](04-alignment-and-interpretability.md): reward hacking, deception and scheming evals, scalable oversight, mechanistic interpretability, governance frameworks
+5. [Abliteration](05-abliteration.md): how refusal is mediated by a single direction, how removing it (by ablation or weight orthogonalization) strips refusals from open weights, what that reveals about safety training, and the defenses being researched
 
 ## Hands-on
 
 - [`code/08_guardrails.py`](../code/08_guardrails.py): a layered guardrail pipeline (input screening, spotlighting, tool policy, output scanning) with attack test cases
+- [`code/16_refusal_direction_toy.py`](../code/16_refusal_direction_toy.py): the linear algebra of refusal directions and abliteration on synthetic activations (no real model)
 
 ## Must-read
 
 - ⭐ OWASP, [Top 10 for LLM Applications 2025](https://genai.owasp.org/llm-top-10/)
+- ⭐ Arditi et al., [Refusal in Language Models Is Mediated by a Single Direction](https://arxiv.org/abs/2406.11717) (2024)
 - ⭐ OWASP, [Top 10 for Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
 - ⭐ Greshake et al., [Not what you've signed up for: Indirect Prompt Injection](https://arxiv.org/abs/2302.12173) (2023)
 - ⭐ Simon Willison, [The lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) (2025)

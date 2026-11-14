@@ -89,10 +89,11 @@ flowchart TB
 ## Stage 6: Safe & good in production (≈5 weeks)
 
 **Read:** [12-guardrails-and-safety](12-guardrails-and-safety/), [13-evaluation](13-evaluation/), [14-production](14-production/)
-**Build:** [`code/08_guardrails.py`](code/08_guardrails.py), plus a capstone from [projects/](projects/)
+**Build:** [`code/08_guardrails.py`](code/08_guardrails.py), [`code/16_refusal_direction_toy.py`](code/16_refusal_direction_toy.py), plus a capstone from [projects/](projects/)
 
 **Checkpoint: you can**
 - [ ] Explain direct vs indirect prompt injection and the "lethal trifecta"
+- [ ] Explain abliteration (refusal directions, ablation, weight orthogonalization) and why safety controls for open-weight deployments must live outside the model
 - [ ] Design layered guardrails (input, model, tool/permission, output, monitoring) for an agent
 - [ ] Build an eval set from real failures, write a calibrated LLM judge, and gate releases in CI
 - [ ] Instrument an LLM app with traces, cost and latency metrics, and set SLOs
