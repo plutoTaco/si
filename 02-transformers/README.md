@@ -48,7 +48,7 @@ flowchart TB
 
 - [`code/02_bpe_tokenizer.py`](../code/02_bpe_tokenizer.py): train a byte-level BPE tokenizer
 - [`code/03_attention_numpy.py`](../code/03_attention_numpy.py): attention, multi-head attention, RoPE and a full block forward pass in NumPy
-- [`code/04_mini_gpt.py`](../code/04_mini_gpt.py): a trainable GPT in ~250 lines of PyTorch
+- [`code/04_mini_gpt.py`](../code/04_mini_gpt.py): a trainable GPT in ~250 lines of PyTorch (new to PyTorch? do the [PyTorch walkthrough](../15-frameworks/03-pytorch-walkthrough.md) first)
 
 ## Must-read papers
 

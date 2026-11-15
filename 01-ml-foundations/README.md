@@ -55,6 +55,8 @@ timeline
 - [`code/11_gnn_numpy.py`](../code/11_gnn_numpy.py): a graph convolutional network from scratch, semi-supervised node classification, over-smoothing
 - [`code/14_rl_numpy.py`](../code/14_rl_numpy.py): bandits, value iteration, Q-learning and REINFORCE on the same gridworld
 
+When you're ready to build these with a real framework instead of from scratch, see [15-frameworks](../15-frameworks/) for PyTorch and TensorFlow deep dives and walkthroughs.
+
 ## Best external resources
 
 - ⭐ Karpathy, [Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html): lectures 1–5 cover this whole module by building it

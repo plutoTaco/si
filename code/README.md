@@ -20,6 +20,8 @@ Small, readable implementations of the core ideas in this curriculum. Each scrip
 | [`14_rl_numpy.py`](14_rl_numpy.py) | Bandits (greedy, ε-greedy, UCB, Thompson sampling), value iteration, Q-learning and REINFORCE with a baseline on one slippery gridworld | [01](../01-ml-foundations/08-reinforcement-learning.md) | numpy |
 | [`15_model_sizing.py`](15_model_sizing.py) | GPU memory for open models (weights + KV cache, by precision), GPUs needed, and self-hosting vs API cost break-even | [04](../04-foundation-models/04-open-vs-closed-models.md) | stdlib |
 | [`16_refusal_direction_toy.py`](16_refusal_direction_toy.py) | The linear algebra of abliteration on synthetic activations: difference-of-means direction, ablation, weight orthogonalization (checked equivalent), activation addition. No real model | [12](../12-guardrails-and-safety/05-abliteration.md) | numpy |
+| [`17_pytorch_walkthrough.py`](17_pytorch_walkthrough.py) | A complete PyTorch tour: tensors and views, autograd (custom Function, hooks), `nn.Module`, Dataset/DataLoader, a production training loop (AdamW groups, warmup + cosine, autocast, clipping, eval, checkpoint/resume), `torch.compile`, `torch.export`, the profiler | [15](../15-frameworks/03-pytorch-walkthrough.md) | torch |
+| [`18_tensorflow_walkthrough.py`](18_tensorflow_walkthrough.py) | A complete TensorFlow + Keras 3 tour: tensors and variables, GradientTape, `tf.function` tracing and AutoGraph, `tf.data`, three ways to build Keras models, `fit` with callbacks, a custom training loop, mixed precision, `.keras`/SavedModel/LiteRT export | [15](../15-frameworks/05-tensorflow-walkthrough.md) | tensorflow |
 
 ## Setup
 
@@ -33,7 +35,7 @@ Activate it (`source .venv/bin/activate` on macOS/Linux, `.venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-`numpy` covers scripts 03, 05, 06, 09, 11, 12, 13, 14 and 16. `torch` is only for `04_mini_gpt.py` and `10_vae_gan.py` (CPU is fine). `anthropic` is only for `07_agent_harness.py --live`.
+`numpy` covers scripts 03, 05, 06, 09, 11, 12, 13, 14 and 16. `torch` is only for `04_mini_gpt.py`, `10_vae_gan.py` and `17_pytorch_walkthrough.py` (CPU is fine). `tensorflow` is only for `18_tensorflow_walkthrough.py` (install it separately: `pip install tensorflow`). `anthropic` is only for `07_agent_harness.py --live`.
 
 ## Run
 
@@ -54,6 +56,8 @@ python 13_distillation.py
 python 14_rl_numpy.py
 python 15_model_sizing.py
 python 16_refusal_direction_toy.py
+python 17_pytorch_walkthrough.py
+python 18_tensorflow_walkthrough.py
 ```
 
 Typical results on a laptop CPU:
@@ -76,6 +80,8 @@ Typical results on a laptop CPU:
 | 14 | ~10 s | Thompson sampling and UCB have less than half the regret of greedy and ε-greedy; value iteration converges in ~34 sweeps; Q-learning and REINFORCE reach within a few percent of the optimal return |
 | 15 | < 1 s | At 16 users × 32K context, an 8B model's KV cache (64 GB) dwarfs its weights; break-even vs a cheap API needs ~84% utilization, vs a frontier API only ~6% (illustrative prices) |
 | 16 | < 1 s | The recovered direction matches the planted one (cosine 0.99); ablation takes refusals from 100% to 0% with topic accuracy unchanged; weight edits match per-layer ablation to 1e-14 |
+| 17 | ~40 s | Views share memory; gradients accumulate until cleared; 100% validation accuracy with checkpoint/resume; `torch.compile` runs (or explains that the CPU backend needs a C++ compiler); `torch.export` graph matches the model |
+| 18 | ~15 s | One trace for same-shaped calls, retracing on new shapes; AutoGraph converts `if`/`for`; `fit` and a custom loop both reach ~100%; `.keras`, SavedModel and LiteRT exports all reproduce the model |
 
 ## Live mode for the harness
 

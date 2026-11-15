@@ -40,13 +40,16 @@ Short definitions with a pointer to where each term is explained in depth.
 | **Decode** | Generating output tokens one at a time; memory-bandwidth-bound | [07](07-inference/) |
 | **Diffusion model** | Generative model that learns to reverse a gradual noising process | [04](04-foundation-models/02-multimodal-models.md) |
 | **Discount factor (γ)** | Weight on future rewards in RL; sets an effective horizon of about 1/(1 − γ) steps | [01](01-ml-foundations/08-reinforcement-learning.md) |
+| **Dispatcher** | The part of a framework that routes each operator call through layers (autograd, autocast) to the right device kernel | [15](15-frameworks/02-pytorch-deep-dive.md) |
 | **Distillation** | Training a small student model to imitate a larger teacher, usually on its soft probabilities or outputs | [05](05-training/08-knowledge-distillation.md) |
 | **DPO** | Direct Preference Optimization: preference learning without a reward model or RL loop | [05](05-training/05-alignment-rlhf-dpo.md) |
 | **DQN** | Deep Q-network: Q-learning with a neural network, experience replay and a target network | [01](01-ml-foundations/08-reinforcement-learning.md) |
+| **Eager execution** | Running each operation immediately as Python executes it (define-by-run), as opposed to building a graph first | [15](15-frameworks/01-how-frameworks-work.md) |
 | **ELBO** | Evidence lower bound: reconstruction term minus KL to the prior; the VAE training objective | [01](01-ml-foundations/06-generative-models.md) |
 | **Embedding** | A vector representation of a token, text or image | [02](02-transformers/02-embeddings-and-positions.md), [04](04-foundation-models/03-embedding-models.md) |
 | **Entity resolution** | Deciding which names or records refer to the same real-world entity, and merging them under one ID | [09](09-rag/05-knowledge-graphs.md) |
 | **Eval** | A test: inputs plus grading logic that measures whether a system does what you want | [13](13-evaluation/) |
+| **ExecuTorch** | PyTorch's runtime for running exported models on phones, edge and embedded devices | [15](15-frameworks/02-pytorch-deep-dive.md) |
 | **Exploration vs exploitation** | The RL trade-off between trying actions to learn more and using the best-known action | [01](01-ml-foundations/08-reinforcement-learning.md) |
 | **FlashAttention** | Exact attention computed in on-chip tiles with an online softmax, avoiding the T×T matrix in memory | [07](07-inference/01-kv-cache-and-attention-kernels.md) |
 | **Foundation model** | A model trained on broad data at scale, adaptable to many tasks | [04](04-foundation-models/) |
@@ -56,6 +59,7 @@ Short definitions with a pointer to where each term is explained in depth.
 | **GNN** | Graph neural network: learns on graphs by passing messages between connected nodes | [01](01-ml-foundations/07-graph-neural-networks.md) |
 | **Goodput** | Requests per second that meet their latency SLOs | [07](07-inference/) |
 | **GQA** | Grouped-query attention: groups of query heads share K/V heads to shrink the KV cache | [02](02-transformers/03-attention.md) |
+| **Graph break** | A point where `torch.compile` can't capture code into its graph and falls back to Python | [15](15-frameworks/02-pytorch-deep-dive.md) |
 | **GRPO** | Group Relative Policy Optimization: RL with group-normalized rewards as advantages, no critic | [05](05-training/06-rl-for-reasoning.md) |
 | **Guardrails** | Controls around a model that keep a system within acceptable behavior | [12](12-guardrails-and-safety/) |
 | **Guides / sensors** | Feedforward controls that steer an agent before it acts / feedback controls that check after | [11](11-harness-engineering/02-guides-and-sensors.md) |
@@ -67,12 +71,15 @@ Short definitions with a pointer to where each term is explained in depth.
 | **In-context learning** | Learning a task from instructions or examples in the prompt, without weight updates | [03](03-llms/04-in-context-learning-and-emergence.md) |
 | **Induction head** | Attention circuit that copies what followed an earlier occurrence of the current token | [03](03-llms/04-in-context-learning-and-emergence.md) |
 | **Instruction hierarchy** | Training models to prioritize system > user > tool-output instructions | [12](12-guardrails-and-safety/02-guardrail-architecture.md) |
+| **Keras 3** | High-level deep learning API whose models run on TensorFlow, JAX or PyTorch backends | [15](15-frameworks/04-tensorflow-deep-dive.md) |
+| **Kernel (compute)** | A concrete implementation of an operator for a specific device and dtype, e.g. a cuBLAS matrix multiply | [15](15-frameworks/01-how-frameworks-work.md) |
 | **KL divergence** | Extra information cost of using distribution q instead of p; the RLHF regularizer | [00](00-math/04-information-theory.md) |
 | **Knowledge graph** | Entities connected by typed relations, stored as triples, queried by pattern matching (Cypher, SPARQL) | [09](09-rag/05-knowledge-graphs.md) |
 | **KV cache** | Stored keys and values of previous tokens, reused at each decode step | [02](02-transformers/03-attention.md), [07](07-inference/01-kv-cache-and-attention-kernels.md) |
 | **Lethal trifecta** | Private data + untrusted content + external communication = exfiltration risk | [12](12-guardrails-and-safety/01-threat-model.md) |
 | **Linear attention** | Attention with a kernel that allows a fixed-size recurrent state; O(T) cost | [02](02-transformers/06-architecture-variants.md) |
 | **Link prediction** | Predicting missing edges in a graph (recommendations, knowledge-graph completion) | [01](01-ml-foundations/07-graph-neural-networks.md), [09](09-rag/05-knowledge-graphs.md) |
+| **LiteRT** | Google's on-device runtime (formerly TensorFlow Lite) for `.tflite` models | [15](15-frameworks/04-tensorflow-deep-dive.md) |
 | **LLM-as-judge** | Using an LLM to grade outputs against criteria | [13](13-evaluation/02-llm-as-judge.md) |
 | **LoRA / QLoRA** | Fine-tuning low-rank weight updates (on a 4-bit base for QLoRA) | [05](05-training/04-fine-tuning-and-peft.md) |
 | **Marginal risk** | The extra risk a model release adds beyond what existing models and tools already allow; the main frame for open-weights safety | [04](04-foundation-models/04-open-vs-closed-models.md) |
@@ -87,6 +94,7 @@ Short definitions with a pointer to where each term is explained in depth.
 | **Ontology** | The schema of a knowledge graph: entity types, relation types and constraints | [09](09-rag/05-knowledge-graphs.md) |
 | **Open-source AI (OSI definition)** | A model released with weights, full training and inference code, and detailed training-data information under terms that allow use, study, modification and sharing | [04](04-foundation-models/04-open-vs-closed-models.md) |
 | **Open-weight model** | A model whose weights can be downloaded and run, under a license that may restrict some uses; usually without training data | [04](04-foundation-models/04-open-vs-closed-models.md) |
+| **Operator fusion** | Combining several operations into one kernel so intermediates stay in fast on-chip memory | [15](15-frameworks/01-how-frameworks-work.md) |
 | **Over-smoothing** | Node representations in a deep GNN converging to the same vector after repeated averaging | [01](01-ml-foundations/07-graph-neural-networks.md) |
 | **Perplexity** | $e^{\text{cross-entropy}}$: effective branching factor of the model's predictions | [00](00-math/04-information-theory.md) |
 | **Policy gradient** | Optimizing a policy directly by raising the log-probability of actions in proportion to their advantage | [01](01-ml-foundations/09-deep-rl-and-policy-gradients.md) |
@@ -112,23 +120,28 @@ Short definitions with a pointer to where each term is explained in depth.
 | **RRF** | Reciprocal Rank Fusion: combine rankings by summing $1/(k + \text{rank})$ | [09](09-rag/01-retrieval-fundamentals.md) |
 | **Safetensors** | A safe file format for model weights; unlike pickle-based checkpoints, loading it cannot execute code | [04](04-foundation-models/04-open-vs-closed-models.md) |
 | **Sandbox** | Isolated environment (filesystem, network, process) limiting what an agent's actions can affect | [11](11-harness-engineering/01-anatomy-of-a-harness.md) |
+| **SavedModel** | TensorFlow's portable model format (graphs, weights, signatures) used by TF Serving and converters | [15](15-frameworks/04-tensorflow-deep-dive.md) |
 | **Scaling laws** | Power-law relationships between loss and parameters, data, compute | [03](03-llms/03-scaling-laws.md) |
 | **Self-consistency** | Sampling many reasoning chains and majority-voting the answers | [06](06-reasoning/01-prompting-for-reasoning.md) |
 | **SFT** | Supervised fine-tuning on (prompt, ideal response) pairs | [05](05-training/04-fine-tuning-and-peft.md) |
 | **Speculative decoding** | A cheap draft proposes tokens; the big model verifies them in one pass, losslessly | [07](07-inference/03-speculative-decoding.md) |
 | **Spotlighting** | Marking untrusted text (delimiters, datamarking, encoding) so models treat it as data | [12](12-guardrails-and-safety/02-guardrail-architecture.md) |
+| **Strides** | How many elements to skip in memory per step along each tensor dimension; lets views and transposes avoid copies | [15](15-frameworks/01-how-frameworks-work.md) |
 | **Sub-agent** | A child agent with its own context and restricted tools that returns a condensed result | [10](10-agents/04-multi-agent-systems.md), [11](11-harness-engineering/01-anatomy-of-a-harness.md) |
 | **SwiGLU** | Gated FFN: $(\text{SiLU}(xW_1) \odot xW_3)W_2$ | [01](01-ml-foundations/02-neural-networks.md) |
 | **System 1 / System 2** | Fast, intuitive answering vs. slow, deliberate reasoning; in LLMs, direct answers vs. test-time thinking | [06](06-reasoning/) |
 | **Temperature** | Divides logits before softmax; lower is more deterministic; higher softens targets in distillation | [03](03-llms/02-decoding-and-sampling.md), [05](05-training/08-knowledge-distillation.md) |
 | **Test-time compute** | Spending more inference computation (thinking, sampling, search) to improve answers | [06](06-reasoning/02-test-time-compute.md) |
 | **Text-to-Cypher / SPARQL** | An LLM translating a question into a graph query that an engine executes | [09](09-rag/05-knowledge-graphs.md) |
+| **tf.function** | TensorFlow decorator that traces Python into an optimized graph (with AutoGraph for control flow) | [15](15-frameworks/04-tensorflow-deep-dive.md) |
 | **Tokenizer** | Maps text to integer token IDs and back | [02](02-transformers/01-tokenization.md) |
 | **Tool calling** | The model emits structured requests that the application executes | [08](08-context-engineering/03-structured-outputs-and-tool-calling.md) |
 | **Top-p (nucleus) sampling** | Sample from the smallest token set with cumulative probability ≥ p | [03](03-llms/02-decoding-and-sampling.md) |
+| **torch.compile** | PyTorch's compiler: captures graphs from Python bytecode (Dynamo) and generates fused kernels (Inductor) | [15](15-frameworks/02-pytorch-deep-dive.md) |
 | **TransE** | Knowledge-graph embedding where a relation is a translation: $\mathbf{h} + \mathbf{r} \approx \mathbf{t}$ | [09](09-rag/05-knowledge-graphs.md) |
 | **Triple** | The atomic fact of a knowledge graph: (head, relation, tail) | [09](09-rag/05-knowledge-graphs.md) |
 | **TTFT / TPOT** | Time to first token / time per output token | [07](07-inference/) |
 | **VAE** | Variational autoencoder: probabilistic autoencoder trained on the ELBO, with a latent space you can sample from | [01](01-ml-foundations/06-generative-models.md) |
 | **Value function** | Expected future return from a state ($V$) or a state–action pair ($Q$) under a policy | [01](01-ml-foundations/08-reinforcement-learning.md) |
 | **VQ-VAE** | VAE with a discrete codebook latent; turns images and audio into tokens | [01](01-ml-foundations/06-generative-models.md) |
+| **XLA** | Google's compiler for linear algebra graphs; used by JAX, TensorFlow (`jit_compile`) and TPUs | [15](15-frameworks/04-tensorflow-deep-dive.md) |

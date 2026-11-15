@@ -41,6 +41,10 @@ An annotated list of the papers and posts that define modern AI engineering, gro
 | | Hochreiter & Schmidhuber, [LSTM](https://www.bioinf.jku.at/publications/older/2604.pdf) (1997) | Gated recurrence; ancestor of modern linear RNNs |
 | | Mikolov et al., [word2vec](https://arxiv.org/abs/1301.3781) (2013) | Learned word embeddings |
 | | Sutton, [The Bitter Lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) (2019) | The philosophy behind scaling |
+| ⭐ | Paszke et al., [PyTorch: An Imperative Style, High-Performance Deep Learning Library](https://arxiv.org/abs/1912.01703) (2019) | The design of PyTorch |
+| | Abadi et al., [TensorFlow: A System for Large-Scale Machine Learning](https://www.usenix.org/conference/osdi16/technical-sessions/presentation/abadi) (OSDI 2016) | The design of TensorFlow |
+| | Ansel et al., [PyTorch 2: TorchDynamo and TorchInductor](https://dl.acm.org/doi/10.1145/3620665.3640366) (ASPLOS 2024) | How `torch.compile` works |
+| | Frostig, Johnson & Leary, [Compiling Machine Learning Programs via High-Level Tracing (JAX)](https://mlsys.org/Conferences/doc/2018/146.pdf) (SysML 2018) | The idea behind JAX |
 
 ## 2. Attention and transformers
 

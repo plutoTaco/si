@@ -34,8 +34,8 @@ flowchart TB
 
 ## Stage 2: How models work (≈6 weeks)
 
-**Read:** [02-transformers](02-transformers/), [03-llms](03-llms/), [04-foundation-models](04-foundation-models/)
-**Build:** [`code/02_bpe_tokenizer.py`](code/02_bpe_tokenizer.py), [`code/03_attention_numpy.py`](code/03_attention_numpy.py), [`code/04_mini_gpt.py`](code/04_mini_gpt.py), [`code/05_sampling.py`](code/05_sampling.py), [`code/15_model_sizing.py`](code/15_model_sizing.py)
+**Read:** [02-transformers](02-transformers/), [03-llms](03-llms/), [04-foundation-models](04-foundation-models/), and [15-frameworks](15-frameworks/) alongside (start with the PyTorch walkthrough before building the mini-GPT)
+**Build:** [`code/17_pytorch_walkthrough.py`](code/17_pytorch_walkthrough.py) (and optionally [`code/18_tensorflow_walkthrough.py`](code/18_tensorflow_walkthrough.py)), [`code/02_bpe_tokenizer.py`](code/02_bpe_tokenizer.py), [`code/03_attention_numpy.py`](code/03_attention_numpy.py), [`code/04_mini_gpt.py`](code/04_mini_gpt.py), [`code/05_sampling.py`](code/05_sampling.py), [`code/15_model_sizing.py`](code/15_model_sizing.py)
 
 **Checkpoint: you can**
 - [ ] Write scaled dot-product attention from memory, with shapes and the causal mask
@@ -46,6 +46,7 @@ flowchart TB
 - [ ] Explain temperature, top-p and why greedy decoding repeats itself
 - [ ] State the Chinchilla result and why production models are "over-trained" anyway
 - [ ] Explain open-weight vs open-source vs closed models, read a model license, and decide between an API and self-hosting for a given use case, including GPU sizing and the cost break-even
+- [ ] Write a PyTorch training loop from memory (autocast, clipping, LR schedule, eval, checkpoint), explain eager vs graph execution, and explain what `torch.compile` and `tf.function` do and why they retrace
 
 ## Stage 3: How models are made (≈6 weeks)
 
@@ -123,6 +124,7 @@ Rate yourself 0–3 on each row (0 = never heard of it, 1 = can explain it, 2 = 
 | Security | Threat modeling, prompt injection, guardrails, sandboxing | 12 |
 | Evaluation | Benchmarks, LLM-as-judge, eval-driven development | 13 |
 | Operations | Observability, cost/latency, reliability | 14 |
+| Frameworks | PyTorch internals and training loops, TensorFlow/Keras, compilers, export and deployment, JAX basics | 15 |
 
 A "world-class AI engineer" is roughly a 2+ across the board and a 3 in at least three areas.
 

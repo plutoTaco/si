@@ -1,3 +1,4 @@
 numpy>=1.26
-torch>=2.3          # only for 04_mini_gpt.py and 10_vae_gan.py
+torch>=2.3          # only for 04_mini_gpt.py, 10_vae_gan.py and 17_pytorch_walkthrough.py
 anthropic>=2.8      # only for 07_agent_harness.py --live
+# tensorflow>=2.16  # only for 18_tensorflow_walkthrough.py; install separately (large download)

@@ -128,7 +128,7 @@ Tools like Unsloth, Axolotl, TRL and torchtune handle this for you.
 - ⭐ Rajbhandari et al., [ZeRO: Memory Optimizations Toward Training Trillion Parameter Models](https://arxiv.org/abs/1910.02054) (2019)
 - Shoeybi et al., [Megatron-LM](https://arxiv.org/abs/1909.08053) (2019); Narayanan et al., [Efficient Large-Scale LM Training on GPU Clusters](https://arxiv.org/abs/2104.04473) (2021)
 - Huang et al., [GPipe](https://arxiv.org/abs/1811.06965) (2018)
-- Zhao et al., [PyTorch FSDP](https://arxiv.org/abs/2304.11277) (2023)
+- Zhao et al., [PyTorch FSDP](https://arxiv.org/abs/2304.11277) (2023); how DDP, FSDP2 and DTensor look in code: [15-frameworks/02](../15-frameworks/02-pytorch-deep-dive.md)
 - Liu et al., [Ring Attention](https://arxiv.org/abs/2310.01889) (2023)
 - DeepSeek-AI, [DeepSeek-V3 Technical Report](https://arxiv.org/abs/2412.19437) §3 (2024): DualPipe, FP8, EP all-to-all
 

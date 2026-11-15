@@ -14,6 +14,7 @@ Every module explains the **why**, derives the **math** where it matters, draws 
 flowchart LR
     subgraph F["Foundations"]
         M0["00 Math"] --> M1["01 ML & Deep Learning"]
+        M1 -.-> M15["15 Frameworks:<br/>PyTorch & TensorFlow"]
     end
     subgraph C["How models work"]
         M2["02 Transformers"] --> M3["03 LLMs"] --> M4["04 Foundation Models"]
@@ -52,12 +53,13 @@ flowchart LR
 | 12 | [Guardrails & Safety](12-guardrails-and-safety/) | Threat models (OWASP LLM & Agentic Top 10), prompt injection, layered guardrail architecture, secure-by-design agents, alignment & interpretability, abliteration and refusal directions |
 | 13 | [Evaluation](13-evaluation/) | Benchmarks and their pitfalls, LLM-as-judge, eval-driven development, agent evals |
 | 14 | [Production & LLMOps](14-production/) | Observability, tracing, cost & latency engineering, caching, routing, reliability patterns |
+| 15 | [Deep Learning Frameworks](15-frameworks/) | How frameworks work inside (tensors, dispatch, autodiff, compilers), PyTorch and TensorFlow/Keras deep dives with complete walkthroughs, and how they compare with JAX. Read alongside modules 01–02 |
 
 Supporting material:
 
 - [ROADMAP.md](ROADMAP.md): a staged learning path with checkpoints and a skills matrix
 - [papers/](papers/): an annotated reading list of the papers that define the field, ordered by priority
-- [code/](code/): from-scratch implementations (autograd, BPE tokenizer, attention, mini-GPT, sampling, RAG, agent harness, guardrails, convolutions, VAE vs GAN, graph neural network, knowledge graph, distillation, reinforcement learning, model sizing and cost, refusal directions)
+- [code/](code/): from-scratch implementations (autograd, BPE tokenizer, attention, mini-GPT, sampling, RAG, agent harness, guardrails, convolutions, VAE vs GAN, graph neural network, knowledge graph, distillation, reinforcement learning, model sizing and cost, refusal directions, complete PyTorch and TensorFlow walkthroughs)
 - [projects/](projects/): capstone projects that tie modules together
 - [GLOSSARY.md](GLOSSARY.md): terms you will see everywhere
 
@@ -95,7 +97,7 @@ cd code
 python 01_micrograd.py
 ```
 
-Most scripts need only Python 3.10+ and NumPy. `04_mini_gpt.py` and `10_vae_gan.py` need PyTorch. See [code/README.md](code/README.md).
+Most scripts need only Python 3.10+ and NumPy. `04_mini_gpt.py`, `10_vae_gan.py` and `17_pytorch_walkthrough.py` need PyTorch; `18_tensorflow_walkthrough.py` needs TensorFlow. See [code/README.md](code/README.md).
 
 ## Core references used throughout
 
