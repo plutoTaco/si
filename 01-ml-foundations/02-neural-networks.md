@@ -1,5 +1,7 @@
 # Neural Networks
 
+> This chapter is the compact version. For the complete A–Z treatment (history, backprop in matrix form, a full from-scratch library, the architecture zoo, frameworks and a practical training guide), see [16-neural-networks](../16-neural-networks/).
+
 ## 1. The neuron
 
 A neuron computes a weighted sum of its inputs plus a bias, then applies a nonlinearity:

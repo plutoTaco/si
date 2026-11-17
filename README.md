@@ -14,6 +14,7 @@ Every module explains the **why**, derives the **math** where it matters, draws 
 flowchart LR
     subgraph F["Foundations"]
         M0["00 Math"] --> M1["01 ML & Deep Learning"]
+        M16["16 Neural Networks A–Z"] -.-> M1
         M1 -.-> M15["15 Frameworks:<br/>PyTorch & TensorFlow"]
     end
     subgraph C["How models work"]
@@ -54,12 +55,13 @@ flowchart LR
 | 13 | [Evaluation](13-evaluation/) | Benchmarks and their pitfalls, LLM-as-judge, eval-driven development, agent evals |
 | 14 | [Production & LLMOps](14-production/) | Observability, tracing, cost & latency engineering, caching, routing, reliability patterns |
 | 15 | [Deep Learning Frameworks](15-frameworks/) | How frameworks work inside (tensors, dispatch, autodiff, compilers), PyTorch and TensorFlow/Keras deep dives with complete walkthroughs, and how they compare with JAX. Read alongside modules 01–02 |
+| 16 | [Neural Networks: The Complete A–Z Guide](16-neural-networks/) | Everything about neural networks in one path: what they are, how they learn (backprop in matrix form), building a full library from scratch, the architecture zoo, every major framework and tool, a practical training/debugging/deployment guide, and an A–Z reference. A good entry point if neural networks are new to you |
 
 Supporting material:
 
 - [ROADMAP.md](ROADMAP.md): a staged learning path with checkpoints and a skills matrix
 - [papers/](papers/): an annotated reading list of the papers that define the field, ordered by priority
-- [code/](code/): from-scratch implementations (autograd, BPE tokenizer, attention, mini-GPT, sampling, RAG, agent harness, guardrails, convolutions, VAE vs GAN, graph neural network, knowledge graph, distillation, reinforcement learning, model sizing and cost, refusal directions, complete PyTorch and TensorFlow walkthroughs)
+- [code/](code/): from-scratch implementations (autograd, BPE tokenizer, attention, mini-GPT, sampling, RAG, agent harness, guardrails, convolutions, VAE vs GAN, graph neural network, knowledge graph, distillation, reinforcement learning, model sizing and cost, refusal directions, complete PyTorch and TensorFlow walkthroughs, a NumPy neural-network library)
 - [projects/](projects/): capstone projects that tie modules together
 - [GLOSSARY.md](GLOSSARY.md): terms you will see everywhere
 

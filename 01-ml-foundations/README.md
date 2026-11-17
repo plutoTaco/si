@@ -55,7 +55,7 @@ timeline
 - [`code/11_gnn_numpy.py`](../code/11_gnn_numpy.py): a graph convolutional network from scratch, semi-supervised node classification, over-smoothing
 - [`code/14_rl_numpy.py`](../code/14_rl_numpy.py): bandits, value iteration, Q-learning and REINFORCE on the same gridworld
 
-When you're ready to build these with a real framework instead of from scratch, see [15-frameworks](../15-frameworks/) for PyTorch and TensorFlow deep dives and walkthroughs.
+For a single end-to-end path through neural networks (theory, a from-scratch library, the architecture zoo, tools and practical training advice), see [16-neural-networks](../16-neural-networks/). When you're ready to build these with a real framework instead of from scratch, see [15-frameworks](../15-frameworks/) for PyTorch and TensorFlow deep dives and walkthroughs.
 
 ## Best external resources
 

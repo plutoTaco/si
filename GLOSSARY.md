@@ -59,6 +59,7 @@ Short definitions with a pointer to where each term is explained in depth.
 | **GNN** | Graph neural network: learns on graphs by passing messages between connected nodes | [01](01-ml-foundations/07-graph-neural-networks.md) |
 | **Goodput** | Requests per second that meet their latency SLOs | [07](07-inference/) |
 | **GQA** | Grouped-query attention: groups of query heads share K/V heads to shrink the KV cache | [02](02-transformers/03-attention.md) |
+| **Gradient checking** | Verifying a backward pass by comparing it with finite-difference estimates of the gradient | [16](16-neural-networks/03-build-one-from-scratch.md) |
 | **Graph break** | A point where `torch.compile` can't capture code into its graph and falls back to Python | [15](15-frameworks/02-pytorch-deep-dive.md) |
 | **GRPO** | Group Relative Policy Optimization: RL with group-normalized rewards as advantages, no critic | [05](05-training/06-rl-for-reasoning.md) |
 | **Guardrails** | Controls around a model that keep a system within acceptable behavior | [12](12-guardrails-and-safety/) |
@@ -68,6 +69,7 @@ Short definitions with a pointer to where each term is explained in depth.
 | **HNSW** | Hierarchical graph index for approximate nearest-neighbor search | [09](09-rag/01-retrieval-fundamentals.md) |
 | **Hooks** | Harness code that runs at fixed points (before/after tool use, at stop) outside the model's control | [11](11-harness-engineering/01-anatomy-of-a-harness.md) |
 | **Hybrid search** | Combining lexical (BM25) and dense retrieval, e.g. with RRF | [09](09-rag/01-retrieval-fundamentals.md) |
+| **Hyperparameter** | A setting you choose rather than learn (learning rate, batch size, depth); the learning rate matters most | [16](16-neural-networks/06-practical-guide.md) |
 | **In-context learning** | Learning a task from instructions or examples in the prompt, without weight updates | [03](03-llms/04-in-context-learning-and-emergence.md) |
 | **Induction head** | Attention circuit that copies what followed an earlier occurrence of the current token | [03](03-llms/04-in-context-learning-and-emergence.md) |
 | **Instruction hierarchy** | Training models to prioritize system > user > tool-output instructions | [12](12-guardrails-and-safety/02-guardrail-architecture.md) |
@@ -90,6 +92,7 @@ Short definitions with a pointer to where each term is explained in depth.
 | **MLA** | Multi-head Latent Attention: caches a compressed latent instead of full K/V | [02](02-transformers/06-architecture-variants.md) |
 | **MoE** | Mixture-of-Experts: a router sends each token to a few of many expert FFNs | [02](02-transformers/06-architecture-variants.md) |
 | **Multi-armed bandit** | One-state RL problem of choosing among options with unknown payoffs; basis of adaptive A/B tests and routing | [01](01-ml-foundations/08-reinforcement-learning.md) |
+| **Neural network** | A function built from layers of weighted sums and nonlinearities, trained by gradient descent | [16](16-neural-networks/) |
 | **On-policy distillation** | The student generates; the teacher scores each of its tokens; fixes exposure bias | [05](05-training/08-knowledge-distillation.md) |
 | **Ontology** | The schema of a knowledge graph: entity types, relation types and constraints | [09](09-rag/05-knowledge-graphs.md) |
 | **Open-source AI (OSI definition)** | A model released with weights, full training and inference code, and detailed training-data information under terms that allow use, study, modification and sharing | [04](04-foundation-models/04-open-vs-closed-models.md) |
@@ -141,7 +144,9 @@ Short definitions with a pointer to where each term is explained in depth.
 | **TransE** | Knowledge-graph embedding where a relation is a translation: $\mathbf{h} + \mathbf{r} \approx \mathbf{t}$ | [09](09-rag/05-knowledge-graphs.md) |
 | **Triple** | The atomic fact of a knowledge graph: (head, relation, tail) | [09](09-rag/05-knowledge-graphs.md) |
 | **TTFT / TPOT** | Time to first token / time per output token | [07](07-inference/) |
+| **Universal approximation theorem** | A one-hidden-layer network can approximate any continuous function on a bounded domain, given enough units | [16](16-neural-networks/01-what-is-a-neural-network.md) |
 | **VAE** | Variational autoencoder: probabilistic autoencoder trained on the ELBO, with a latent space you can sample from | [01](01-ml-foundations/06-generative-models.md) |
 | **Value function** | Expected future return from a state ($V$) or a state–action pair ($Q$) under a policy | [01](01-ml-foundations/08-reinforcement-learning.md) |
 | **VQ-VAE** | VAE with a discrete codebook latent; turns images and audio into tokens | [01](01-ml-foundations/06-generative-models.md) |
+| **Weight initialization (He / Xavier)** | Choosing the scale of random starting weights so activations stay well-scaled through depth | [16](16-neural-networks/02-how-neural-networks-learn.md) |
 | **XLA** | Google's compiler for linear algebra graphs; used by JAX, TensorFlow (`jit_compile`) and TPUs | [15](15-frameworks/04-tensorflow-deep-dive.md) |

@@ -15,6 +15,10 @@ An annotated list of the papers and posts that define modern AI engineering, gro
 | | Paper | Why it matters |
 |---|-------|----------------|
 | ⭐ | Rumelhart, Hinton & Williams, [Learning representations by back-propagating errors](https://www.nature.com/articles/323533a0) (1986) | Backpropagation |
+| ⭐ | LeCun, Bengio & Hinton, [Deep learning](https://www.nature.com/articles/nature14539) (Nature, 2015) | The field's own overview |
+| | Glorot & Bengio, [Understanding the difficulty of training deep feedforward networks](https://proceedings.mlr.press/v9/glorot10a.html) (2010); He et al., [Delving Deep into Rectifiers](https://arxiv.org/abs/1502.01852) (2015) | Xavier and He initialization |
+| | Bergstra & Bengio, [Random Search for Hyper-Parameter Optimization](https://www.jmlr.org/papers/v13/bergstra12a.html) (2012) | Why random search beats grid search |
+| | Sundararajan et al., [Integrated Gradients](https://arxiv.org/abs/1703.01365) (2017); Lundberg & Lee, [SHAP](https://arxiv.org/abs/1705.07874) (2017) | Explaining a network's predictions |
 | ⭐ | Kingma & Ba, [Adam](https://arxiv.org/abs/1412.6980) (2014); Loshchilov & Hutter, [AdamW](https://arxiv.org/abs/1711.05101) (2017) | The optimizer behind every LLM |
 | ⭐ | He et al., [Deep Residual Learning (ResNet)](https://arxiv.org/abs/1512.03385) (2015) | Residual connections make depth trainable |
 | ⭐ | Krizhevsky et al., [ImageNet Classification with Deep CNNs (AlexNet)](https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html) (2012) | The start of the deep learning era |
@@ -288,6 +292,7 @@ An annotated list of the papers and posts that define modern AI engineering, gro
 | ⭐ Prince, [Understanding Deep Learning](https://udlbook.github.io/udlbook/) (2023, free) | Modern deep learning, rigorous and visual |
 | ⭐ Deisenroth et al., [Mathematics for Machine Learning](https://mml-book.github.io/) (free) | The math |
 | ⭐ Karpathy, [Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html) | Building micrograd → GPT |
+| ⭐ Nielsen, [Neural Networks and Deep Learning](http://neuralnetworksanddeeplearning.com/) (free) | A neural network from scratch, with clear math |
 | ⭐ Chip Huyen, *AI Engineering* (O'Reilly, 2025) | Building applications on foundation models |
 | ⭐ Stanford [CS336: Language Modeling from Scratch](https://stanford-cs336.github.io/) | Building and training LMs end to end |
 | Google DeepMind, [How to Scale Your Model](https://jax-ml.github.io/scaling-book/) | Systems for training and inference |

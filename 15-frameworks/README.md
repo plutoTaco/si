@@ -36,6 +36,8 @@ flowchart TB
 5. [TensorFlow Walkthrough](05-tensorflow-walkthrough.md): a complete guide with Keras 3 and low-level TensorFlow, from tensors to custom training loops, data pipelines, export and TensorBoard
 6. [PyTorch vs TensorFlow vs JAX](06-pytorch-vs-tensorflow-vs-jax.md): side-by-side code, architecture comparison, interoperability (ONNX, safetensors, Keras multi-backend), how to choose, migration tips
 
+For the wider tool landscape (MLX, scikit-learn, Rust and C++ engines, mobile and browser runtimes, experiment tracking and tuning tools), see [16-neural-networks/05](../16-neural-networks/05-frameworks-and-tools.md).
+
 ## Hands-on
 
 - [`code/17_pytorch_walkthrough.py`](../code/17_pytorch_walkthrough.py): every concept from the PyTorch walkthrough in one runnable script (CPU is fine)

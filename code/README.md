@@ -22,6 +22,7 @@ Small, readable implementations of the core ideas in this curriculum. Each scrip
 | [`16_refusal_direction_toy.py`](16_refusal_direction_toy.py) | The linear algebra of abliteration on synthetic activations: difference-of-means direction, ablation, weight orthogonalization (checked equivalent), activation addition. No real model | [12](../12-guardrails-and-safety/05-abliteration.md) | numpy |
 | [`17_pytorch_walkthrough.py`](17_pytorch_walkthrough.py) | A complete PyTorch tour: tensors and views, autograd (custom Function, hooks), `nn.Module`, Dataset/DataLoader, a production training loop (AdamW groups, warmup + cosine, autocast, clipping, eval, checkpoint/resume), `torch.compile`, `torch.export`, the profiler | [15](../15-frameworks/03-pytorch-walkthrough.md) | torch |
 | [`18_tensorflow_walkthrough.py`](18_tensorflow_walkthrough.py) | A complete TensorFlow + Keras 3 tour: tensors and variables, GradientTape, `tf.function` tracing and AutoGraph, `tf.data`, three ways to build Keras models, `fit` with callbacks, a custom training loop, mixed precision, `.keras`/SavedModel/LiteRT export | [15](../15-frameworks/05-tensorflow-walkthrough.md) | tensorflow |
+| [`19_nn_from_scratch.py`](19_nn_from_scratch.py) | A complete neural-network library in NumPy: Linear, ReLU/Tanh/Sigmoid, Dropout, BatchNorm, Sequential, cross-entropy and MSE, SGD+momentum and AdamW, gradient checks, save/load; solves XOR, fits sin(x), classifies spirals | [16](../16-neural-networks/03-build-one-from-scratch.md) | numpy |
 
 ## Setup
 
@@ -35,7 +36,7 @@ Activate it (`source .venv/bin/activate` on macOS/Linux, `.venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-`numpy` covers scripts 03, 05, 06, 09, 11, 12, 13, 14 and 16. `torch` is only for `04_mini_gpt.py`, `10_vae_gan.py` and `17_pytorch_walkthrough.py` (CPU is fine). `tensorflow` is only for `18_tensorflow_walkthrough.py` (install it separately: `pip install tensorflow`). `anthropic` is only for `07_agent_harness.py --live`.
+`numpy` covers scripts 03, 05, 06, 09, 11, 12, 13, 14, 16 and 19. `torch` is only for `04_mini_gpt.py`, `10_vae_gan.py` and `17_pytorch_walkthrough.py` (CPU is fine). `tensorflow` is only for `18_tensorflow_walkthrough.py` (install it separately: `pip install tensorflow`). `anthropic` is only for `07_agent_harness.py --live`.
 
 ## Run
 
@@ -58,6 +59,7 @@ python 15_model_sizing.py
 python 16_refusal_direction_toy.py
 python 17_pytorch_walkthrough.py
 python 18_tensorflow_walkthrough.py
+python 19_nn_from_scratch.py
 ```
 
 Typical results on a laptop CPU:
@@ -82,6 +84,7 @@ Typical results on a laptop CPU:
 | 16 | < 1 s | The recovered direction matches the planted one (cosine 0.99); ablation takes refusals from 100% to 0% with topic accuracy unchanged; weight edits match per-layer ablation to 1e-14 |
 | 17 | ~40 s | Views share memory; gradients accumulate until cleared; 100% validation accuracy with checkpoint/resume; `torch.compile` runs (or explains that the CPU backend needs a C++ compiler); `torch.export` graph matches the model |
 | 18 | ~15 s | One trace for same-shaped calls, retracing on new shapes; AutoGraph converts `if`/`for`; `fit` and a custom loop both reach ~100%; `.keras`, SavedModel and LiteRT exports all reproduce the model |
+| 19 | ~3 s | Every layer's backward pass matches finite differences (≈1e-7); linear model 50% vs MLP 100% on XOR; sin(x) fit to MSE 0.00003; momentum and AdamW train far faster than plain SGD; reloaded weights reproduce predictions |
 
 ## Live mode for the harness
 
