@@ -2,6 +2,8 @@
 
 This is the order to work through the repo, with a checkpoint at the end of each stage. Times assume ~10 focused hours a week; halve them if full-time.
 
+Prefer to start with video? [VIDEOS.md](VIDEOS.md) has a 16-hour core path and the best videos for each module, each paired with the chapter to read next.
+
 ```mermaid
 flowchart TB
     S1["Stage 1 · Foundations<br/>00 Math · 01 ML/DL<br/>≈6 weeks"]

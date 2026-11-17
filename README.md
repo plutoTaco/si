@@ -61,6 +61,7 @@ Supporting material:
 
 - [ROADMAP.md](ROADMAP.md): a staged learning path with checkpoints and a skills matrix
 - [papers/](papers/): an annotated reading list of the papers that define the field, ordered by priority
+- [VIDEOS.md](VIDEOS.md): the best free videos and lecture courses for every module, with a 16-hour core path to start with
 - [code/](code/): from-scratch implementations (autograd, BPE tokenizer, attention, mini-GPT, sampling, RAG, agent harness, guardrails, convolutions, VAE vs GAN, graph neural network, knowledge graph, distillation, reinforcement learning, model sizing and cost, refusal directions, complete PyTorch and TensorFlow walkthroughs, a NumPy neural-network library)
 - [projects/](projects/): capstone projects that tie modules together
 - [GLOSSARY.md](GLOSSARY.md): terms you will see everywhere
