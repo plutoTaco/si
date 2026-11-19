@@ -90,13 +90,15 @@ This single idea powers:
 
 ### Singular Value Decomposition (SVD)
 
-Every matrix factors as $W = U \Sigma V^\top$ (orthogonal $U, V$; diagonal $\Sigma$ of non-negative singular values $\sigma_1 \ge \sigma_2 \ge \dots$). Keeping the top-$r$ singular values gives the **best rank-$r$ approximation** (Eckart–Young theorem). If a weight matrix's singular values decay fast, it is "effectively low-rank" and compressible.
+Every matrix factors as $W = U \Sigma V^\top$ (orthogonal $U, V$; diagonal $\Sigma$ of non-negative singular values $\sigma_1 \ge \sigma_2 \ge \dots$). Keeping the top-$r$ singular values gives the **best rank-$r$ approximation** (Eckart–Young theorem). If a weight matrix's singular values decay fast, it is "effectively low-rank" and compressible. Geometry, PCA and worked numbers: [06, section 7](06-eigenvectors-and-the-svd.md#7-the-svd-eigenvectors-for-every-matrix).
 
 ## 6. Eigenvalues (just enough)
 
 $A\mathbf{v} = \lambda \mathbf{v}$: $\mathbf{v}$ is a direction that $A$ only stretches. Why care:
 - **Repeated multiplication** by a matrix (as in an RNN unrolled over time, or a deep network without residuals) blows up if the largest $|\lambda| > 1$ and vanishes if $< 1$. This is the linear-algebra root of **exploding/vanishing gradients** ([01-ml-foundations/04](../01-ml-foundations/04-sequence-models.md)).
 - The **Hessian**'s eigenvalues describe the curvature of the loss surface; the largest one bounds the stable learning rate for gradient descent ($\eta < 2/\lambda_{\max}$).
+
+For the full treatment (geometry, computing them, the spectral theorem, the SVD, PCA, and seven places eigenvectors show up in AI, from learning-rate stability and RoPE to graph Laplacians and attention rank collapse), see [06 · Eigenvectors, Eigenvalues & the SVD](06-eigenvectors-and-the-svd.md).
 
 ## 7. Projections: the heart of attention
 

@@ -39,7 +39,7 @@ flowchart LR
 
 | # | Module | What you will understand |
 |---|--------|--------------------------|
-| 00 | [Math Foundations](00-math/) | Linear algebra, calculus & autodiff, probability, information theory, optimization: exactly the parts deep learning uses |
+| 00 | [Math Foundations](00-math/) | Linear algebra, calculus & autodiff, probability, information theory, optimization, eigenvectors & the SVD (PCA, low rank, stability): exactly the parts deep learning uses |
 | 01 | [ML & Deep Learning Foundations](01-ml-foundations/) | Learning from data, neural networks, backprop, training deep nets, sequence models before transformers, CNNs, autoencoders, VAEs and GANs, graph neural networks, reinforcement learning (MDPs, Q-learning, policy gradients, PPO) |
 | 02 | [Transformers](02-transformers/) | Tokenization, embeddings, positional encoding (RoPE), attention math, the transformer block, parameter/FLOP/memory arithmetic, MoE, GQA/MLA, hybrid linear attention |
 | 03 | [Large Language Models](03-llms/) | How an LLM works end to end, the language-modeling objective, decoding & sampling, scaling laws, in-context learning |
@@ -55,14 +55,14 @@ flowchart LR
 | 13 | [Evaluation](13-evaluation/) | Benchmarks and their pitfalls, LLM-as-judge, eval-driven development, agent evals |
 | 14 | [Production & LLMOps](14-production/) | Observability, tracing, cost & latency engineering, caching, routing, reliability patterns |
 | 15 | [Deep Learning Frameworks](15-frameworks/) | How frameworks work inside (tensors, dispatch, autodiff, compilers), PyTorch and TensorFlow/Keras deep dives with complete walkthroughs, and how they compare with JAX. Read alongside modules 01–02 |
-| 16 | [Neural Networks: The Complete A–Z Guide](16-neural-networks/) | Everything about neural networks in one path: what they are, how they learn (backprop in matrix form), building a full library from scratch, the architecture zoo, every major framework and tool, a practical training/debugging/deployment guide, and an A–Z reference. A good entry point if neural networks are new to you |
+| 16 | [Neural Networks: The Complete A–Z Guide](16-neural-networks/) | Everything about neural networks in one path: what they are, how they learn (backprop in matrix form), building a full library from scratch, the architecture zoo, every major framework and tool, a practical training/debugging/deployment guide, an A–Z reference, and a complete guide to activation functions (ReLU to SwiGLU). A good entry point if neural networks are new to you |
 
 Supporting material:
 
 - [ROADMAP.md](ROADMAP.md): a staged learning path with checkpoints and a skills matrix
 - [papers/](papers/): an annotated reading list of the papers that define the field, ordered by priority
 - [VIDEOS.md](VIDEOS.md): the best free videos and lecture courses for every module, with a 16-hour core path to start with
-- [code/](code/): from-scratch implementations (autograd, BPE tokenizer, attention, mini-GPT, sampling, RAG, agent harness, guardrails, convolutions, VAE vs GAN, graph neural network, knowledge graph, distillation, reinforcement learning, model sizing and cost, refusal directions, complete PyTorch and TensorFlow walkthroughs, a NumPy neural-network library)
+- [code/](code/): from-scratch implementations (autograd, BPE tokenizer, attention, mini-GPT, sampling, RAG, agent harness, guardrails, convolutions, VAE vs GAN, graph neural network, knowledge graph, distillation, reinforcement learning, model sizing and cost, refusal directions, complete PyTorch and TensorFlow walkthroughs, a NumPy neural-network library, an activation-function lab, an eigenvector and SVD lab)
 - [projects/](projects/): capstone projects that tie modules together
 - [GLOSSARY.md](GLOSSARY.md): terms you will see everywhere
 

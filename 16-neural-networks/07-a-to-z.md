@@ -5,7 +5,7 @@ A reference for the terms you'll meet, one line each, with a link to where they'
 [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [Q](#q) · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w) · [X](#x) · [Y](#y) · [Z](#z)
 
 ## A
-- **Activation function**: the nonlinearity applied after each layer's weighted sum (ReLU, GELU, tanh, sigmoid). [01](01-what-is-a-neural-network.md#6-activation-functions)
+- **Activation function**: the nonlinearity applied after each layer's weighted sum (ReLU, GELU, SwiGLU, tanh, sigmoid). [08](08-activation-functions.md)
 - **Adam / AdamW**: adaptive optimizers with per-parameter step sizes; AdamW decouples weight decay. [00-math/05](../00-math/05-optimization.md)
 - **Attention**: weighting other positions by learned relevance, the core of transformers. [02-transformers/03](../02-transformers/03-attention.md)
 - **Augmentation**: random transformations of training data that teach invariances. [06](06-practical-guide.md)
@@ -26,6 +26,7 @@ A reference for the terms you'll meet, one line each, with a link to where they'
 - **Cross-entropy**: the standard classification loss, $-\log$ of the probability of the correct class. [00-math/04](../00-math/04-information-theory.md)
 
 ## D
+- **Dead ReLU**: a ReLU unit that outputs 0 for every input, so it gets no gradient and never recovers. [08](08-activation-functions.md#4-rectifiers-relu-and-its-variants)
 - **Deep learning**: machine learning with many-layered neural networks.
 - **Diffusion model**: a generative model that learns to reverse a gradual noising process. [04-foundation-models/02](../04-foundation-models/02-multimodal-models.md)
 - **Dropout**: randomly zeroing activations during training to prevent overfitting. [03](03-build-one-from-scratch.md)
@@ -46,6 +47,8 @@ A reference for the terms you'll meet, one line each, with a link to where they'
 ## G
 - **GAN**: a generator trained to fool a discriminator. [01-ml-foundations/06](../01-ml-foundations/06-generative-models.md)
 - **Gating**: multiplying by a learned 0–1 signal to control information flow (LSTM, SwiGLU).
+- **GELU**: $x\,\Phi(x)$, a smooth ReLU used in BERT, GPT-2/3 and ViT. [08](08-activation-functions.md#5-smooth-self-gated-activations-gelu-silu-mish)
+- **GLU (gated linear unit)**: an activation of one projection multiplied by another projection; SwiGLU and GeGLU are the LLM versions. [08](08-activation-functions.md#6-gated-linear-units-why-every-modern-llm-uses-swiglu)
 - **GNN (graph neural network)**: a network that passes messages between connected nodes. [01-ml-foundations/07](../01-ml-foundations/07-graph-neural-networks.md)
 - **Gradient**: the vector of partial derivatives of the loss with respect to every parameter.
 - **Gradient clipping**: rescaling gradients whose norm exceeds a threshold.
@@ -71,6 +74,7 @@ A reference for the terms you'll meet, one line each, with a link to where they'
 ## L
 - **Layer**: a group of neurons that transforms its input together, usually one matrix multiply plus a nonlinearity.
 - **Layer normalization / RMSNorm**: normalizing over features within each example; standard in transformers.
+- **Leaky ReLU**: $\max(\alpha z, z)$ with a small $\alpha$; a ReLU that cannot die. [08](08-activation-functions.md#4-rectifiers-relu-and-its-variants)
 - **Learning rate**: the step size of gradient descent; the most important hyperparameter.
 - **Logits**: raw output scores before softmax.
 - **Loss function**: the number training minimizes. [02](02-how-neural-networks-learn.md#1-loss-functions-defining-wrong)
@@ -107,10 +111,15 @@ A reference for the terms you'll meet, one line each, with a link to where they'
 - **RNN (recurrent neural network)**: processes sequences step by step with a hidden state. [01-ml-foundations/04](../01-ml-foundations/04-sequence-models.md)
 
 ## S
+- **Saturation**: an activation's flat region (sigmoid, tanh at large inputs) where gradients nearly vanish. [08](08-activation-functions.md#3-squashing-functions-sigmoid-and-tanh)
+- **SELU**: a scaled ELU that keeps activations at zero mean and unit variance on its own. [08](08-activation-functions.md#4-rectifiers-relu-and-its-variants)
 - **Sigmoid**: $1/(1+e^{-z})$, squashes to (0, 1); used for binary outputs and gates.
-- **Softmax**: turns logits into a probability distribution.
+- **SiLU / Swish**: $z\,\sigma(z)$; the gate inside SwiGLU, and the activation in EfficientNet, YOLO and Mamba. [08](08-activation-functions.md#5-smooth-self-gated-activations-gelu-silu-mish)
+- **Softmax**: turns logits into a probability distribution. [08](08-activation-functions.md#8-output-activations-and-normalizers)
+- **Squared ReLU**: $\max(0, z)^2$; sparse and GLU-like, used in Primer and Nemotron-H. [08](08-activation-functions.md#7-power-and-sparse-activations)
 - **Stochastic gradient descent (SGD)**: gradient descent on random mini-batches.
 - **Stride**: how far a convolution filter moves between positions.
+- **SwiGLU**: $(\text{SiLU}(xW_{\text{gate}}) \odot xW_{\text{up}})W_{\text{down}}$, the feed-forward block in most modern LLMs. [08](08-activation-functions.md#6-gated-linear-units-why-every-modern-llm-uses-swiglu)
 
 ## T
 - **Tensor**: an n-dimensional array, the basic data structure of frameworks. [15-frameworks/01](../15-frameworks/01-how-frameworks-work.md)

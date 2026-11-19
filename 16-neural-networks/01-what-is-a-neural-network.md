@@ -109,6 +109,8 @@ That's the entire computation. A transformer is the same idea with different lay
 | SiLU / Swish | $z\,\sigma(z)$ | ≈ ℝ | Modern CNNs, inside SwiGLU |
 | **Softmax** | $\frac{e^{z_i}}{\sum_j e^{z_j}}$ | probabilities | Output layer for classification |
 
+These are the essentials. For every activation in industry use (SwiGLU and the gated family, squared ReLU, hard-swish, SELU and more), with plots, derivatives, which models use what, and how activation and initialization interact, see [08 · Activation Functions](08-activation-functions.md).
+
 **Why nonlinearity is essential:** without it, stacked layers collapse into one: $W_3 W_2 W_1 \mathbf{x} = W'\mathbf{x}$. A deep linear network is no more expressive than logistic regression. The XOR demo in [`code/19`](../code/19_nn_from_scratch.py) shows a linear model stuck at 50% while a network with one hidden tanh layer reaches 100%.
 
 ## 7. Why neural networks work

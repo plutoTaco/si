@@ -54,6 +54,8 @@ flowchart LR
 
 Gating ($\odot$ = elementwise product) lets the network multiplicatively control information flow. Gating reappears in LSTMs, SwiGLU, Mamba, gated attention and gated linear attention.
 
+The complete guide to activations (20 functions with plots and derivatives, what each model family uses, GLU parameter matching, SwiGLU's outlier problem, and initialization) is [16-neural-networks/08](../16-neural-networks/08-activation-functions.md).
+
 ## 4. Output layers
 
 - **Regression:** linear output, MSE loss

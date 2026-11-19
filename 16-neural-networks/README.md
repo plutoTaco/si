@@ -35,10 +35,12 @@ flowchart LR
 5. [Frameworks & Tools](05-frameworks-and-tools.md): the full landscape, from PyTorch, TensorFlow/Keras and JAX to scikit-learn, MLX, Rust and C++ engines, mobile and browser runtimes, plus experiment tracking, tuning and visualization tools
 6. [The Practical Guide](06-practical-guide.md): a training recipe with defaults, hyperparameter tuning, a debugging playbook, evaluation, interpretability, compression and deployment, hardware sizing
 7. [A–Z Reference](07-a-to-z.md): neural-network terms from Activation to Zero-shot, with one-line definitions and links
+8. [Activation Functions: The Complete Guide](08-activation-functions.md): every activation in use today (sigmoid and tanh, the ReLU family, GELU/SiLU/Mish, the GLU family and SwiGLU, squared ReLU and xIELU, softmax and soft-capping, Snake and sine), plotted with derivatives, which models use which, and how activation, initialization and normalization fit together. Read it after 02
 
 ## Hands-on
 
 - [`code/19_nn_from_scratch.py`](../code/19_nn_from_scratch.py): a complete NumPy neural-network library (Linear, ReLU, Tanh, Sigmoid, Dropout, BatchNorm, Sequential, cross-entropy and MSE losses, SGD with momentum and AdamW, gradient checking, save/load), used to solve XOR, fit sin(x) and classify spirals
+- [`code/20_activation_functions.py`](../code/20_activation_functions.py): 20 activations with gradient-checked derivatives, signal propagation through 50 layers, dead ReLUs, SwiGLU vs plain MLPs at equal parameters, sparsity, stable softmax, and SwiGLU's outlier growth
 - [`code/01_micrograd.py`](../code/01_micrograd.py): autodiff at the level of single numbers, to see backprop in its simplest form
 - [`code/17_pytorch_walkthrough.py`](../code/17_pytorch_walkthrough.py) and [`code/18_tensorflow_walkthrough.py`](../code/18_tensorflow_walkthrough.py): the same ideas in real frameworks
 

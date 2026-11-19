@@ -7,6 +7,7 @@ Short definitions with a pointer to where each term is explained in depth.
 | **A2A (Agent2Agent)** | Open protocol for agents from different vendors to delegate tasks to each other | [10](10-agents/02-tools-and-mcp.md) |
 | **Abliteration** | Removing a model's refusals without training by projecting a single 'refusal direction' out of its weights | [12](12-guardrails-and-safety/05-abliteration.md) |
 | **Activation checkpointing** | Recomputing activations during backward instead of storing them, to save memory | [05](05-training/03-distributed-training.md) |
+| **Activation function** | The nonlinearity applied after each layer's weighted sum; ReLU, GELU and SwiGLU are the common ones | [16](16-neural-networks/08-activation-functions.md) |
 | **Activation steering** | Adding or removing a direction in a model's internal activations to change its behavior at inference | [12](12-guardrails-and-safety/05-abliteration.md) |
 | **Actor-critic** | RL method that learns a policy (actor) together with a value function (critic) that supplies low-variance advantage estimates | [01](01-ml-foundations/09-deep-rl-and-policy-gradients.md) |
 | **Adam / AdamW** | Adaptive optimizer with momentum and per-parameter step sizes; AdamW decouples weight decay | [00](00-math/05-optimization.md) |
@@ -28,6 +29,7 @@ Short definitions with a pointer to where each term is explained in depth.
 | **Closed (proprietary) model** | A model available only through an API or app; weights and training data stay private | [04](04-foundation-models/04-open-vs-closed-models.md) |
 | **CNN (convolutional neural network)** | Network of learned local filters slid across the input, sharing weights across positions | [01](01-ml-foundations/05-convolutional-networks.md) |
 | **Compaction** | Summarizing an agent's history to continue within the context window | [08](08-context-engineering/02-context-engineering.md), [11](11-harness-engineering/03-long-running-agents.md) |
+| **Condition number** | Ratio of the largest to the smallest singular value (or Hessian eigenvalue); large values mean slow, fragile optimization | [00](00-math/06-eigenvectors-and-the-svd.md) |
 | **Constitutional AI** | Alignment using AI feedback guided by written principles | [05](05-training/05-alignment-rlhf-dpo.md) |
 | **Context distillation** | Training a model to behave, without a long prompt, the way it behaved with it | [05](05-training/08-knowledge-distillation.md) |
 | **Context engineering** | Deciding everything the model sees on each call, and keeping it small and relevant | [08](08-context-engineering/) |
@@ -45,6 +47,7 @@ Short definitions with a pointer to where each term is explained in depth.
 | **DPO** | Direct Preference Optimization: preference learning without a reward model or RL loop | [05](05-training/05-alignment-rlhf-dpo.md) |
 | **DQN** | Deep Q-network: Q-learning with a neural network, experience replay and a target network | [01](01-ml-foundations/08-reinforcement-learning.md) |
 | **Eager execution** | Running each operation immediately as Python executes it (define-by-run), as opposed to building a graph first | [15](15-frameworks/01-how-frameworks-work.md) |
+| **Eigenvector / eigenvalue** | A direction a matrix only stretches ($A\mathbf{v} = \lambda\mathbf{v}$), and the stretch factor | [00](00-math/06-eigenvectors-and-the-svd.md) |
 | **ELBO** | Evidence lower bound: reconstruction term minus KL to the prior; the VAE training objective | [01](01-ml-foundations/06-generative-models.md) |
 | **Embedding** | A vector representation of a token, text or image | [02](02-transformers/02-embeddings-and-positions.md), [04](04-foundation-models/03-embedding-models.md) |
 | **Entity resolution** | Deciding which names or records refer to the same real-world entity, and merging them under one ID | [09](09-rag/05-knowledge-graphs.md) |
@@ -56,6 +59,8 @@ Short definitions with a pointer to where each term is explained in depth.
 | **FSDP / ZeRO** | Sharding parameters, gradients and optimizer state across data-parallel GPUs | [05](05-training/03-distributed-training.md) |
 | **GAN** | Generative adversarial network: a generator trained to fool a discriminator that tells real from fake | [01](01-ml-foundations/06-generative-models.md) |
 | **GCN** | Graph convolutional network: each layer averages neighbor features (degree-normalized) and applies a shared linear map | [01](01-ml-foundations/07-graph-neural-networks.md) |
+| **GELU** | Smooth ReLU, $x\,\Phi(x)$; the activation in BERT, GPT-2/3 and ViT | [16](16-neural-networks/08-activation-functions.md) |
+| **GLU (gated linear unit)** | An activation of one linear projection multiplied elementwise by a second projection; SwiGLU and GeGLU are the LLM versions | [16](16-neural-networks/08-activation-functions.md) |
 | **GNN** | Graph neural network: learns on graphs by passing messages between connected nodes | [01](01-ml-foundations/07-graph-neural-networks.md) |
 | **Goodput** | Requests per second that meet their latency SLOs | [07](07-inference/) |
 | **GQA** | Grouped-query attention: groups of query heads share K/V heads to shrink the KV cache | [02](02-transformers/03-attention.md) |
@@ -99,8 +104,10 @@ Short definitions with a pointer to where each term is explained in depth.
 | **Open-weight model** | A model whose weights can be downloaded and run, under a license that may restrict some uses; usually without training data | [04](04-foundation-models/04-open-vs-closed-models.md) |
 | **Operator fusion** | Combining several operations into one kernel so intermediates stay in fast on-chip memory | [15](15-frameworks/01-how-frameworks-work.md) |
 | **Over-smoothing** | Node representations in a deep GNN converging to the same vector after repeated averaging | [01](01-ml-foundations/07-graph-neural-networks.md) |
+| **PCA (principal component analysis)** | Projecting data onto the top eigenvectors of its covariance matrix, the directions of greatest variance | [00](00-math/06-eigenvectors-and-the-svd.md) |
 | **Perplexity** | $e^{\text{cross-entropy}}$: effective branching factor of the model's predictions | [00](00-math/04-information-theory.md) |
 | **Policy gradient** | Optimizing a policy directly by raising the log-probability of actions in proportion to their advantage | [01](01-ml-foundations/09-deep-rl-and-policy-gradients.md) |
+| **Power iteration** | Finding a matrix's top eigenvector by repeatedly multiplying by the matrix and normalizing | [00](00-math/06-eigenvectors-and-the-svd.md) |
 | **PPO** | Proximal Policy Optimization: policy gradient with a clipped probability ratio so each update stays small | [01](01-ml-foundations/09-deep-rl-and-policy-gradients.md), [05](05-training/05-alignment-rlhf-dpo.md) |
 | **Prefill** | Processing the prompt in one parallel pass to build the KV cache; compute-bound | [07](07-inference/) |
 | **Prefix (prompt) caching** | Reusing the KV cache of a repeated prompt prefix across requests | [07](07-inference/01-kv-cache-and-attention-kernels.md) |
@@ -113,6 +120,7 @@ Short definitions with a pointer to where each term is explained in depth.
 | **Reasoning model** | An LLM trained with RL to think at length before answering (System 2) | [06](06-reasoning/03-reasoning-models.md) |
 | **Receptive field** | The region of the input that can influence one unit of a CNN layer | [01](01-ml-foundations/05-convolutional-networks.md) |
 | **Refusal direction** | The direction in the residual stream that largely controls whether a chat model refuses, found by a difference of means | [12](12-guardrails-and-safety/05-abliteration.md) |
+| **ReLU** | $\max(0, x)$; the default hidden-layer activation in MLPs and CNNs | [16](16-neural-networks/08-activation-functions.md) |
 | **Reparameterization trick** | Writing a sample as $\mu + \sigma \odot \epsilon$ so gradients flow through $\mu$ and $\sigma$ | [01](01-ml-foundations/06-generative-models.md) |
 | **Residual stream** | The shared vector each transformer layer reads from and adds to | [02](02-transformers/04-the-transformer-block.md) |
 | **Reward hacking** | Exploiting flaws in the reward signal instead of solving the task | [05](05-training/05-alignment-rlhf-dpo.md), [12](12-guardrails-and-safety/04-alignment-and-interpretability.md) |
@@ -127,8 +135,13 @@ Short definitions with a pointer to where each term is explained in depth.
 | **Scaling laws** | Power-law relationships between loss and parameters, data, compute | [03](03-llms/03-scaling-laws.md) |
 | **Self-consistency** | Sampling many reasoning chains and majority-voting the answers | [06](06-reasoning/01-prompting-for-reasoning.md) |
 | **SFT** | Supervised fine-tuning on (prompt, ideal response) pairs | [05](05-training/04-fine-tuning-and-peft.md) |
+| **SiLU / Swish** | $x\,\sigma(x)$; the gate inside SwiGLU, also used in EfficientNet, YOLO and Mamba | [16](16-neural-networks/08-activation-functions.md) |
+| **Singular value decomposition (SVD)** | $M = U\Sigma V^\top$: any matrix as rotate, stretch, rotate; truncating it gives the best low-rank approximation | [00](00-math/06-eigenvectors-and-the-svd.md) |
+| **Softmax** | Turns a vector of scores into probabilities that sum to 1; used for outputs, attention and routing | [16](16-neural-networks/08-activation-functions.md) |
+| **Spectral radius** | The largest absolute eigenvalue of a matrix; above 1, repeated multiplication explodes, below 1 it vanishes | [00](00-math/06-eigenvectors-and-the-svd.md) |
 | **Speculative decoding** | A cheap draft proposes tokens; the big model verifies them in one pass, losslessly | [07](07-inference/03-speculative-decoding.md) |
 | **Spotlighting** | Marking untrusted text (delimiters, datamarking, encoding) so models treat it as data | [12](12-guardrails-and-safety/02-guardrail-architecture.md) |
+| **Squared ReLU** | $\max(0, x)^2$; a sparse activation used in Primer and Nemotron-H | [16](16-neural-networks/08-activation-functions.md) |
 | **Strides** | How many elements to skip in memory per step along each tensor dimension; lets views and transposes avoid copies | [15](15-frameworks/01-how-frameworks-work.md) |
 | **Sub-agent** | A child agent with its own context and restricted tools that returns a condensed result | [10](10-agents/04-multi-agent-systems.md), [11](11-harness-engineering/01-anatomy-of-a-harness.md) |
 | **SwiGLU** | Gated FFN: $(\text{SiLU}(xW_1) \odot xW_3)W_2$ | [01](01-ml-foundations/02-neural-networks.md) |

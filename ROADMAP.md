@@ -21,7 +21,7 @@ flowchart TB
 ## Stage 1: Foundations (≈6 weeks)
 
 **Read:** [16-neural-networks](16-neural-networks/) (the complete A–Z guide; start here if neural networks are new to you), then [00-math](00-math/) and [01-ml-foundations](01-ml-foundations/)
-**Build:** [`code/01_micrograd.py`](code/01_micrograd.py): a scalar autograd engine and a tiny MLP. Then [`code/19_nn_from_scratch.py`](code/19_nn_from_scratch.py) (a full neural-network library in NumPy), then [`code/09_conv_numpy.py`](code/09_conv_numpy.py) (convolutions), [`code/10_vae_gan.py`](code/10_vae_gan.py) (generative models), [`code/11_gnn_numpy.py`](code/11_gnn_numpy.py) (graph neural networks) and [`code/14_rl_numpy.py`](code/14_rl_numpy.py) (reinforcement learning).
+**Build:** [`code/01_micrograd.py`](code/01_micrograd.py): a scalar autograd engine and a tiny MLP. Then [`code/19_nn_from_scratch.py`](code/19_nn_from_scratch.py) (a full neural-network library in NumPy), [`code/20_activation_functions.py`](code/20_activation_functions.py) (activation functions and initialization) and [`code/21_eigenvectors.py`](code/21_eigenvectors.py) (eigenvectors, SVD and PCA), then [`code/09_conv_numpy.py`](code/09_conv_numpy.py) (convolutions), [`code/10_vae_gan.py`](code/10_vae_gan.py) (generative models), [`code/11_gnn_numpy.py`](code/11_gnn_numpy.py) (graph neural networks) and [`code/14_rl_numpy.py`](code/14_rl_numpy.py) (reinforcement learning).
 
 **Checkpoint: you can**
 - [ ] Multiply matrices in your head by shape: know what `(B, T, C) @ (C, 4C)` produces
@@ -29,6 +29,8 @@ flowchart TB
 - [ ] Explain backprop as reverse-mode automatic differentiation on a computational graph
 - [ ] Write the four backpropagation equations, build a small neural-network library from scratch (layers, losses, optimizers, training loop) and verify it with gradient checks
 - [ ] Explain why AdamW, warmup, residual connections and normalization exist
+- [ ] Sketch ReLU, GELU and SiLU with their derivatives, write SwiGLU, and explain which initialization each activation needs
+- [ ] Explain what an eigenvector is geometrically, why the largest Hessian eigenvalue caps the learning rate at 2/λmax, and how PCA and truncated SVD use eigenvectors
 - [ ] Explain why RNNs struggled with long sequences and what attention fixed
 - [ ] Compute a convolution's output size, parameter count and receptive field, and explain why weight sharing suits images
 - [ ] Derive the VAE's ELBO, explain the reparameterization trick, and explain why GANs can mode-collapse

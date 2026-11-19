@@ -23,6 +23,9 @@ Small, readable implementations of the core ideas in this curriculum. Each scrip
 | [`17_pytorch_walkthrough.py`](17_pytorch_walkthrough.py) | A complete PyTorch tour: tensors and views, autograd (custom Function, hooks), `nn.Module`, Dataset/DataLoader, a production training loop (AdamW groups, warmup + cosine, autocast, clipping, eval, checkpoint/resume), `torch.compile`, `torch.export`, the profiler | [15](../15-frameworks/03-pytorch-walkthrough.md) | torch |
 | [`18_tensorflow_walkthrough.py`](18_tensorflow_walkthrough.py) | A complete TensorFlow + Keras 3 tour: tensors and variables, GradientTape, `tf.function` tracing and AutoGraph, `tf.data`, three ways to build Keras models, `fit` with callbacks, a custom training loop, mixed precision, `.keras`/SavedModel/LiteRT export | [15](../15-frameworks/05-tensorflow-walkthrough.md) | tensorflow |
 | [`19_nn_from_scratch.py`](19_nn_from_scratch.py) | A complete neural-network library in NumPy: Linear, ReLU/Tanh/Sigmoid, Dropout, BatchNorm, Sequential, cross-entropy and MSE, SGD+momentum and AdamW, gradient checks, save/load; solves XOR, fits sin(x), classifies spirals | [16](../16-neural-networks/03-build-one-from-scratch.md) | numpy |
+| [`20_activation_functions.py`](20_activation_functions.py) | 20 activations with gradient-checked derivatives; signal propagation through 50 layers per activation and init; dead ReLUs; SwiGLU and other GLUs vs plain MLPs at equal parameters; approximation errors; sparsity; stable softmax and soft-capping; SwiGLU outlier growth and gpt-oss clamping | [16](../16-neural-networks/08-activation-functions.md) | numpy |
+| [`21_eigenvectors.py`](21_eigenvectors.py) | Eigenvectors and the SVD: geometry, power iteration, diagonalization, the spectral theorem, RoPE rotations, PageRank, PCA, Eckart–Young low rank, spectral radius, the 2/λmax learning-rate limit, graph Laplacians and over-smoothing, attention rank collapse | [00](../00-math/06-eigenvectors-and-the-svd.md) | numpy |
+| [`make_figures.py`](make_figures.py) | Regenerates the SVG figures used in [16/08](../16-neural-networks/08-activation-functions.md) and [00/06](../00-math/06-eigenvectors-and-the-svd.md), using NumPy only (no plotting library) | 00, 16 | numpy |
 
 ## Setup
 
@@ -36,7 +39,7 @@ Activate it (`source .venv/bin/activate` on macOS/Linux, `.venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-`numpy` covers scripts 03, 05, 06, 09, 11, 12, 13, 14, 16 and 19. `torch` is only for `04_mini_gpt.py`, `10_vae_gan.py` and `17_pytorch_walkthrough.py` (CPU is fine). `tensorflow` is only for `18_tensorflow_walkthrough.py` (install it separately: `pip install tensorflow`). `anthropic` is only for `07_agent_harness.py --live`.
+`numpy` covers scripts 03, 05, 06, 09, 11, 12, 13, 14, 16, 19, 20, 21 and `make_figures.py`. `torch` is only for `04_mini_gpt.py`, `10_vae_gan.py` and `17_pytorch_walkthrough.py` (CPU is fine). `tensorflow` is only for `18_tensorflow_walkthrough.py` (install it separately: `pip install tensorflow`). `anthropic` is only for `07_agent_harness.py --live`.
 
 ## Run
 
@@ -60,6 +63,9 @@ python 16_refusal_direction_toy.py
 python 17_pytorch_walkthrough.py
 python 18_tensorflow_walkthrough.py
 python 19_nn_from_scratch.py
+python 20_activation_functions.py
+python 21_eigenvectors.py
+python make_figures.py
 ```
 
 Typical results on a laptop CPU:
@@ -85,6 +91,9 @@ Typical results on a laptop CPU:
 | 17 | ~40 s | Views share memory; gradients accumulate until cleared; 100% validation accuracy with checkpoint/resume; `torch.compile` runs (or explains that the CPU backend needs a C++ compiler); `torch.export` graph matches the model |
 | 18 | ~15 s | One trace for same-shaped calls, retracing on new shapes; AutoGraph converts `if`/`for`; `fit` and a custom loop both reach ~100%; `.keras`, SavedModel and LiteRT exports all reproduce the model |
 | 19 | ~3 s | Every layer's backward pass matches finite differences (≈1e-7); linear model 50% vs MLP 100% on XOR; sin(x) fit to MSE 0.00003; momentum and AdamW train far faster than plain SGD; reloaded weights reproduce predictions |
+| 20 | ~15 s | All 20 derivatives pass finite-difference checks; sigmoid gradients vanish (3e-31 across 50 layers) while ReLU + He and SELU stay healthy; GELU/SiLU signals die or explode without normalization; a large learning rate kills 73 of 128 ReLUs for good; every GLU beats every plain MLP at equal parameters; SwiGLU grows like x², gpt-oss's clamp caps it at 56 |
+| 21 | < 1 s | Power iteration error shrinks by λ₂/λ₁ = 0.6 per step; F₅₀ exact from the eigendecomposition; PCA recovers variances 9, 1, 0.04; truncated SVD meets the Eckart–Young bound; GD converges at 1.9/λmax and diverges at 2.1/λmax; the Fiedler vector splits two communities 100%; 12 pure attention layers collapse tokens to rank ≈1 |
+| figures | ~5 s | Writes 8 SVG figures into `16-neural-networks/images/` and `00-math/images/` |
 
 ## Live mode for the harness
 

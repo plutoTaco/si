@@ -4,7 +4,7 @@
 
 ## Why this module exists
 
-Every concept later in this repo reduces to five kinds of math:
+Every concept later in this repo reduces to five kinds of math, plus one tool that ties linear algebra to dynamics (eigenvectors):
 
 ```mermaid
 flowchart LR
@@ -13,6 +13,7 @@ flowchart LR
     PR["Probability & statistics<br/>distributions, likelihood"] --> L["Language modeling objective,<br/>sampling, eval confidence"]
     IT["Information theory<br/>entropy, cross-entropy, KL"] --> X["Loss functions, perplexity,<br/>RLHF KL penalty, distillation"]
     OP["Optimization<br/>SGD, Adam, schedules"] --> T["How weights actually<br/>get updated"]
+    EV["Eigenvectors & SVD<br/>spectra, PCA, low rank"] --> S["Training stability, LoRA,<br/>PCA of embeddings, RoPE"]
 ```
 
 | Math | Where it shows up later |
@@ -20,6 +21,8 @@ flowchart LR
 | Dot products & cosine similarity | Attention scores, embedding search in RAG |
 | Matrix multiplication & shapes | Every layer; FLOP counting; GPU efficiency |
 | Low-rank factorization (SVD) | LoRA, MLA, KV-cache compression |
+| Eigenvalues & spectral radius | Maximum stable learning rate, vanishing/exploding gradients, SSM stability, PageRank, graph Laplacians |
+| PCA | Visualizing and cleaning embeddings, finding concept directions in activations |
 | Rotations / orthogonal matrices | RoPE positional encoding, Muon optimizer |
 | Chain rule, Jacobians | Backprop, vanishing/exploding gradients |
 | Chain rule of probability | Autoregressive generation: $p(x) = \prod_t p(x_t \mid x_{<t})$ |
@@ -37,10 +40,12 @@ flowchart LR
 3. [Probability & Statistics](03-probability-and-statistics.md)
 4. [Information Theory](04-information-theory.md)
 5. [Optimization](05-optimization.md)
+6. [Eigenvectors, Eigenvalues & the SVD](06-eigenvectors-and-the-svd.md): what eigenvectors are and how to compute them, the spectral theorem, the SVD and low-rank approximation, PCA, and where they show up in AI (learning-rate stability, vanishing gradients, LoRA, RoPE, graph Laplacians, PageRank, attention rank collapse)
 
 ## Hands-on
 
 - [`code/01_micrograd.py`](../code/01_micrograd.py): builds reverse-mode autodiff from scratch. Read it alongside file 02.
+- [`code/21_eigenvectors.py`](../code/21_eigenvectors.py): every example from file 06, from power iteration and PCA to the 2/λmax learning-rate limit and over-smoothing. Read it alongside file 06.
 
 ## Best external resources
 

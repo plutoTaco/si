@@ -1,6 +1,6 @@
 # Video Guide
 
-> The best free videos for every module in this repo, chosen to sit beside the reading. Watch for intuition, read the paired chapter for the details, then run the code. Every link below was checked on 17 November 2026: title, channel and length match the live listing. ⭐ marks the video to watch first in a section.
+> The best free videos for every module in this repo, chosen to sit beside the reading. Watch for intuition, read the paired chapter for the details, then run the code. Every link below was checked in November 2026: title, channel and length match the live listing. ⭐ marks the video to watch first in a section.
 
 **How to get the most out of them**
 
@@ -69,6 +69,15 @@ flowchart TB
 | [Solving Wordle using information theory](https://www.youtube.com/watch?v=v68zYyaEmEA) | 3Blue1Brown | 30:38 | Entropy as expected information, made concrete | [00/04](00-math/04-information-theory.md) |
 | [Gradient Descent, Step-by-Step](https://www.youtube.com/watch?v=sDv4f4s2SB8) | StatQuest with Josh Starmer | 23:54 | Gradient descent by hand on a tiny problem | [00/05](00-math/05-optimization.md) |
 | [Optimization for Deep Learning (Momentum, RMSprop, AdaGrad, Adam)](https://www.youtube.com/watch?v=NE88eqLngkg) | DeepBean | 15:51 | How each optimizer changes the step, building up to Adam | [00/05](00-math/05-optimization.md) |
+| ⭐ [Eigenvectors and eigenvalues (Essence of linear algebra, ch. 14)](https://www.youtube.com/watch?v=PFDu9oVAE-g) | 3Blue1Brown | 17:15 | Directions a matrix only stretches, drawn | [00/06](00-math/06-eigenvectors-and-the-svd.md) |
+| [A quick trick for computing eigenvalues (ch. 15)](https://www.youtube.com/watch?v=e50Bj7jn9IQ) | 3Blue1Brown | 13:12 | The mean ± √(mean² − det) shortcut | [00/06](00-math/06-eigenvectors-and-the-svd.md) |
+| [Change of basis (ch. 13)](https://www.youtube.com/watch?v=P2LTAUO1TdA) | 3Blue1Brown | 12:50 | Why the eigenbasis simplifies a matrix | [00/06](00-math/06-eigenvectors-and-the-svd.md) |
+| [21. Eigenvalues and Eigenvectors](https://www.youtube.com/watch?v=cdZnhQjJu4I) | MIT OpenCourseWare | 51:22 | Gilbert Strang's lecture; continue with [22. Diagonalization](https://www.youtube.com/watch?v=13r9QY6cmjc) and [25. Symmetric Matrices](https://www.youtube.com/watch?v=UCc9q_cAhho) | [00/06](00-math/06-eigenvectors-and-the-svd.md) |
+| ⭐ [SVD Visualized, Singular Value Decomposition explained](https://www.youtube.com/watch?v=vSczTbgc8Rc) | Visual Kernel | 16:27 | Rotate, stretch, rotate, animated | [00/06](00-math/06-eigenvectors-and-the-svd.md) |
+| [Singular Value Decomposition (SVD): Overview](https://www.youtube.com/watch?v=gXbThCXjZFM) | Steve Brunton | 6:44 | The start of Brunton's [43-video SVD series](https://www.youtube.com/playlist?list=PLMrJAkhIeNNSVjnsviglFoY2nXildDCcv), which includes [PCA](https://www.youtube.com/watch?v=fkf4IBRSeEc) (13:45) | [00/06](00-math/06-eigenvectors-and-the-svd.md) |
+| [StatQuest: Principal Component Analysis (PCA), Step-by-Step](https://www.youtube.com/watch?v=FgakZw6K1QQ) | StatQuest with Josh Starmer | 21:57 | PCA from scratch, slowly | [00/06](00-math/06-eigenvectors-and-the-svd.md) |
+| [PageRank: A Trillion Dollar Algorithm](https://www.youtube.com/watch?v=JGQe4kiPnrU) | Reducible | 25:26 | Markov chains and the dominant eigenvector | [00/06](00-math/06-eigenvectors-and-the-svd.md) |
+| [MIT 18.065: Matrix Methods in Data Analysis, Signal Processing, and Machine Learning](https://www.youtube.com/playlist?list=PLUl4u3cNGP63oMNUHXqIUcrkS2PivhN3k) | MIT OpenCourseWare | 36 videos | Strang's course on eigenvalues, SVD and PCA for ML | [00/06](00-math/06-eigenvectors-and-the-svd.md) |
 
 ### 01 · ML & deep learning foundations
 
@@ -305,6 +314,12 @@ For serving cost and latency, the [vLLM talk](https://www.youtube.com/watch?v=5Z
 | [Neural Networks Demystified](https://www.youtube.com/playlist?list=PLiaHhY2iBX9hdHaRr6b7XevZtgZRa1PoU) | Welch Labs | 7 videos | Forward pass, gradient descent, backprop and gradient checking, one short video each | [16/01](16-neural-networks/01-what-is-a-neural-network.md)–[16/03](16-neural-networks/03-build-one-from-scratch.md) |
 | [Building a neural network FROM SCRATCH (no Tensorflow/Pytorch, just numpy & math)](https://www.youtube.com/watch?v=w8yWXqWQYmU) | Samson Zhang | 31:28 | An MNIST classifier in pure NumPy | [16/03](16-neural-networks/03-build-one-from-scratch.md), [code/19](code/19_nn_from_scratch.py) |
 | [I Tried Coding a Neural Network to Identify Doodles](https://www.youtube.com/watch?v=hfMk-kjRv4c) | Sebastian Lague | 54:50 | Building and training a network from scratch, with great visuals of what goes wrong | [16/03](16-neural-networks/03-build-one-from-scratch.md), [16/06](16-neural-networks/06-practical-guide.md) |
+| ⭐ [Activation Functions (C1W3L06)](https://www.youtube.com/watch?v=Xvg00QnyaIY) | DeepLearningAI | 10:57 | Andrew Ng on sigmoid, tanh, ReLU and Leaky ReLU; continue with [why nonlinear](https://www.youtube.com/watch?v=NkOv_k7r6no) (5:36) and [their derivatives](https://www.youtube.com/watch?v=P7_jFxTtJEo) (7:57) | [16/08](16-neural-networks/08-activation-functions.md) |
+| [Neural Networks Pt. 3: ReLU In Action!!!](https://www.youtube.com/watch?v=68BZ5f7P94E) | StatQuest with Josh Starmer | 8:58 | How ReLUs bend lines into curves | [16/08](16-neural-networks/08-activation-functions.md) |
+| [Neural Networks Part 5: ArgMax and SoftMax](https://www.youtube.com/watch?v=KpKog-L9veg) | StatQuest with Josh Starmer | 14:03 | Softmax as an output layer | [16/08](16-neural-networks/08-activation-functions.md) |
+| [Activation Functions - EXPLAINED!](https://www.youtube.com/watch?v=s-V7gKrsels) | CodeEmporium | 10:05 | A tour of the main families | [16/08](16-neural-networks/08-activation-functions.md) |
+| [ReLU Activation Function Variants Explained](https://www.youtube.com/watch?v=ScGmrFBmoVI) | DataMListic | 9:04 | Leaky ReLU, ELU, SELU, GELU and SiLU compared | [16/08](16-neural-networks/08-activation-functions.md) |
+| [LLaMA explained: the SwiGLU section](https://www.youtube.com/watch?v=Mn_9W1nCFLo&t=3847s) | Umar Jamil | from 1:04:07 | SwiGLU inside a real LLM | [16/08](16-neural-networks/08-activation-functions.md) |
 
 ## Full courses
 

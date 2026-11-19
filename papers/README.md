@@ -16,7 +16,18 @@ An annotated list of the papers and posts that define modern AI engineering, gro
 |---|-------|----------------|
 | ⭐ | Rumelhart, Hinton & Williams, [Learning representations by back-propagating errors](https://www.nature.com/articles/323533a0) (1986) | Backpropagation |
 | ⭐ | LeCun, Bengio & Hinton, [Deep learning](https://www.nature.com/articles/nature14539) (Nature, 2015) | The field's own overview |
-| | Glorot & Bengio, [Understanding the difficulty of training deep feedforward networks](https://proceedings.mlr.press/v9/glorot10a.html) (2010); He et al., [Delving Deep into Rectifiers](https://arxiv.org/abs/1502.01852) (2015) | Xavier and He initialization |
+| | Glorot & Bengio, [Understanding the difficulty of training deep feedforward networks](https://proceedings.mlr.press/v9/glorot10a.html) (2010); He et al., [Delving Deep into Rectifiers](https://arxiv.org/abs/1502.01852) (2015) | Xavier and He initialization; PReLU |
+| | Glorot, Bordes & Bengio, [Deep Sparse Rectifier Neural Networks](https://proceedings.mlr.press/v15/glorot11a.html) (2011) | Why ReLU made deep networks trainable |
+| ⭐ | Hendrycks & Gimpel, [GELUs](https://arxiv.org/abs/1606.08415) (2016); Ramachandran et al., [Searching for Activation Functions (Swish)](https://arxiv.org/abs/1710.05941) (2017) | The smooth activations of transformers and modern CNNs |
+| | Klambauer et al., [Self-Normalizing Neural Networks (SELU)](https://arxiv.org/abs/1706.02515) (2017) | An activation designed to keep unit variance |
+| | Dauphin et al., [Gated Convolutional Networks (GLU)](https://arxiv.org/abs/1612.08083) (2016) | The gated linear unit |
+| | So et al., [Primer](https://arxiv.org/abs/2109.08668) (2021); Mirzadeh et al., [ReLU Strikes Back](https://arxiv.org/abs/2310.04564) (2023) | Squared ReLU; activation sparsity for fast inference |
+| | Fishman et al., [Scaling FP8 training to trillion-token LLMs](https://arxiv.org/abs/2409.12517) (2024); Huang & Schlag, [xIELU](https://arxiv.org/abs/2411.13010) (2024) | SwiGLU's outlier problem (Smooth-SwiGLU); a trainable successor |
+| | Saxe et al., [Exact solutions to the dynamics of deep linear networks](https://arxiv.org/abs/1312.6120) (2013); Pennington et al., [Dynamical isometry](https://arxiv.org/abs/1711.04735) (2017) | Orthogonal initialization; keeping Jacobian singular values near 1 |
+| | Pascanu et al., [On the difficulty of training RNNs](https://arxiv.org/abs/1211.5063) (2012) | Vanishing and exploding gradients as an eigenvalue problem |
+| | Cohen et al., [Edge of Stability](https://arxiv.org/abs/2103.00065) (2021); Ghorbani et al., [Hessian Eigenvalue Density](https://arxiv.org/abs/1901.10159) (2019) | Hessian eigenvalues during training; why $\eta < 2/\lambda_{\max}$ |
+| | Dong et al., [Pure Attention Loses Rank Doubly Exponentially](https://arxiv.org/abs/2103.03404) (2021) | Why attention needs residual connections |
+| | Miyato et al., [Spectral Normalization](https://arxiv.org/abs/1802.05957) (2018); von Luxburg, [A Tutorial on Spectral Clustering](https://arxiv.org/abs/0711.0189) (2007) | Controlling $\sigma_{\max}$; graph Laplacian eigenvectors |
 | | Bergstra & Bengio, [Random Search for Hyper-Parameter Optimization](https://www.jmlr.org/papers/v13/bergstra12a.html) (2012) | Why random search beats grid search |
 | | Sundararajan et al., [Integrated Gradients](https://arxiv.org/abs/1703.01365) (2017); Lundberg & Lee, [SHAP](https://arxiv.org/abs/1705.07874) (2017) | Explaining a network's predictions |
 | ⭐ | Kingma & Ba, [Adam](https://arxiv.org/abs/1412.6980) (2014); Loshchilov & Hutter, [AdamW](https://arxiv.org/abs/1711.05101) (2017) | The optimizer behind every LLM |
