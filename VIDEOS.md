@@ -321,6 +321,30 @@ For serving cost and latency, the [vLLM talk](https://www.youtube.com/watch?v=5Z
 | [ReLU Activation Function Variants Explained](https://www.youtube.com/watch?v=ScGmrFBmoVI) | DataMListic | 9:04 | Leaky ReLU, ELU, SELU, GELU and SiLU compared | [16/08](16-neural-networks/08-activation-functions.md) |
 | [LLaMA explained: the SwiGLU section](https://www.youtube.com/watch?v=Mn_9W1nCFLo&t=3847s) | Umar Jamil | from 1:04:07 | SwiGLU inside a real LLM | [16/08](16-neural-networks/08-activation-functions.md) |
 
+### 17 · Agentic engineering
+
+Many agent videos are already listed under [10 · Agents](#10--agents) and [11 · Harness engineering](#11--harness-engineering); these add the rest of the path.
+
+| Video | Channel | Length | What you get | Read with |
+|-------|---------|--------|--------------|-----------|
+| ⭐ [Andrej Karpathy: From Vibe Coding to Agentic Engineering w/ Stephanie Zhan](https://www.youtube.com/watch?v=96jN2OCOfLs) | Sequoia Capital | 29:49 | Where the term comes from, and why verifiability matters | [17/01](17-agentic-engineering/01-what-is-agentic-engineering.md) |
+| ⭐ [LLM Agents: History & Overview, Shunyu Yao (Berkeley CS294-196)](https://www.youtube.com/watch?v=RM6ZArd2nVc) | Berkeley RDI | 1:08:43 | The ReAct author on how language agents emerged | [17/01](17-agentic-engineering/01-what-is-agentic-engineering.md) |
+| [Agentic AI MOOC: LLM Agents Overview, Yann Dubois (Fall 2025)](https://www.youtube.com/watch?v=r1qZpYAmqmg) | Berkeley RDI | 1:58:21 | A full overview lecture | [17/01](17-agentic-engineering/01-what-is-agentic-engineering.md) |
+| [Context Engineering Our Way to Long-Horizon Agents: Harrison Chase](https://www.youtube.com/watch?v=vtugjs2chdA) | Sequoia Capital | 39:47 | What changes when agents run for hours | [17/05](17-agentic-engineering/05-context-memory-and-state.md) |
+| [How to Build Agents That Improve Over Time: Model, Harness, Context](https://www.youtube.com/watch?v=xy_7SzwsIjM) | LangChain | 20:20 | Where agent improvements come from | [17/05](17-agentic-engineering/05-context-memory-and-state.md) |
+| [Ambient Agents and the New Agent Inbox ft. Harrison Chase](https://www.youtube.com/watch?v=egSh4TxS5go) | Sequoia Capital | 8:04 | Event-driven agents with human review | [17/04](17-agentic-engineering/04-architectures-planning-and-multi-agent.md) |
+| ⭐ [Why Every AI Agent Needs Durable Execution](https://www.youtube.com/watch?v=w4spcXq5uCw) | Lightspeed Venture Partners | 45:52 | Temporal's CEO on durable execution for agents | [17/06](17-agentic-engineering/06-reliability-and-durable-execution.md) |
+| [Closing the gap: AI agent hype and production reality](https://www.youtube.com/watch?v=9ntjBh8biBM) | Qodo | 49:49 | Dex Horthy on what broke in production and what fixed it | [17/06](17-agentic-engineering/06-reliability-and-durable-execution.md) |
+| [Evals for High-Stakes AI Agents](https://www.youtube.com/watch?v=obfPzbapMIM) | AI Engineer | 53:32 | Tracing, failure modes, evaluators and CI gates | [17/07](17-agentic-engineering/07-evaluating-agents.md) |
+| [AI Evals w/ John Yang: Evaluating and training software engineering agents](https://www.youtube.com/watch?v=yHR69jccaMQ) | alphaXiv | 56:42 | From a SWE-bench and SWE-agent author | [17/07](17-agentic-engineering/07-evaluating-agents.md), [17/10](17-agentic-engineering/10-training-agentic-models.md) |
+| [Inside Claude Code With Its Creator Boris Cherny](https://www.youtube.com/watch?v=PQU9o_5rHC4) | Y Combinator | 50:10 | Origins, CLAUDE.md, sub-agents, how the team works | [17/09](17-agentic-engineering/09-agentic-coding.md) |
+| [Boris Cherny: We Cut 80% of Claude Code's Prompt](https://www.youtube.com/watch?v=qyPCVqFUyDo) | Y Combinator | 35:51 | What changes as models improve | [17/09](17-agentic-engineering/09-agentic-coding.md) |
+| [How to Ship Complex Features 10x Faster with AI Agents](https://www.youtube.com/watch?v=c630qv03i8g) | AI Tinkerers | 1:02:16 | Dex Horthy's research–plan–implement workflow | [17/09](17-agentic-engineering/09-agentic-coding.md) |
+| [Everything We Got Wrong About Research-Plan-Implement](https://www.youtube.com/watch?v=YwZR6tc7qYg) | AAIF Live | 26:46 | Lessons from a year of using it | [17/09](17-agentic-engineering/09-agentic-coding.md) |
+| [An AI state of the union (Lenny's Podcast)](https://www.youtube.com/watch?v=wc8FBhQtdsA) | Lenny's Podcast | 1:39:51 | Simon Willison on coding agents and the lethal trifecta | [17/08](17-agentic-engineering/08-securing-agents.md), [17/09](17-agentic-engineering/09-agentic-coding.md) |
+| ⭐ [Training Agentic Reasoners: Will Brown, Prime Intellect](https://www.youtube.com/watch?v=PbHm2qKnu10) | AI Engineer | 19:16 | RL for multi-turn tool use; continue with [RL Environments at Scale](https://www.youtube.com/watch?v=_IzZWeuTx7I) (18:30) | [17/10](17-agentic-engineering/10-training-agentic-models.md) |
+| [Open Questions in Agentic RL: Will Brown](https://www.youtube.com/watch?v=Xkwok_XXQgw) | Latent Space | 17:12 | What's still unsolved | [17/10](17-agentic-engineering/10-training-agentic-models.md) |
+
 ## Full courses
 
 For when one video isn't enough.
@@ -344,6 +368,8 @@ For when one video isn't enough.
 | [Statistics Fundamentals](https://www.youtube.com/playlist?list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9) | StatQuest with Josh Starmer | 62 | Probability and statistics from zero (module 00) |
 | [RAG From Scratch](https://www.youtube.com/playlist?list=PLfaIDFEXuae2LXbO1_PKyVJiQ23ZztA0x) | LangChain | 15 | Retrieval techniques one at a time (module 09) |
 | [LLM Bootcamp - Spring 2023](https://www.youtube.com/playlist?list=PL1T8fO7ArWleyIqOy37OVXsP4hFXymdOZ) | The Full Stack | 11 | Shipping LLM applications (module 14) |
+| [LLM Agents MOOC (Fall 2024)](https://www.youtube.com/playlist?list=PLS01nW3RtgopsNLeM936V4TNSsvvVglLc) · [Advanced LLM Agents MOOC (Spring 2025)](https://www.youtube.com/playlist?list=PLS01nW3RtgorL3AW8REU9nGkzhvtn6Egn) | Berkeley RDI | 14 · 12 | Guest lectures from agent researchers and builders (modules 10, 17) |
+| [AI Ascent 2026](https://www.youtube.com/playlist?list=PLOhHNjZItNnOkkZThzULo1Ygg7JR6T3MG) | Sequoia Capital | 14 | Industry talks on agents and agentic engineering (module 17) |
 
 ## Channels worth following
 
@@ -362,3 +388,4 @@ For when one video isn't enough.
 | [Stanford Online](https://www.youtube.com/@stanfordonline) | Full lectures: CS229, CS224N, CS224W, CS25, CS336 |
 | [AI Engineer](https://www.youtube.com/@aiDotEngineer) | Practitioner talks on agents, RAG, evals and MCP |
 | [Anthropic](https://www.youtube.com/@anthropic-ai) | Prompting, agents, interpretability and alignment research |
+| [Berkeley RDI](https://www.youtube.com/channel/UCB67PxhB5LAWEbI4etQS7aw) | Full university courses on LLM agents |

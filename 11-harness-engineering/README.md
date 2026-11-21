@@ -76,6 +76,8 @@ flowchart TB
 3. [Long-Running Agents](03-long-running-agents.md): working across context windows and sessions; initializer/worker pattern; progress files; resumability
 4. [Build a Harness from Scratch](04-build-a-harness.md): a walkthrough of [`code/07_agent_harness.py`](../code/07_agent_harness.py)
 
+The harness is one part of agentic engineering. [17-agentic-engineering](../17-agentic-engineering/) puts it in context: the raw loop it wraps ([17/02](../17-agentic-engineering/02-the-agent-loop-from-scratch.md)), reliability and durable execution ([17/06](../17-agentic-engineering/06-reliability-and-durable-execution.md)), evals and security for agents, and the practice of engineering with coding agents ([17/09](../17-agentic-engineering/09-agentic-coding.md)).
+
 ## Must-read
 
 - ⭐ OpenAI (Lopopolo), [Harness engineering: leveraging Codex in an agent-first world](https://openai.com/index/harness-engineering/) (2026)

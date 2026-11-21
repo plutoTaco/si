@@ -10,7 +10,7 @@ flowchart TB
     S2["Stage 2 · How models work<br/>02 Transformers · 03 LLMs · 04 Foundation Models<br/>≈6 weeks"]
     S3["Stage 3 · How models are made<br/>05 Training & Alignment · 06 Reasoning<br/>≈6 weeks"]
     S4["Stage 4 · How models are served<br/>07 Inference & Serving<br/>≈2 weeks"]
-    S5["Stage 5 · Building systems<br/>08 Context · 09 RAG · 10 Agents · 11 Harness<br/>≈7 weeks"]
+    S5["Stage 5 · Building systems<br/>08 Context · 09 RAG · 10 Agents · 11 Harness · 17 Agentic Eng.<br/>≈9 weeks"]
     S6["Stage 6 · Safe & good in production<br/>12 Guardrails · 13 Evaluation · 14 LLMOps<br/>≈5 weeks"]
     S1 --> S2 --> S3 --> S4 --> S5 --> S6
     S2 -. "fast track for app engineers" .-> S5
@@ -78,10 +78,10 @@ flowchart TB
 - [ ] Pick a quantization scheme for a deployment and justify it
 - [ ] Define TTFT, TPOT/ITL, throughput and goodput and know what moves each
 
-## Stage 5: Building systems (≈7 weeks)
+## Stage 5: Building systems (≈9 weeks)
 
-**Read:** [08-context-engineering](08-context-engineering/), [09-rag](09-rag/), [10-agents](10-agents/), [11-harness-engineering](11-harness-engineering/)
-**Build:** [`code/06_rag_from_scratch.py`](code/06_rag_from_scratch.py), [`code/12_knowledge_graph.py`](code/12_knowledge_graph.py), [`code/07_agent_harness.py`](code/07_agent_harness.py)
+**Read:** [08-context-engineering](08-context-engineering/), [09-rag](09-rag/), [10-agents](10-agents/), [11-harness-engineering](11-harness-engineering/), then [17-agentic-engineering](17-agentic-engineering/) (the complete path, from the raw loop to world-class practice; its chapters 07–08 overlap with Stage 6)
+**Build:** [`code/06_rag_from_scratch.py`](code/06_rag_from_scratch.py), [`code/12_knowledge_graph.py`](code/12_knowledge_graph.py), [`code/22_agent_from_scratch.py`](code/22_agent_from_scratch.py) (the raw tool-use loop), [`code/07_agent_harness.py`](code/07_agent_harness.py), [`code/23_agent_engineering_lab.py`](code/23_agent_engineering_lab.py) (reliability, cost, durability and eval math)
 
 **Checkpoint: you can**
 - [ ] Explain context rot and the techniques for managing a finite context budget
@@ -91,6 +91,9 @@ flowchart TB
 - [ ] Pick the simplest agent pattern for a problem (chain, router, orchestrator, evaluator-optimizer, autonomous loop)
 - [ ] Design tools an agent can use well, and expose them over MCP
 - [ ] Build an agent harness with a tool registry, permission checks, hooks, compaction and subagents
+- [ ] Write the tool-use loop from scratch against the raw API, handling parallel calls, errors and every stop reason
+- [ ] Make an agent survive a crash without repeating side effects, and report pass^k and cost per success for it
+- [ ] Ship real work with a coding agent at professional quality: plan, test, verify, review
 
 ## Stage 6: Safe & good in production (≈5 weeks)
 

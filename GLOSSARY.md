@@ -12,9 +12,13 @@ Short definitions with a pointer to where each term is explained in depth.
 | **Actor-critic** | RL method that learns a policy (actor) together with a value function (critic) that supplies low-variance advantage estimates | [01](01-ml-foundations/09-deep-rl-and-policy-gradients.md) |
 | **Adam / AdamW** | Adaptive optimizer with momentum and per-parameter step sizes; AdamW decouples weight decay | [00](00-math/05-optimization.md) |
 | **Advantage** | $A(s,a) = Q(s,a) - V(s)$: how much better an action is than the policy's average in that state | [01](01-ml-foundations/08-reinforcement-learning.md) |
+| **AG-UI** | Open protocol for streaming an agent's messages, tool calls and state to a user interface | [17](17-agentic-engineering/11-frameworks-protocols-and-platforms.md) |
 | **Agent** | An LLM using tools in a loop, choosing its own steps, to achieve a goal | [10](10-agents/) |
 | **Agent Skills** | Folders with a `SKILL.md` that agents load on demand (progressive disclosure) | [10](10-agents/02-tools-and-mcp.md) |
+| **Agentic AI Foundation (AAIF)** | Linux Foundation body (Dec 2025) that hosts MCP, goose and AGENTS.md | [17](17-agentic-engineering/11-frameworks-protocols-and-platforms.md) |
+| **Agentic engineering** | Building agents, and building software with coding agents while specifying, verifying and owning the result (vs vibe coding) | [17](17-agentic-engineering/01-what-is-agentic-engineering.md) |
 | **AGENTS.md** | A repository file with instructions for coding agents | [11](11-harness-engineering/02-guides-and-sensors.md) |
+| **Agent–computer interface (ACI)** | The tools and outputs an agent works through; designing them well changes results as much as the model does | [17](17-agentic-engineering/03-tools-and-the-agent-computer-interface.md) |
 | **ANN (approximate nearest neighbor)** | Fast vector search that trades a little recall for speed (HNSW, IVF, PQ) | [09](09-rag/01-retrieval-fundamentals.md) |
 | **Arithmetic intensity** | FLOPs per byte moved; decides whether a workload is compute- or memory-bound | [02](02-transformers/05-transformer-arithmetic.md) |
 | **Attention** | Each token computes a weighted average of other tokens' values, weighted by query–key similarity | [02](02-transformers/03-attention.md) |
@@ -46,6 +50,7 @@ Short definitions with a pointer to where each term is explained in depth.
 | **Distillation** | Training a small student model to imitate a larger teacher, usually on its soft probabilities or outputs | [05](05-training/08-knowledge-distillation.md) |
 | **DPO** | Direct Preference Optimization: preference learning without a reward model or RL loop | [05](05-training/05-alignment-rlhf-dpo.md) |
 | **DQN** | Deep Q-network: Q-learning with a neural network, experience replay and a target network | [01](01-ml-foundations/08-reinforcement-learning.md) |
+| **Durable execution** | Recording each completed step in an event log so a crashed run resumes instead of repeating side effects | [17](17-agentic-engineering/06-reliability-and-durable-execution.md) |
 | **Eager execution** | Running each operation immediately as Python executes it (define-by-run), as opposed to building a graph first | [15](15-frameworks/01-how-frameworks-work.md) |
 | **Eigenvector / eigenvalue** | A direction a matrix only stretches ($A\mathbf{v} = \lambda\mathbf{v}$), and the stretch factor | [00](00-math/06-eigenvectors-and-the-svd.md) |
 | **ELBO** | Evidence lower bound: reconstruction term minus KL to the prior; the VAE training objective | [01](01-ml-foundations/06-generative-models.md) |
@@ -75,6 +80,7 @@ Short definitions with a pointer to where each term is explained in depth.
 | **Hooks** | Harness code that runs at fixed points (before/after tool use, at stop) outside the model's control | [11](11-harness-engineering/01-anatomy-of-a-harness.md) |
 | **Hybrid search** | Combining lexical (BM25) and dense retrieval, e.g. with RRF | [09](09-rag/01-retrieval-fundamentals.md) |
 | **Hyperparameter** | A setting you choose rather than learn (learning rate, batch size, depth); the learning rate matters most | [16](16-neural-networks/06-practical-guide.md) |
+| **Idempotency key** | A unique key sent with a side-effecting request so retries are recognized and not applied twice | [17](17-agentic-engineering/06-reliability-and-durable-execution.md) |
 | **In-context learning** | Learning a task from instructions or examples in the prompt, without weight updates | [03](03-llms/04-in-context-learning-and-emergence.md) |
 | **Induction head** | Attention circuit that copies what followed an earlier occurrence of the current token | [03](03-llms/04-in-context-learning-and-emergence.md) |
 | **Instruction hierarchy** | Training models to prioritize system > user > tool-output instructions | [12](12-guardrails-and-safety/02-guardrail-architecture.md) |
@@ -104,6 +110,7 @@ Short definitions with a pointer to where each term is explained in depth.
 | **Open-weight model** | A model whose weights can be downloaded and run, under a license that may restrict some uses; usually without training data | [04](04-foundation-models/04-open-vs-closed-models.md) |
 | **Operator fusion** | Combining several operations into one kernel so intermediates stay in fast on-chip memory | [15](15-frameworks/01-how-frameworks-work.md) |
 | **Over-smoothing** | Node representations in a deep GNN converging to the same vector after repeated averaging | [01](01-ml-foundations/07-graph-neural-networks.md) |
+| **pass@k / pass^k** | Probability that at least one of k attempts succeeds / that all k succeed; pass^k measures reliability | [17](17-agentic-engineering/07-evaluating-agents.md) |
 | **PCA (principal component analysis)** | Projecting data onto the top eigenvectors of its covariance matrix, the directions of greatest variance | [00](00-math/06-eigenvectors-and-the-svd.md) |
 | **Perplexity** | $e^{\text{cross-entropy}}$: effective branching factor of the model's predictions | [00](00-math/04-information-theory.md) |
 | **Policy gradient** | Optimizing a policy directly by raising the log-probability of actions in proportion to their advantage | [01](01-ml-foundations/09-deep-rl-and-policy-gradients.md) |
@@ -112,6 +119,7 @@ Short definitions with a pointer to where each term is explained in depth.
 | **Prefill** | Processing the prompt in one parallel pass to build the KV cache; compute-bound | [07](07-inference/) |
 | **Prefix (prompt) caching** | Reusing the KV cache of a repeated prompt prefix across requests | [07](07-inference/01-kv-cache-and-attention-kernels.md) |
 | **PRM / ORM** | Process / outcome reward model: scores each reasoning step / only the final result | [06](06-reasoning/02-test-time-compute.md) |
+| **Programmatic tool calling** | The model writes code that calls tools in a sandbox, so intermediate results stay out of its context | [17](17-agentic-engineering/03-tools-and-the-agent-computer-interface.md) |
 | **Prompt injection** | Instructions in data (direct or via retrieved content) that hijack a model | [12](12-guardrails-and-safety/01-threat-model.md) |
 | **Q-learning** | Off-policy RL that learns optimal action values from experience: $Q \leftarrow Q + \alpha[r + \gamma \max Q' - Q]$ | [01](01-ml-foundations/08-reinforcement-learning.md) |
 | **Quantization** | Representing weights/activations/KV in fewer bits (FP8, INT4, FP4) | [07](07-inference/02-quantization.md) |
@@ -129,6 +137,7 @@ Short definitions with a pointer to where each term is explained in depth.
 | **RMSNorm** | Normalization by root-mean-square, without mean centering | [01](01-ml-foundations/03-training-deep-networks.md) |
 | **RoPE** | Rotary position embedding: rotates Q and K by position so scores depend on relative distance | [02](02-transformers/02-embeddings-and-positions.md) |
 | **RRF** | Reciprocal Rank Fusion: combine rankings by summing $1/(k + \text{rank})$ | [09](09-rag/01-retrieval-fundamentals.md) |
+| **Rule of Two (agents)** | Meta's guideline: in one session an agent should have at most two of untrusted input, sensitive access, external actions | [17](17-agentic-engineering/08-securing-agents.md) |
 | **Safetensors** | A safe file format for model weights; unlike pickle-based checkpoints, loading it cannot execute code | [04](04-foundation-models/04-open-vs-closed-models.md) |
 | **Sandbox** | Isolated environment (filesystem, network, process) limiting what an agent's actions can affect | [11](11-harness-engineering/01-anatomy-of-a-harness.md) |
 | **SavedModel** | TensorFlow's portable model format (graphs, weights, signatures) used by TF Serving and converters | [15](15-frameworks/04-tensorflow-deep-dive.md) |
@@ -146,12 +155,14 @@ Short definitions with a pointer to where each term is explained in depth.
 | **Sub-agent** | A child agent with its own context and restricted tools that returns a condensed result | [10](10-agents/04-multi-agent-systems.md), [11](11-harness-engineering/01-anatomy-of-a-harness.md) |
 | **SwiGLU** | Gated FFN: $(\text{SiLU}(xW_1) \odot xW_3)W_2$ | [01](01-ml-foundations/02-neural-networks.md) |
 | **System 1 / System 2** | Fast, intuitive answering vs. slow, deliberate reasoning; in LLMs, direct answers vs. test-time thinking | [06](06-reasoning/) |
+| **Taint tracking** | Labeling values with their source so untrusted data can't drive sensitive actions (as in CaMeL) | [17](17-agentic-engineering/08-securing-agents.md) |
 | **Temperature** | Divides logits before softmax; lower is more deterministic; higher softens targets in distillation | [03](03-llms/02-decoding-and-sampling.md), [05](05-training/08-knowledge-distillation.md) |
 | **Test-time compute** | Spending more inference computation (thinking, sampling, search) to improve answers | [06](06-reasoning/02-test-time-compute.md) |
 | **Text-to-Cypher / SPARQL** | An LLM translating a question into a graph query that an engine executes | [09](09-rag/05-knowledge-graphs.md) |
 | **tf.function** | TensorFlow decorator that traces Python into an optimized graph (with AutoGraph for control flow) | [15](15-frameworks/04-tensorflow-deep-dive.md) |
 | **Tokenizer** | Maps text to integer token IDs and back | [02](02-transformers/01-tokenization.md) |
 | **Tool calling** | The model emits structured requests that the application executes | [08](08-context-engineering/03-structured-outputs-and-tool-calling.md) |
+| **Tool search** | Deferring most tool definitions and letting the agent search for and load the ones it needs | [17](17-agentic-engineering/03-tools-and-the-agent-computer-interface.md) |
 | **Top-p (nucleus) sampling** | Sample from the smallest token set with cumulative probability ≥ p | [03](03-llms/02-decoding-and-sampling.md) |
 | **torch.compile** | PyTorch's compiler: captures graphs from Python bytecode (Dynamo) and generates fused kernels (Inductor) | [15](15-frameworks/02-pytorch-deep-dive.md) |
 | **TransE** | Knowledge-graph embedding where a relation is a translation: $\mathbf{h} + \mathbf{r} \approx \mathbf{t}$ | [09](09-rag/05-knowledge-graphs.md) |
@@ -160,6 +171,7 @@ Short definitions with a pointer to where each term is explained in depth.
 | **Universal approximation theorem** | A one-hidden-layer network can approximate any continuous function on a bounded domain, given enough units | [16](16-neural-networks/01-what-is-a-neural-network.md) |
 | **VAE** | Variational autoencoder: probabilistic autoencoder trained on the ELBO, with a latent space you can sample from | [01](01-ml-foundations/06-generative-models.md) |
 | **Value function** | Expected future return from a state ($V$) or a state–action pair ($Q$) under a policy | [01](01-ml-foundations/08-reinforcement-learning.md) |
+| **Vibe coding** | Prompting an AI for code and accepting it without really reading or testing it; fine for throwaway prototypes | [17](17-agentic-engineering/01-what-is-agentic-engineering.md) |
 | **VQ-VAE** | VAE with a discrete codebook latent; turns images and audio into tokens | [01](01-ml-foundations/06-generative-models.md) |
 | **Weight initialization (He / Xavier)** | Choosing the scale of random starting weights so activations stay well-scaled through depth | [16](16-neural-networks/02-how-neural-networks-learn.md) |
 | **XLA** | Google's compiler for linear algebra graphs; used by JAX, TensorFlow (`jit_compile`) and TPUs | [15](15-frameworks/04-tensorflow-deep-dive.md) |

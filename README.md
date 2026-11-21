@@ -28,6 +28,7 @@ flowchart LR
     end
     subgraph A["How systems are built"]
         M8["08 Prompt & Context Engineering"] --> M9["09 RAG"] --> M10["10 Agents"] --> M11["11 Harness Engineering"]
+        M11 -.-> M17["17 Agentic Engineering:<br/>the complete path"]
     end
     subgraph P["How systems stay safe & good"]
         M12["12 Guardrails & Safety"] --> M13["13 Evaluation"] --> M14["14 Production / LLMOps"]
@@ -56,13 +57,14 @@ flowchart LR
 | 14 | [Production & LLMOps](14-production/) | Observability, tracing, cost & latency engineering, caching, routing, reliability patterns |
 | 15 | [Deep Learning Frameworks](15-frameworks/) | How frameworks work inside (tensors, dispatch, autodiff, compilers), PyTorch and TensorFlow/Keras deep dives with complete walkthroughs, and how they compare with JAX. Read alongside modules 01–02 |
 | 16 | [Neural Networks: The Complete A–Z Guide](16-neural-networks/) | Everything about neural networks in one path: what they are, how they learn (backprop in matrix form), building a full library from scratch, the architecture zoo, every major framework and tool, a practical training/debugging/deployment guide, an A–Z reference, and a complete guide to activation functions (ReLU to SwiGLU). A good entry point if neural networks are new to you |
+| 17 | [Agentic Engineering](17-agentic-engineering/) | Building agents and engineering *with* agents, from the raw tool-use loop to world-class practice: tool and interface design, planning and multi-agent architectures, context and memory over long runs, reliability and durable execution, evaluating agents (pass^k), securing agents (Rule of Two, OWASP agentic Top 10), agentic coding, training agentic models, frameworks and protocols, and a skills roadmap |
 
 Supporting material:
 
 - [ROADMAP.md](ROADMAP.md): a staged learning path with checkpoints and a skills matrix
 - [papers/](papers/): an annotated reading list of the papers that define the field, ordered by priority
 - [VIDEOS.md](VIDEOS.md): the best free videos and lecture courses for every module, with a 16-hour core path to start with
-- [code/](code/): from-scratch implementations (autograd, BPE tokenizer, attention, mini-GPT, sampling, RAG, agent harness, guardrails, convolutions, VAE vs GAN, graph neural network, knowledge graph, distillation, reinforcement learning, model sizing and cost, refusal directions, complete PyTorch and TensorFlow walkthroughs, a NumPy neural-network library, an activation-function lab, an eigenvector and SVD lab)
+- [code/](code/): from-scratch implementations (autograd, BPE tokenizer, attention, mini-GPT, sampling, RAG, agent harness, guardrails, convolutions, VAE vs GAN, graph neural network, knowledge graph, distillation, reinforcement learning, model sizing and cost, refusal directions, complete PyTorch and TensorFlow walkthroughs, a NumPy neural-network library, an activation-function lab, an eigenvector and SVD lab, an agent built from the raw API, an agent-engineering lab)
 - [projects/](projects/): capstone projects that tie modules together
 - [GLOSSARY.md](GLOSSARY.md): terms you will see everywhere
 

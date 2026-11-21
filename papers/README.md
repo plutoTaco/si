@@ -245,6 +245,18 @@ An annotated list of the papers and posts that define modern AI engineering, gro
 | | Chroma, [Context Rot](https://research.trychroma.com/context-rot) (2025) | Degradation with input length |
 | | [Model Context Protocol specification](https://modelcontextprotocol.io/specification/latest) | The tool/data integration standard |
 | | Kwa et al., [Measuring AI Ability to Complete Long Tasks](https://arxiv.org/abs/2503.14499) (METR, 2025) | Time-horizon metric |
+| ⭐ | Willison, [Agentic Engineering Patterns](https://simonwillison.net/guides/agentic-engineering-patterns/) (2026, ongoing) | Engineering software with coding agents |
+| | METR, [AI R&D-relevant capabilities are improving rapidly and getting harder to measure](https://metr.org/blog/2026-11-20-q4-2026-capability-update/) (Nov 2026) | Time horizons doubling every ~3.6 months; judgment gaps |
+| | Becker et al., [Impact of Early-2025 AI on Experienced Open-Source Developer Productivity](https://arxiv.org/abs/2507.09089) (METR, 2025) | The RCT where developers were 19% slower but felt faster |
+| | Anthropic, [Introducing advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use) and [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp) (2025) | Tool search, programmatic tool calling, code as the interface to tools |
+| | Manus, [Context Engineering for AI Agents](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus) (2025) | KV-cache-aware agent design |
+| | Xu et al., [ReWOO](https://arxiv.org/abs/2305.18323) (2023); Kim et al., [LLMCompiler](https://arxiv.org/abs/2312.04511) (2023); Zhou et al., [LATS](https://arxiv.org/abs/2310.04406) (2023) | Planning: plan-ahead, parallel DAGs, tree search |
+| | Wu et al., [AutoGen](https://arxiv.org/abs/2308.08155) (2023); Fourney et al., [Magentic-One](https://arxiv.org/abs/2411.04468) (2024) | Multi-agent frameworks and generalist teams |
+| | Wang et al., [Agent Workflow Memory](https://arxiv.org/abs/2409.07429) (2024); Zhang et al., [Agentic Context Engineering](https://arxiv.org/abs/2510.04618) (2025) | Procedural memory and evolving playbooks |
+| | Wang et al., [OpenHands](https://arxiv.org/abs/2407.16741) (2024); Xia et al., [Agentless](https://arxiv.org/abs/2407.01489) (2024) | Open coding agents, and a strong non-agent baseline |
+| | Kimi Team, [Kimi K2: Open Agentic Intelligence](https://arxiv.org/abs/2507.20534) (2025) | Large-scale agentic data synthesis and RL |
+| | Pan et al., [SWE-Gym](https://arxiv.org/abs/2412.21139) (2024); Wei et al., [SWE-RL](https://arxiv.org/abs/2502.18449) (2025); Jain et al., [R2E-Gym](https://arxiv.org/abs/2504.07164) (2025); Yang et al., [SWE-smith](https://arxiv.org/abs/2504.21798) (2025) | Environments and RL for software agents |
+| | [The Landscape of Agentic Reinforcement Learning for LLMs: A Survey](https://arxiv.org/abs/2509.02547) (2025); Luo et al., [Agent Lightning](https://arxiv.org/abs/2508.03680) (2025) | Agentic RL |
 
 ## 12. Harness engineering
 
@@ -267,6 +279,8 @@ An annotated list of the papers and posts that define modern AI engineering, gro
 | ⭐ | Debenedetti et al., [CaMeL: Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813) (2025) | Capability-based agent security |
 | ⭐ | Amodei et al., [Concrete Problems in AI Safety](https://arxiv.org/abs/1606.06565) (2016) | The safety research agenda |
 | | Willison, [The Lethal Trifecta](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) (2025) | A rule of thumb for exfiltration risk |
+| | Meta, [Agents Rule of Two](https://ai.meta.com/blog/practical-ai-agent-security/) (2025) | At most two of untrusted input, sensitive access, external actions |
+| | Debenedetti et al., [AgentDojo](https://arxiv.org/abs/2406.13352) (2024); Zhan et al., [InjecAgent](https://arxiv.org/abs/2403.02691) (2024) | Benchmarks for prompt injection against tool agents |
 | | Wei et al., [Jailbroken](https://arxiv.org/abs/2307.02483) (2023); Zou et al., [GCG](https://arxiv.org/abs/2307.15043) (2023) | Why safety training fails |
 | | Nasr et al., [The Attacker Moves Second](https://arxiv.org/abs/2510.09023) (2025) | Adaptive attacks break published defenses |
 | | Wallace et al., [Instruction Hierarchy](https://arxiv.org/abs/2404.13208) (2024); Hines et al., [Spotlighting](https://arxiv.org/abs/2403.14720) (2024) | Model-level injection defenses |
@@ -293,6 +307,11 @@ An annotated list of the papers and posts that define modern AI engineering, gro
 | | Shankar et al., [Who Validates the Validators?](https://arxiv.org/abs/2404.12272) (2024) | Aligning judges with humans |
 | | Singh et al., [The Leaderboard Illusion](https://arxiv.org/abs/2504.20879) (2025) | Leaderboard pitfalls |
 | | Anthropic, [Demystifying Evals for AI Agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) (2026) | Agent eval practice |
+| | Barres et al., [τ²-Bench](https://arxiv.org/abs/2506.07982) (2025) | Dual-control environments with simulated users |
+| | Deng et al., [SWE-Bench Pro](https://arxiv.org/abs/2509.16941) (2025); [Terminal-Bench](https://arxiv.org/abs/2601.11868) (2026) | Harder, long-horizon coding and terminal benchmarks |
+| | Kapoor et al., [AI Agents That Matter](https://arxiv.org/abs/2407.01502) (2024) | Cost-controlled agent evaluation |
+| | Xie et al., [OSWorld](https://arxiv.org/abs/2404.07972) (2024); Zhou et al., [WebArena](https://arxiv.org/abs/2307.13854) (2023); Wei et al., [BrowseComp](https://arxiv.org/abs/2504.12516) (2025) | Computer-use and web agents |
+| | Mialon et al., [GAIA](https://arxiv.org/abs/2311.12983) (2023); Patwardhan et al., [GDPval](https://arxiv.org/abs/2510.04374) (2025) | General assistants; economically valuable tasks |
 
 ---
 

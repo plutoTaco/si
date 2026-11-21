@@ -65,6 +65,8 @@ Real agents beat this math only by **detecting and recovering from errors** (ver
 3. [Memory](03-memory.md): working, episodic, semantic and procedural memory; implementations; risks
 4. [Multi-Agent Systems](04-multi-agent-systems.md): orchestrator–workers, handoffs, when multi-agent helps and when it hurts, failure taxonomy
 
+These chapters cover the fundamentals. For the complete path (the raw tool-use loop, tool and interface design, planning, reliability and durable execution, agent evals, agent security, agentic coding, training agentic models, and the 2026 frameworks and protocols), continue with [17-agentic-engineering](../17-agentic-engineering/).
+
 ## Hands-on
 
 - [`code/07_agent_harness.py`](../code/07_agent_harness.py): a minimal but complete agent harness (loop, tool registry, permissions, hooks, compaction, sub-agents) that runs offline with a scripted model or online with a real API
