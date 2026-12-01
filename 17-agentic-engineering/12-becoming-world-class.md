@@ -56,6 +56,8 @@ About 8–10 hours a week. Every week ends with something running.
 
 ## 4. Ten projects, from tiny to capstone
 
+For full résumé-grade specs (architecture, metrics, sample bullets, interview questions), see [projects/](../projects/), especially [04 coding-agent harness](../projects/04-coding-agent-harness.md), [05 secure ops agent](../projects/05-secure-ops-agent.md) and [10 LangGraph research agent](../projects/10-langgraph-research-agent.md).
+
 1. **The raw loop.** A command-line agent with four tools, strict schemas, error handling and budgets. No framework.
 2. **An MCP server** for something you use daily (calendar, notes, a database), designed with the principles in [03](03-tools-and-the-agent-computer-interface.md), with a tool eval.
 3. **A research agent** that combines search, fetch and a vector index, cites sources, and refuses to answer beyond its evidence.

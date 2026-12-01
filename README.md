@@ -29,6 +29,7 @@ flowchart LR
     subgraph A["How systems are built"]
         M8["08 Prompt & Context Engineering"] --> M9["09 RAG"] --> M10["10 Agents"] --> M11["11 Harness Engineering"]
         M11 -.-> M17["17 Agentic Engineering:<br/>the complete path"]
+        M17 -.-> M18["18 LangChain &<br/>LangGraph"]
     end
     subgraph P["How systems stay safe & good"]
         M12["12 Guardrails & Safety"] --> M13["13 Evaluation"] --> M14["14 Production / LLMOps"]
@@ -44,7 +45,7 @@ flowchart LR
 | 01 | [ML & Deep Learning Foundations](01-ml-foundations/) | Learning from data, neural networks, backprop, training deep nets, sequence models before transformers, CNNs, autoencoders, VAEs and GANs, graph neural networks, reinforcement learning (MDPs, Q-learning, policy gradients, PPO) |
 | 02 | [Transformers](02-transformers/) | Tokenization, embeddings, positional encoding (RoPE), attention math, the transformer block, parameter/FLOP/memory arithmetic, MoE, GQA/MLA, hybrid linear attention |
 | 03 | [Large Language Models](03-llms/) | How an LLM works end to end, the language-modeling objective, decoding & sampling, scaling laws, in-context learning |
-| 04 | [Foundation Models](04-foundation-models/) | The foundation-model paradigm, model landscape, open vs closed models (licenses, economics, safety), multimodal models (ViT, CLIP, VLMs, diffusion), embedding models |
+| 04 | [Foundation Models](04-foundation-models/) | The foundation-model paradigm, model landscape, open vs closed models (licenses, economics, safety), multimodal models (ViT, CLIP, VLMs, diffusion), and a nine-chapter [embedding models deep dive](04-foundation-models/03-embedding-models.md): similarity geometry and anisotropy, contrastive training (InfoNCE, hard negatives), Matryoshka and binary quantization, instruction-tuned, LLM-based and long-context embedders, ColBERT and SPLADE, CLIP-style multimodal embeddings, MTEB and its pitfalls, choosing, fine-tuning and serving, and how embeddings power RAG |
 | 05 | [Training & Alignment](05-training/) | Data pipelines, pretraining, distributed training, fine-tuning & PEFT (LoRA), RLHF/DPO, RL for reasoning (GRPO, RLVR), knowledge distillation, synthetic data |
 | 06 | [Reasoning: System 1 → System 2](06-reasoning/) | Fast vs slow thinking in models, chain-of-thought, test-time compute scaling, how reasoning models are built and where they fail |
 | 07 | [Inference & Serving](07-inference/) | Prefill vs decode, KV cache, FlashAttention, PagedAttention, quantization, speculative decoding, batching and disaggregated serving |
@@ -58,14 +59,15 @@ flowchart LR
 | 15 | [Deep Learning Frameworks](15-frameworks/) | How frameworks work inside (tensors, dispatch, autodiff, compilers), PyTorch and TensorFlow/Keras deep dives with complete walkthroughs, and how they compare with JAX. Read alongside modules 01–02 |
 | 16 | [Neural Networks: The Complete A–Z Guide](16-neural-networks/) | Everything about neural networks in one path: what they are, how they learn (backprop in matrix form), building a full library from scratch, the architecture zoo, every major framework and tool, a practical training/debugging/deployment guide, an A–Z reference, and a complete guide to activation functions (ReLU to SwiGLU). A good entry point if neural networks are new to you |
 | 17 | [Agentic Engineering](17-agentic-engineering/) | Building agents and engineering *with* agents, from the raw tool-use loop to world-class practice: tool and interface design, planning and multi-agent architectures, context and memory over long runs, reliability and durable execution, evaluating agents (pass^k), securing agents (Rule of Two, OWASP agentic Top 10), agentic coding, training agentic models, frameworks and protocols, and a skills roadmap |
+| 18 | [LangChain & LangGraph](18-langchain-and-langgraph/) | The most widely used open-source agent stack in depth: LangChain 1.x (models, tools, structured output, `create_agent` and middleware), LangGraph (super-steps, state and reducers, `Send`, `Command`, checkpoints, interrupts, time travel, memory), architectures from agentic RAG to supervisors and Deep Agents, LangSmith tracing and evals, deployment, and how Klarna, J.P. Morgan, BlackRock, LinkedIn, Uber, Cisco and others build with it |
 
 Supporting material:
 
 - [ROADMAP.md](ROADMAP.md): a staged learning path with checkpoints and a skills matrix
 - [papers/](papers/): an annotated reading list of the papers that define the field, ordered by priority
 - [VIDEOS.md](VIDEOS.md): the best free videos and lecture courses for every module, with a 16-hour core path to start with
-- [code/](code/): from-scratch implementations (autograd, BPE tokenizer, attention, mini-GPT, sampling, RAG, agent harness, guardrails, convolutions, VAE vs GAN, graph neural network, knowledge graph, distillation, reinforcement learning, model sizing and cost, refusal directions, complete PyTorch and TensorFlow walkthroughs, a NumPy neural-network library, an activation-function lab, an eigenvector and SVD lab, an agent built from the raw API, an agent-engineering lab)
-- [projects/](projects/): capstone projects that tie modules together
+- [code/](code/): from-scratch implementations (autograd, BPE tokenizer, attention, mini-GPT, sampling, RAG, agent harness, guardrails, convolutions, VAE vs GAN, graph neural network, knowledge graph, distillation, reinforcement learning, model sizing and cost, refusal directions, complete PyTorch and TensorFlow walkthroughs, a NumPy neural-network library, an activation-function lab, an eigenvector and SVD lab, an agent built from the raw API, an agent-engineering lab, LangGraph rebuilt from scratch, a LangChain and LangGraph walkthrough, an embedding-models lab)
+- [projects/](projects/): twelve résumé-grade portfolio projects (GPT from scratch, fine-tuning and distillation, production RAG, coding-agent harness, agent security, RL for reasoning, eval platform, inference optimization, distributed training, a LangGraph research agent, document extraction, interpretability), each with an architecture, milestones, metrics, sample résumé bullets and interview questions, plus a guide to choosing projects by target role
 - [GLOSSARY.md](GLOSSARY.md): terms you will see everywhere
 
 ## How each module is organized
@@ -102,7 +104,7 @@ cd code
 python 01_micrograd.py
 ```
 
-Most scripts need only Python 3.10+ and NumPy. `04_mini_gpt.py`, `10_vae_gan.py` and `17_pytorch_walkthrough.py` need PyTorch; `18_tensorflow_walkthrough.py` needs TensorFlow. See [code/README.md](code/README.md).
+Most scripts need only Python 3.10+ and NumPy. `04_mini_gpt.py`, `10_vae_gan.py` and `17_pytorch_walkthrough.py` need PyTorch; `18_tensorflow_walkthrough.py` needs TensorFlow; `25_langchain_langgraph.py` needs `langchain`, `langgraph` and `langgraph-checkpoint-sqlite`. See [code/README.md](code/README.md).
 
 ## Core references used throughout
 

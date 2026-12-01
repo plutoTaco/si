@@ -27,6 +27,9 @@ Small, readable implementations of the core ideas in this curriculum. Each scrip
 | [`21_eigenvectors.py`](21_eigenvectors.py) | Eigenvectors and the SVD: geometry, power iteration, diagonalization, the spectral theorem, RoPE rotations, PageRank, PCA, Eckart–Young low rank, spectral radius, the 2/λmax learning-rate limit, graph Laplacians and over-smoothing, attention rank collapse | [00](../00-math/06-eigenvectors-and-the-svd.md) | numpy |
 | [`22_agent_from_scratch.py`](22_agent_from_scratch.py) | The raw tool-use loop over the Claude Messages API: strict tool schemas, parallel read-only calls, errors returned as data, input validation, a path sandbox, an approval gate, every stop reason. Offline with a scripted model, or `--live` | [17](../17-agentic-engineering/02-the-agent-loop-from-scratch.md) | stdlib (`anthropic` for `--live`) |
 | [`23_agent_engineering_lab.py`](23_agent_engineering_lab.py) | The engineering math of agents, simulated and checked: compounding errors and verification, pass@k vs pass^k, three architectures compared, caching and compaction cost, durable execution through a crash, taint tracking and the Rule of Two, loop detection, an eval harness with state-based graders | [17](../17-agentic-engineering/06-reliability-and-durable-execution.md) | stdlib |
+| [`24_langgraph_from_scratch.py`](24_langgraph_from_scratch.py) | LangGraph's execution model in plain Python: typed state with reducers, nodes, conditional edges, Pregel-style super-steps, `Send` fan-out, `Command` routing, checkpoints, `interrupt()` and resume, history, time travel and forking, the recursion limit | [18](../18-langchain-and-langgraph/04-langgraph-fundamentals.md) | stdlib |
+| [`25_langchain_langgraph.py`](25_langchain_langgraph.py) | The real libraries, offline with scripted models: LCEL, `@tool`, structured output, `create_agent` with middleware and human approval, a custom `StateGraph` (routing, `Send`, `Command`, retries, streaming), SQLite checkpoints surviving a restart, a memory store, the functional API. `--live` runs on Claude | [18](../18-langchain-and-langgraph/README.md) | `langchain`, `langgraph`, `langgraph-checkpoint-sqlite` |
+| [`26_embeddings_from_scratch.py`](26_embeddings_from_scratch.py) | Embedding models with hand-derived gradients: cosine vs dot vs L2, anisotropy and whitening, a bi-encoder trained with InfoNCE (gradient-checked) against BM25, temperature and negatives sweeps, hard negatives and false-negative filtering, Matryoshka, int8 and binary quantization with rescoring, ColBERT MaxSim, SPLADE-style sparse vectors with an inverted index, a tiny CLIP with zero-shot classification, recall/MRR/nDCG and the winner's curse, the single-vector dimension limit, storage and embedding cost | [04](../04-foundation-models/03-embedding-models.md) | numpy |
 | [`make_figures.py`](make_figures.py) | Regenerates the SVG figures used in [16/08](../16-neural-networks/08-activation-functions.md) and [00/06](../00-math/06-eigenvectors-and-the-svd.md), using NumPy only (no plotting library) | 00, 16 | numpy |
 
 ## Setup
@@ -41,7 +44,7 @@ Activate it (`source .venv/bin/activate` on macOS/Linux, `.venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-`numpy` covers scripts 03, 05, 06, 09, 11, 12, 13, 14, 16, 19, 20, 21 and `make_figures.py`. `torch` is only for `04_mini_gpt.py`, `10_vae_gan.py` and `17_pytorch_walkthrough.py` (CPU is fine). `tensorflow` is only for `18_tensorflow_walkthrough.py` (install it separately: `pip install tensorflow`). `anthropic` is only for `07_agent_harness.py --live` and `22_agent_from_scratch.py --live`; everything else in 22 and 23 is standard library.
+`numpy` covers scripts 03, 05, 06, 09, 11, 12, 13, 14, 16, 19, 20, 21, 26 and `make_figures.py`. `torch` is only for `04_mini_gpt.py`, `10_vae_gan.py` and `17_pytorch_walkthrough.py` (CPU is fine). `tensorflow` is only for `18_tensorflow_walkthrough.py` (install it separately: `pip install tensorflow`). `anthropic` is only for `07_agent_harness.py --live` and `22_agent_from_scratch.py --live`; everything else in 22, 23 and 24 is standard library. `25_langchain_langgraph.py` needs the LangChain stack, installed separately: `pip install "langchain>=1.5" "langgraph>=1.2" langgraph-checkpoint-sqlite` (add `langchain-anthropic` for `--live`).
 
 ## Run
 
@@ -69,6 +72,9 @@ python 20_activation_functions.py
 python 21_eigenvectors.py
 python 22_agent_from_scratch.py
 python 23_agent_engineering_lab.py
+python 24_langgraph_from_scratch.py
+python 25_langchain_langgraph.py
+python 26_embeddings_from_scratch.py
 python make_figures.py
 ```
 
@@ -99,6 +105,9 @@ Typical results on a laptop CPU:
 | 21 | < 1 s | Power iteration error shrinks by λ₂/λ₁ = 0.6 per step; F₅₀ exact from the eigendecomposition; PCA recovers variances 9, 1, 0.04; truncated SVD meets the Eckart–Young bound; GD converges at 1.9/λmax and diverges at 2.1/λmax; the Fiedler vector splits two communities 100%; 12 pure attention layers collapse tokens to rank ≈1 |
 | 22 | < 1 s | Six turns: two parallel file reads, a rejected `calculate` call the model corrects, an approved write; answer.txt holds 179.40; sandbox, schema and unknown-tool guards all return errors instead of running |
 | 23 | ~1 s | 20 steps at 95%: 36% without checks, 90% with them; same pass@1 but pass^8 of 10% vs 53%; parallel calls 32 s → 6 s; caching cuts a 60-turn run from $17.15 to $1.83; a crash double-charges without idempotency and charges once with it; the injected recipient is blocked; the "fast" agent's 39% policy violations show up only when grading final state |
+| 24 | < 1 s | Parallel searches run in one super-step and fail without a reducer; `Send` fans out 4 summaries; a refund pauses at `interrupt()`, resumes, and a fork from an earlier checkpoint takes the "no" branch; an endless loop stops at the recursion limit |
+| 25 | ~5 s | A `create_agent` agent pauses before `issue_refund`, resumes on approval and remembers the thread; three searches stream in parallel and a billing API call succeeds on its third attempt; a SQLite-checkpointed run survives a "restart" and is forked from before approval; a store and the functional API work the same way |
+| 26 | ~40 s | Cosine = dot = L2 ranking on unit vectors; whitening lifts anisotropic vectors from 15.7% to 95.8% recall@1; the trained bi-encoder reaches 89.6% recall@1 where BM25 gets 18.8%; naive hard negatives (27.5% secretly relevant) hurt, filtered ones help; Matryoshka keeps 55% at 16 dims vs 28%; binary + int8 rescoring recovers 89.0% from 51.4%; MaxSim 54.6% vs one vector 30.0% on multi-topic docs; a tiny CLIP classifies zero-shot at 99.8%; the winner's curse inflates a leaderboard winner by 12 points |
 | figures | ~5 s | Writes 8 SVG figures into `16-neural-networks/images/` and `00-math/images/` |
 
 ## Live mode for the agents
@@ -108,6 +117,8 @@ pip install anthropic
 python 22_agent_from_scratch.py --live
 python 07_agent_harness.py --live --interactive
 ```
+
+For `25_langchain_langgraph.py --live`, install `langchain-anthropic` and set `ANTHROPIC_API_KEY`; it runs parts 1 and 4 (the LCEL chain and the approval-gated agent) on `claude-opus-5-5` and skips the offline-only parts.
 
 Both use the Anthropic SDK's default credential resolution (`ANTHROPIC_API_KEY`, or a profile from `ant auth login`). The live backends use `claude-opus-5-5` with automatic prompt caching and server-side refusal fallbacks enabled; see [17-agentic-engineering/02](../17-agentic-engineering/02-the-agent-loop-from-scratch.md) and [11-harness-engineering/04](../11-harness-engineering/04-build-a-harness.md). Live runs cost API credits.
 

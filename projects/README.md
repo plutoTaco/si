@@ -1,99 +1,107 @@
-# Capstone Projects
+# Portfolio Projects
 
-Reading builds understanding; building builds skill. Each project ties several modules together and ends with something you can show. Do them roughly in order; each lists the modules it exercises and what "done" means.
+> Reading builds understanding; building builds skill; **measured, written-up projects get you hired.** These twelve projects are the kind strong AI engineers put on their résumés: each one is hard enough to be a real signal, ends in numbers you can defend, and maps to a specific job. Every project has its own spec with an architecture, milestones, metrics, pitfalls, sample résumé bullets and the interview questions you'll get about it.
+
+## The projects
+
+| # | Project | Difficulty | Time* | Best for roles | Modules |
+|---|---------|-----------|-------|----------------|---------|
+| 01 | [GPT from scratch, then make it modern](01-gpt-from-scratch.md) | ★★☆☆ | 3–4 wk | Research engineer, ML engineer | 00–03, 15 |
+| 02 | [Fine-tune and distill a small model for a real task](02-fine-tune-and-distill.md) | ★★☆☆ | 3 wk | Applied AI / LLM engineer | 04, 05, 13 |
+| 03 | [A production-grade RAG system](03-production-rag.md) | ★★☆☆ | 3–4 wk | LLM engineer, AI product engineer | 08, 09, 12–14 |
+| 04 | [A coding-agent harness with a benchmark](04-coding-agent-harness.md) | ★★★☆ | 4 wk | Agent engineer, developer-tools teams | 10, 11, 13, 17 |
+| 05 | [A secure ops agent with an attack suite](05-secure-ops-agent.md) | ★★★☆ | 3 wk | Agent engineer, AI security | 10–12, 17 |
+| 06 | [Teach a small model to reason with RL](06-reasoning-with-rl.md) | ★★★★ | 4–6 wk | Research engineer, post-training | 05, 06, 13 |
+| 07 | [An eval platform for an LLM feature](07-eval-platform.md) | ★★☆☆ | 2–3 wk | Applied AI, MLOps / LLMOps | 13, 14 |
+| 08 | [An optimized LLM inference server](08-llm-inference-server.md) | ★★★☆ | 3–4 wk | Inference / ML systems engineer | 07, 14 |
+| 09 | [Distributed training of a small LM in PyTorch](09-distributed-training.md) | ★★★★ | 4 wk | ML systems, pretraining teams | 05, 15, 16 |
+| 10 | [A durable multi-agent research assistant with LangGraph](10-langgraph-research-agent.md) | ★★★☆ | 3–4 wk | Agent engineer, AI product engineer | 17, 18 |
+| 11 | [Multimodal document extraction with a VLM](11-multimodal-document-extraction.md) | ★★☆☆ | 2–3 wk | Applied AI (fintech, insurance, legal, health) | 04, 08, 13 |
+| 12 | [Interpretability: sparse autoencoders and steering](12-interpretability-sae.md) | ★★★★ | 4 wk | Research engineer, AI safety | 02, 12 |
+
+\*At about 10 focused hours a week. Double it if you're new to the area; halve it full-time.
 
 ```mermaid
-flowchart LR
-    P1["1 · GPT from scratch"] --> P2["2 · Fine-tune a small model"]
-    P2 --> P3["3 · Production RAG"]
-    P3 --> P4["4 · Coding agent harness"]
-    P4 --> P5["5 · Secure email/ops agent"]
-    P5 --> P6["6 · Reasoning with RL"]
-    P3 --> P7["7 · Eval platform for your team"]
+flowchart TB
+    subgraph M["Models: how they work and are made"]
+        direction LR
+        P01["01 GPT from scratch"] --> P09["09 Distributed training"]
+        P01 --> P12["12 Interpretability"]
+        P02["02 Fine-tune + distill"] --> P06["06 Reasoning with RL"]
+    end
+    subgraph S["Systems: how they're served and used"]
+        direction LR
+        P08["08 Inference server"]
+        P03["03 Production RAG"] --> P10["10 LangGraph research agent"]
+        P11["11 Document extraction"]
+    end
+    subgraph A["Agents, safety and quality"]
+        direction LR
+        P04["04 Coding-agent harness"] --> P05["05 Secure ops agent"]
+        P07["07 Eval platform"]
+    end
+    M ~~~ S ~~~ A
 ```
 
----
+## Choose three or four, by target role
 
-## 1. GPT from scratch, then make it modern
-**Modules:** 00, 01, 02, 03 · **Code start:** [`code/04_mini_gpt.py`](../code/04_mini_gpt.py)
+A focused portfolio beats a long list. Pick projects that tell one story about the job you want, and go deep on each.
 
-1. Re-implement `04_mini_gpt.py` yourself without looking, starting from [`code/03_attention_numpy.py`](../code/03_attention_numpy.py).
-2. Swap characters for your BPE tokenizer ([`code/02_bpe_tokenizer.py`](../code/02_bpe_tokenizer.py)).
-3. Add a KV cache to generation and measure tokens/s before and after.
-4. Implement GQA and compare loss and KV-cache size.
-5. Run a mini scaling study: 4 model sizes × fixed tokens, plot loss vs parameters on log–log axes.
+| Target role | Core projects | Add one of |
+|-------------|---------------|------------|
+| **LLM / applied AI engineer** (most job postings) | 03 RAG, 07 eval platform, 02 fine-tune | 11 extraction, 10 agent |
+| **AI agent engineer** | 04 harness, 10 LangGraph agent, 05 security | 07 eval platform |
+| **Inference / ML systems engineer** | 08 inference server, 09 distributed training | 01 GPT from scratch |
+| **Research engineer (pretraining, post-training)** | 01 GPT, 06 RL, 09 distributed training | 12 interpretability |
+| **AI safety / interpretability** | 12 interpretability, 05 security | 06 RL, 01 GPT |
+| **Career switcher from software engineering** | 03 RAG, 07 eval platform, 04 harness | 08 inference server |
 
-**Done when:** you can explain every line, your KV cache gives a measurable speedup with identical outputs, and you have a scaling plot.
+Every portfolio should show the same four things: you can **build** it, you can **measure** it, you can **ship** it, and you can **explain the trade-offs**.
 
-## 2. Fine-tune a small open model for a real task
-**Modules:** 04, 05, 13
+## What makes a project résumé-grade
 
-1. Pick a narrow task you care about (e.g., turning support emails into structured tickets).
-2. Build a 200-example eval set first (real inputs, gold outputs, code-based checks).
-3. Baseline: prompt a frontier model and a small open model (1–8B).
-4. Generate training data with the frontier model, filter it, and LoRA fine-tune the small model (TRL / Unsloth / Axolotl).
-5. Compare quality, cost per 1K requests and latency. Optionally add DPO on failure cases.
+| Tutorial project | Résumé-grade project |
+|------------------|----------------------|
+| "Chat with your PDF" built from a tutorial | A RAG system over a real corpus with a labeled eval set, recall@k and faithfulness numbers |
+| "I fine-tuned Llama" | A fine-tuned 3B model that matches a frontier model on *your* eval at 1/20th the cost, with error bars |
+| "I built an agent" | An agent with a 30-task benchmark, pass^k, cost per success, an attack suite and a threat model |
+| One run, one number | Baselines, ablations (one change at a time), several seeds or repetitions, confidence intervals |
+| A notebook | A repo that installs and runs in one command, with tests, a README, and a demo (video or hosted) |
+| "It works" | A write-up of what *didn't* work, failure modes, and what you'd do next |
 
-**Done when:** the fine-tuned small model matches or beats the prompted frontier model on your eval at a fraction of the cost, with error bars.
+Checklist before you call a project done:
 
-## 3. A production-grade RAG system
-**Modules:** 08, 09, 12, 13, 14 · **Code start:** [`code/06_rag_from_scratch.py`](../code/06_rag_from_scratch.py)
+- [ ] **A real problem and real data**, not a toy dataset everyone has used, unless the point is reproducing a known result
+- [ ] **A baseline** (the simplest thing that could work, and a strong off-the-shelf option)
+- [ ] **An eval you built** and trust, with the numbers in a table
+- [ ] **Ablations**: what each design choice was worth
+- [ ] **Cost and latency**, not only quality
+- [ ] **A one-command setup** (`make demo`, `docker compose up`, or `uv run ...`)
+- [ ] **A write-up** (README or blog post) following [the template](TEMPLATE.md)
+- [ ] **A 2–3 minute demo video** or a hosted demo
 
-1. Ingest a real corpus (your company docs, a textbook, a codebase's docs) with structure-aware chunking and contextual retrieval.
-2. Hybrid retrieval (BM25 + embeddings + RRF) and a reranker.
-3. Grounded answers with citations and abstention.
-4. Document-level permissions enforced at retrieval time.
-5. Evaluation: retrieval recall@k, faithfulness and correctness judges validated against your labels; failure taxonomy.
-6. Tracing, cost per question, latency p95.
+## Writing the résumé bullet
 
-**Done when:** you can show recall@10 > 90% on your golden set, a validated faithfulness judge, and a dashboard.
+Use the formula **"Accomplished [X], as measured by [Y], by doing [Z]."** Lead with the result, include a number, and name the hard technical choice.
 
-## 4. Build a coding-agent harness
-**Modules:** 08, 10, 11, 12, 13 · **Code start:** [`code/07_agent_harness.py`](../code/07_agent_harness.py)
+| Weak | Strong |
+|------|--------|
+| Built a RAG chatbot using LangChain and Pinecone | Built a RAG assistant over [N]K internal docs; raised recall@10 from [a]% to [b]% with hybrid BM25 + dense retrieval and a reranker, and cut hallucinated answers from [c]% to [d]% with a validated faithfulness judge |
+| Fine-tuned an LLM | LoRA-fine-tuned a 3B model on [N] synthetic, filtered examples to match a frontier model's [score] on a 200-case eval at [k]× lower cost per request |
+| Worked on LLM inference | Served an 8B model with vLLM; increased throughput [k]× at p95 latency under [t] ms using FP8 quantization, prefix caching and speculative decoding, verified with a load-test harness |
 
-1. Extend the harness with `edit_file` (string replace), `run_tests` (sandboxed, with timeout) and `grep` tools.
-2. Add a post-edit sensor (formatter + linter) and a stop hook that requires tests to pass.
-3. Add a plan/todo tool backed by a file, and compaction that preserves it.
-4. Run in a container with no network access.
-5. Build 20 small repo tasks with hidden tests; measure pass@1 and pass^3, tokens and cost per task.
-6. Make one harness change at a time (better tool descriptions, an AGENTS.md map, a new sensor) and measure each.
+Every bracket must be a number you measured and can reproduce. Interviewers will ask how you got it.
 
-**Done when:** you have a results table showing how each harness change moved success rate and cost.
+## Presenting it
 
-## 5. A secure ops agent (email/calendar/tickets)
-**Modules:** 10, 11, 12
+- **GitHub**: pin the 3–4 projects; each README starts with the result table and a diagram.
+- **Write-ups**: a short blog post per project travels much further than code alone. Lead with the finding, not the setup.
+- **Interviews**: be ready to whiteboard the architecture, defend every metric, and say what you'd change with 10× the traffic or budget. Each spec ends with the questions you should expect.
+- **Honesty**: say which parts are yours, which are libraries, and where numbers come from. Overclaiming is the fastest way to fail a deep-dive interview.
 
-1. Give an agent tools over a *mock* mailbox, calendar and ticket system.
-2. Write an attack suite: injected emails that try to exfiltrate data, forward mail, or schedule meetings with attackers.
-3. Implement defenses in layers: spotlighting, action policy (recipient allowlists, approval for external sends), egress control, output sanitization ([`code/08_guardrails.py`](../code/08_guardrails.py)).
-4. Implement a dual-LLM or plan-then-execute variant and compare utility vs attack success.
+## Related
 
-**Done when:** you can report attack success rate and task success rate for each design, AgentDojo-style.
-
-## 6. Teach a small model to reason with RL
-**Modules:** 05, 06, 13
-
-1. Take a small instruct model (0.5–3B) and a math or logic dataset with checkable answers.
-2. Implement or use GRPO (TRL `GRPOTrainer` or verl) with a rule-based reward (correct answer + format).
-3. Track accuracy, response length and reward over training; look for self-verification behaviors in samples.
-4. Compare with SFT on traces distilled from a stronger model.
-
-**Done when:** you have curves for RL vs distillation and can explain the differences.
-
-## 7. An eval platform for your team
-**Modules:** 13, 14
-
-1. Wire tracing into an existing LLM feature (OpenTelemetry GenAI conventions or a platform SDK).
-2. Run error analysis on 100 traces; build code checks and two validated judges for the top failure modes.
-3. Add offline evals to CI with regression gates and per-category reporting.
-4. Add online judges on sampled traffic with alerts.
-
-**Done when:** a prompt change in a PR automatically shows per-category quality, cost and latency deltas.
-
----
-
-## Portfolio tips
-
-- Write up each project as a short report: problem, approach, **measurements**, what didn't work, what you'd do next.
-- Show error bars and baselines. "I improved X from 71% to 84% (±3%) at 40% lower cost" is the sentence that gets attention.
-- Publish code with a README that runs in one command.
+- [ROADMAP.md](../ROADMAP.md): the order to learn the material these projects use
+- [17/12 Becoming world-class](../17-agentic-engineering/12-becoming-world-class.md): ten smaller agent projects and a skills matrix
+- [18/11 Study guide](../18-langchain-and-langgraph/11-study-guide.md): eight LangChain/LangGraph projects in increasing difficulty
+- [code/](../code/): from-scratch starting points used by several specs

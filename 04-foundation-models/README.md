@@ -45,12 +45,22 @@ Modules [05](../05-training/) (training) and [06](../06-reasoning/) (reasoning) 
 
 1. [The Model Landscape](01-model-landscape.md): frontier labs, open-weight families, how to choose a model
 2. [Multimodal Models](02-multimodal-models.md): ViT, CLIP, vision-language models, speech, diffusion and flow matching, omni models
-3. [Embedding Models](03-embedding-models.md): contrastive learning, sentence embeddings, Matryoshka, rerankers, MTEB
+3. [Embedding Models](03-embedding-models.md): the overview and map, then a nine-chapter deep dive in [`embeddings/`](embeddings/):
+   1. [Geometry](embeddings/01-geometry-and-similarity.md): cosine vs dot product, normalization, pooling, anisotropy and whitening, the single-vector limit (LIMIT)
+   2. [Contrastive Training](embeddings/02-contrastive-training.md): InfoNCE, temperature, in-batch and hard negatives, false negatives, distillation, the training pipeline
+   3. [Matryoshka and Quantization](embeddings/03-matryoshka-and-quantization.md): truncatable vectors, int8, binary, rescoring
+   4. [Instruction-Tuned, LLM-Based and Long-Context Embedders](embeddings/04-instruction-llm-and-long-context.md): prefixes, decoder LLMs as encoders, long context, late chunking
+   5. [Late Interaction and Learned Sparse](embeddings/05-late-interaction-and-sparse.md): ColBERT, PLAID, MUVERA, SPLADE, BGE-M3
+   6. [Multimodal Embeddings](embeddings/06-multimodal-embeddings.md): CLIP, SigLIP, the modality gap, ColPali
+   7. [Benchmarking and MTEB](embeddings/07-benchmarking-and-mteb.md): MTEB, MMTEB, BEIR, BRIGHT, the pitfalls, your own eval
+   8. [Choosing, Fine-Tuning and Serving](embeddings/08-choosing-fine-tuning-and-serving.md): selection, fine-tuning with and without labels, serving, cost, index operations, privacy
+   9. [Embeddings in RAG](embeddings/09-embeddings-in-rag.md): how embedders meet chunking, hybrid search and reranking in [09-rag](../09-rag/)
 4. [Open vs Closed Models](04-open-vs-closed-models.md): open-weight vs open-source vs closed, the openness spectrum, licenses, the capability gap, a decision framework, deployment options, API vs self-hosting economics, safety and the openness debate, supply-chain security, hybrid strategies
 
 ## Hands-on
 
 - [`code/15_model_sizing.py`](../code/15_model_sizing.py): GPU memory for open models (weights + KV cache) and the break-even point between self-hosting and an API
+- [`code/26_embeddings_from_scratch.py`](../code/26_embeddings_from_scratch.py): embedding models in NumPy with hand-derived gradients: similarity and anisotropy, a bi-encoder trained with InfoNCE, temperature and negatives, hard and false negatives, Matryoshka, int8 and binary quantization with rescoring, ColBERT MaxSim, SPLADE-style sparse vectors, a tiny CLIP, retrieval metrics and the winner's curse, the single-vector dimension limit, and cost
 
 ## Types of foundation models
 
@@ -72,6 +82,7 @@ Modules [05](../05-training/) (training) and [06](../06-reasoning/) (reasoning) 
 - ⭐ Radford et al., [CLIP: Learning Transferable Visual Models From Natural Language Supervision](https://arxiv.org/abs/2103.00020) (2021)
 - ⭐ Dosovitskiy et al., [ViT: An Image is Worth 16x16 Words](https://arxiv.org/abs/2010.11929) (2020)
 - Liu et al., [LLaVA: Visual Instruction Tuning](https://arxiv.org/abs/2304.08485) (2023)
+- Reimers & Gurevych, [Sentence-BERT](https://arxiv.org/abs/1908.10084) (2019) and Muennighoff et al., [MTEB](https://arxiv.org/abs/2210.07316) (2022): the starting points for embedding models; the full list is in [the embeddings series](embeddings/)
 - Rombach et al., [Latent Diffusion Models](https://arxiv.org/abs/2112.10752) (2021)
 - OpenAI, [GPT-4 Technical Report](https://arxiv.org/abs/2303.08774) (2023)
 - Gemini Team, [Gemini: A Family of Highly Capable Multimodal Models](https://arxiv.org/abs/2312.11805) (2023)

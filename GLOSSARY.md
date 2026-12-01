@@ -19,19 +19,25 @@ Short definitions with a pointer to where each term is explained in depth.
 | **Agentic engineering** | Building agents, and building software with coding agents while specifying, verifying and owning the result (vs vibe coding) | [17](17-agentic-engineering/01-what-is-agentic-engineering.md) |
 | **AGENTS.md** | A repository file with instructions for coding agents | [11](11-harness-engineering/02-guides-and-sensors.md) |
 | **Agent–computer interface (ACI)** | The tools and outputs an agent works through; designing them well changes results as much as the model does | [17](17-agentic-engineering/03-tools-and-the-agent-computer-interface.md) |
+| **Anisotropy (embeddings)** | Vectors crowded into a narrow cone, so even unrelated texts have high cosine; fixed by centering, whitening or contrastive training | [04](04-foundation-models/embeddings/01-geometry-and-similarity.md) |
 | **ANN (approximate nearest neighbor)** | Fast vector search that trades a little recall for speed (HNSW, IVF, PQ) | [09](09-rag/01-retrieval-fundamentals.md) |
 | **Arithmetic intensity** | FLOPs per byte moved; decides whether a workload is compute- or memory-bound | [02](02-transformers/05-transformer-arithmetic.md) |
 | **Attention** | Each token computes a weighted average of other tokens' values, weighted by query–key similarity | [02](02-transformers/03-attention.md) |
 | **Autoencoder** | Network that compresses input to a small code and reconstructs it | [01](01-ml-foundations/06-generative-models.md) |
 | **Base model** | A pretrained model before instruction tuning: a document completer | [03](03-llms/) |
 | **Bellman equation** | Recursive definition of value: immediate reward plus the discounted value of the next state | [01](01-ml-foundations/08-reinforcement-learning.md) |
+| **Bi-encoder** | Embedding model that encodes query and document separately, so documents can be indexed offline and searched by vector similarity | [04](04-foundation-models/03-embedding-models.md) |
+| **Binary quantization (embeddings)** | Keeping one sign bit per dimension and comparing with Hamming distance: 32x smaller than float32, usually followed by rescoring | [04](04-foundation-models/embeddings/03-matryoshka-and-quantization.md) |
 | **BM25** | Classic lexical ranking function based on term frequency and rarity | [09](09-rag/01-retrieval-fundamentals.md) |
 | **BPE** | Byte-Pair Encoding: subword tokenizer built by merging frequent pairs | [02](02-transformers/01-tokenization.md) |
 | **Bradley–Terry model** | $P(a \succ b) = \sigma(r_a - r_b)$; the basis of reward models, DPO and Elo ratings | [05](05-training/05-alignment-rlhf-dpo.md) |
 | **Chain-of-thought (CoT)** | Generating intermediate reasoning steps before the answer | [06](06-reasoning/01-prompting-for-reasoning.md) |
+| **Checkpointer (LangGraph)** | Saves a graph's state after every super-step per thread, enabling resume after crashes, human-in-the-loop pauses and time travel | [18](18-langchain-and-langgraph/05-persistence-hitl-and-memory.md) |
 | **Chinchilla scaling** | Compute-optimal training uses ≈ 20 tokens per parameter | [03](03-llms/03-scaling-laws.md) |
+| **CLIP** | Image and text encoders trained with a symmetric contrastive loss into one space, enabling cross-modal search and zero-shot classification | [04](04-foundation-models/02-multimodal-models.md), [04](04-foundation-models/embeddings/06-multimodal-embeddings.md) |
 | **Closed (proprietary) model** | A model available only through an API or app; weights and training data stay private | [04](04-foundation-models/04-open-vs-closed-models.md) |
 | **CNN (convolutional neural network)** | Network of learned local filters slid across the input, sharing weights across positions | [01](01-ml-foundations/05-convolutional-networks.md) |
+| **ColBERT (late interaction)** | Keeps one vector per token and scores a document by summing each query token's best match (MaxSim) | [04](04-foundation-models/embeddings/05-late-interaction-and-sparse.md) |
 | **Compaction** | Summarizing an agent's history to continue within the context window | [08](08-context-engineering/02-context-engineering.md), [11](11-harness-engineering/03-long-running-agents.md) |
 | **Condition number** | Ratio of the largest to the smallest singular value (or Hessian eigenvalue); large values mean slow, fragile optimization | [00](00-math/06-eigenvectors-and-the-svd.md) |
 | **Constitutional AI** | Alignment using AI feedback guided by written principles | [05](05-training/05-alignment-rlhf-dpo.md) |
@@ -40,10 +46,13 @@ Short definitions with a pointer to where each term is explained in depth.
 | **Context rot** | Degradation of model performance as input length grows | [08](08-context-engineering/02-context-engineering.md) |
 | **Contextual retrieval** | Prepending LLM-written document context to each chunk before indexing | [09](09-rag/02-building-the-pipeline.md) |
 | **Continuous batching** | Scheduling requests in and out of a batch at every decode step | [07](07-inference/04-serving-systems.md) |
+| **Contrastive learning** | Learning embeddings by pulling matching pairs together and pushing non-matching ones apart, usually with InfoNCE | [04](04-foundation-models/embeddings/02-contrastive-training.md) |
+| **Cosine similarity** | $a \cdot b / (\lVert a \rVert \lVert b \rVert)$; on unit vectors it equals the dot product and ranks like L2 distance | [04](04-foundation-models/embeddings/01-geometry-and-similarity.md) |
 | **Cross-encoder / reranker** | Model scoring a (query, document) pair jointly; accurate but slow | [04](04-foundation-models/03-embedding-models.md) |
 | **Cross-entropy** | $-\log p(\text{correct token})$ averaged; the LM training loss | [00](00-math/04-information-theory.md) |
 | **Dark knowledge** | What a teacher's probabilities on the *wrong* classes reveal about similarity; lost in hard labels | [05](05-training/08-knowledge-distillation.md) |
 | **Decode** | Generating output tokens one at a time; memory-bandwidth-bound | [07](07-inference/) |
+| **Deep Agents** | LangChain's open-source agent harness: planning, a virtual filesystem, subagents and context management on top of LangGraph | [18](18-langchain-and-langgraph/06-patterns-and-architectures.md) |
 | **Diffusion model** | Generative model that learns to reverse a gradual noising process | [04](04-foundation-models/02-multimodal-models.md) |
 | **Discount factor (γ)** | Weight on future rewards in RL; sets an effective horizon of about 1/(1 − γ) steps | [01](01-ml-foundations/08-reinforcement-learning.md) |
 | **Dispatcher** | The part of a framework that routes each operator call through layers (autograd, autocast) to the right device kernel | [15](15-frameworks/02-pytorch-deep-dive.md) |
@@ -75,6 +84,7 @@ Short definitions with a pointer to where each term is explained in depth.
 | **Guardrails** | Controls around a model that keep a system within acceptable behavior | [12](12-guardrails-and-safety/) |
 | **Guides / sensors** | Feedforward controls that steer an agent before it acts / feedback controls that check after | [11](11-harness-engineering/02-guides-and-sensors.md) |
 | **Hallucination** | Fluent, confident output that is false or unsupported | [03](03-llms/01-language-modeling-objective.md) |
+| **Hard negative** | A non-relevant document that looks relevant, used in contrastive training; must be filtered because many are unlabeled positives | [04](04-foundation-models/embeddings/02-contrastive-training.md) |
 | **Harness** | Everything in an agent except the model: loop, tools, context, permissions, sandbox, hooks, sensors | [11](11-harness-engineering/) |
 | **HNSW** | Hierarchical graph index for approximate nearest-neighbor search | [09](09-rag/01-retrieval-fundamentals.md) |
 | **Hooks** | Harness code that runs at fixed points (before/after tool use, at stop) outside the model's control | [11](11-harness-engineering/01-anatomy-of-a-harness.md) |
@@ -83,12 +93,19 @@ Short definitions with a pointer to where each term is explained in depth.
 | **Idempotency key** | A unique key sent with a side-effecting request so retries are recognized and not applied twice | [17](17-agentic-engineering/06-reliability-and-durable-execution.md) |
 | **In-context learning** | Learning a task from instructions or examples in the prompt, without weight updates | [03](03-llms/04-in-context-learning-and-emergence.md) |
 | **Induction head** | Attention circuit that copies what followed an earlier occurrence of the current token | [03](03-llms/04-in-context-learning-and-emergence.md) |
+| **InfoNCE** | Contrastive loss: softmax cross-entropy over one positive and many negatives, scaled by a temperature | [04](04-foundation-models/embeddings/02-contrastive-training.md) |
 | **Instruction hierarchy** | Training models to prioritize system > user > tool-output instructions | [12](12-guardrails-and-safety/02-guardrail-architecture.md) |
+| **Interrupt (LangGraph)** | `interrupt()` pauses a run and saves it so a human can answer; `Command(resume=...)` continues it, re-running the node from the top | [18](18-langchain-and-langgraph/05-persistence-hitl-and-memory.md) |
 | **Keras 3** | High-level deep learning API whose models run on TensorFlow, JAX or PyTorch backends | [15](15-frameworks/04-tensorflow-deep-dive.md) |
 | **Kernel (compute)** | A concrete implementation of an operator for a specific device and dtype, e.g. a cuBLAS matrix multiply | [15](15-frameworks/01-how-frameworks-work.md) |
 | **KL divergence** | Extra information cost of using distribution q instead of p; the RLHF regularizer | [00](00-math/04-information-theory.md) |
 | **Knowledge graph** | Entities connected by typed relations, stored as triples, queried by pattern matching (Cypher, SPARQL) | [09](09-rag/05-knowledge-graphs.md) |
 | **KV cache** | Stored keys and values of previous tokens, reused at each decode step | [02](02-transformers/03-attention.md), [07](07-inference/01-kv-cache-and-attention-kernels.md) |
+| **LangChain** | Open-source framework with a uniform interface to model providers, tools, structured output and `create_agent` with middleware | [18](18-langchain-and-langgraph/02-langchain-fundamentals.md) |
+| **LangGraph** | Open-source runtime for stateful agents and workflows as graphs over typed state, with checkpoints, interrupts and streaming | [18](18-langchain-and-langgraph/04-langgraph-fundamentals.md) |
+| **LangSmith** | LangChain's commercial platform for tracing, evaluating, monitoring and deploying agents; works with or without LangChain | [18](18-langchain-and-langgraph/07-langsmith-observability-and-evals.md) |
+| **Late chunking** | Embedding a whole document with a long-context model, then pooling token vectors per chunk so each chunk keeps document context | [04](04-foundation-models/embeddings/04-instruction-llm-and-long-context.md) |
+| **LCEL (LangChain Expression Language)** | Composing runnables (prompt, model, parser) with the pipe operator into pipelines that support streaming, batching, retries and fallbacks | [18](18-langchain-and-langgraph/02-langchain-fundamentals.md) |
 | **Lethal trifecta** | Private data + untrusted content + external communication = exfiltration risk | [12](12-guardrails-and-safety/01-threat-model.md) |
 | **Linear attention** | Attention with a kernel that allows a fixed-size recurrent state; O(T) cost | [02](02-transformers/06-architecture-variants.md) |
 | **Link prediction** | Predicting missing edges in a graph (recommendations, knowledge-graph completion) | [01](01-ml-foundations/07-graph-neural-networks.md), [09](09-rag/05-knowledge-graphs.md) |
@@ -96,12 +113,16 @@ Short definitions with a pointer to where each term is explained in depth.
 | **LLM-as-judge** | Using an LLM to grade outputs against criteria | [13](13-evaluation/02-llm-as-judge.md) |
 | **LoRA / QLoRA** | Fine-tuning low-rank weight updates (on a 4-bit base for QLoRA) | [05](05-training/04-fine-tuning-and-peft.md) |
 | **Marginal risk** | The extra risk a model release adds beyond what existing models and tools already allow; the main frame for open-weights safety | [04](04-foundation-models/04-open-vs-closed-models.md) |
+| **Matryoshka embeddings (MRL)** | Embeddings trained so every prefix of the vector is itself a usable embedding, allowing truncation | [04](04-foundation-models/embeddings/03-matryoshka-and-quantization.md) |
 | **MCP** | Model Context Protocol: open standard connecting AI applications to tools and data | [10](10-agents/02-tools-and-mcp.md) |
 | **MDP** | Markov decision process: states, actions, transition probabilities, rewards and a discount factor | [01](01-ml-foundations/08-reinforcement-learning.md) |
 | **Message passing** | GNN layer where each node aggregates messages from its neighbors and updates its state | [01](01-ml-foundations/07-graph-neural-networks.md) |
 | **MFU** | Model FLOPs Utilization: useful FLOP/s ÷ hardware peak | [02](02-transformers/05-transformer-arithmetic.md) |
+| **Middleware (agents)** | Hooks that run before, after or around an agent's model and tool calls, used for context engineering, guardrails, approvals and budgets | [18](18-langchain-and-langgraph/03-agents-and-middleware.md) |
 | **MLA** | Multi-head Latent Attention: caches a compressed latent instead of full K/V | [02](02-transformers/06-architecture-variants.md) |
+| **Modality gap** | Image and text embeddings from contrastive models occupying separate regions of the shared space | [04](04-foundation-models/embeddings/06-multimodal-embeddings.md) |
 | **MoE** | Mixture-of-Experts: a router sends each token to a few of many expert FFNs | [02](02-transformers/06-architecture-variants.md) |
+| **MTEB** | Massive Text Embedding Benchmark: the standard embedding leaderboard across retrieval, STS, classification, clustering and more | [04](04-foundation-models/embeddings/07-benchmarking-and-mteb.md) |
 | **Multi-armed bandit** | One-state RL problem of choosing among options with unknown payoffs; basis of adaptive A/B tests and routing | [01](01-ml-foundations/08-reinforcement-learning.md) |
 | **Neural network** | A function built from layers of weighted sums and nonlinearities, trained by gradient descent | [16](16-neural-networks/) |
 | **On-policy distillation** | The student generates; the teacher scores each of its tokens; fixes exposure bias | [05](05-training/08-knowledge-distillation.md) |
@@ -114,6 +135,7 @@ Short definitions with a pointer to where each term is explained in depth.
 | **PCA (principal component analysis)** | Projecting data onto the top eigenvectors of its covariance matrix, the directions of greatest variance | [00](00-math/06-eigenvectors-and-the-svd.md) |
 | **Perplexity** | $e^{\text{cross-entropy}}$: effective branching factor of the model's predictions | [00](00-math/04-information-theory.md) |
 | **Policy gradient** | Optimizing a policy directly by raising the log-probability of actions in proportion to their advantage | [01](01-ml-foundations/09-deep-rl-and-policy-gradients.md) |
+| **Pooling (embeddings)** | Turning per-token vectors into one text vector: mean, [CLS], last token or a learned attention layer | [04](04-foundation-models/embeddings/01-geometry-and-similarity.md) |
 | **Power iteration** | Finding a matrix's top eigenvector by repeatedly multiplying by the matrix and normalizing | [00](00-math/06-eigenvectors-and-the-svd.md) |
 | **PPO** | Proximal Policy Optimization: policy gradient with a clipped probability ratio so each update stays small | [01](01-ml-foundations/09-deep-rl-and-policy-gradients.md), [05](05-training/05-alignment-rlhf-dpo.md) |
 | **Prefill** | Processing the prompt in one parallel pass to build the KV cache; compute-bound | [07](07-inference/) |
@@ -127,6 +149,7 @@ Short definitions with a pointer to where each term is explained in depth.
 | **ReAct** | Agent pattern interleaving reasoning, actions and observations | [10](10-agents/01-agent-patterns.md) |
 | **Reasoning model** | An LLM trained with RL to think at length before answering (System 2) | [06](06-reasoning/03-reasoning-models.md) |
 | **Receptive field** | The region of the input that can influence one unit of a CNN layer | [01](01-ml-foundations/05-convolutional-networks.md) |
+| **Reducer (LangGraph)** | Function that merges a state key's updates, e.g. appending messages; required when parallel nodes write the same key | [18](18-langchain-and-langgraph/04-langgraph-fundamentals.md) |
 | **Refusal direction** | The direction in the residual stream that largely controls whether a chat model refuses, found by a difference of means | [12](12-guardrails-and-safety/05-abliteration.md) |
 | **ReLU** | $\max(0, x)$; the default hidden-layer activation in MLPs and CNNs | [16](16-neural-networks/08-activation-functions.md) |
 | **Reparameterization trick** | Writing a sample as $\mu + \sigma \odot \epsilon$ so gradients flow through $\mu$ and $\sigma$ | [01](01-ml-foundations/06-generative-models.md) |
@@ -149,10 +172,12 @@ Short definitions with a pointer to where each term is explained in depth.
 | **Softmax** | Turns a vector of scores into probabilities that sum to 1; used for outputs, attention and routing | [16](16-neural-networks/08-activation-functions.md) |
 | **Spectral radius** | The largest absolute eigenvalue of a matrix; above 1, repeated multiplication explodes, below 1 it vanishes | [00](00-math/06-eigenvectors-and-the-svd.md) |
 | **Speculative decoding** | A cheap draft proposes tokens; the big model verifies them in one pass, losslessly | [07](07-inference/03-speculative-decoding.md) |
+| **SPLADE** | Learned sparse retrieval: weights over the vocabulary, with expansion terms, searched with an inverted index | [04](04-foundation-models/embeddings/05-late-interaction-and-sparse.md) |
 | **Spotlighting** | Marking untrusted text (delimiters, datamarking, encoding) so models treat it as data | [12](12-guardrails-and-safety/02-guardrail-architecture.md) |
 | **Squared ReLU** | $\max(0, x)^2$; a sparse activation used in Primer and Nemotron-H | [16](16-neural-networks/08-activation-functions.md) |
 | **Strides** | How many elements to skip in memory per step along each tensor dimension; lets views and transposes avoid copies | [15](15-frameworks/01-how-frameworks-work.md) |
 | **Sub-agent** | A child agent with its own context and restricted tools that returns a condensed result | [10](10-agents/04-multi-agent-systems.md), [11](11-harness-engineering/01-anatomy-of-a-harness.md) |
+| **Super-step (Pregel)** | One round of LangGraph execution: triggered nodes run in parallel on the same snapshot, updates merge, a checkpoint is saved | [18](18-langchain-and-langgraph/04-langgraph-fundamentals.md) |
 | **SwiGLU** | Gated FFN: $(\text{SiLU}(xW_1) \odot xW_3)W_2$ | [01](01-ml-foundations/02-neural-networks.md) |
 | **System 1 / System 2** | Fast, intuitive answering vs. slow, deliberate reasoning; in LLMs, direct answers vs. test-time thinking | [06](06-reasoning/) |
 | **Taint tracking** | Labeling values with their source so untrusted data can't drive sensitive actions (as in CaMeL) | [17](17-agentic-engineering/08-securing-agents.md) |

@@ -69,6 +69,7 @@ These chapters cover the fundamentals. For the complete path (the raw tool-use l
 
 ## Hands-on
 
+- [`code/24_langgraph_from_scratch.py`](../code/24_langgraph_from_scratch.py) and [`code/25_langchain_langgraph.py`](../code/25_langchain_langgraph.py): the same patterns with LangGraph and LangChain, covered in depth in [module 18](../18-langchain-and-langgraph/)
 - [`code/07_agent_harness.py`](../code/07_agent_harness.py): a minimal but complete agent harness (loop, tool registry, permissions, hooks, compaction, sub-agents) that runs offline with a scripted model or online with a real API
 
 ## Must-read

@@ -10,7 +10,7 @@ flowchart TB
     S2["Stage 2 · How models work<br/>02 Transformers · 03 LLMs · 04 Foundation Models<br/>≈6 weeks"]
     S3["Stage 3 · How models are made<br/>05 Training & Alignment · 06 Reasoning<br/>≈6 weeks"]
     S4["Stage 4 · How models are served<br/>07 Inference & Serving<br/>≈2 weeks"]
-    S5["Stage 5 · Building systems<br/>08 Context · 09 RAG · 10 Agents · 11 Harness · 17 Agentic Eng.<br/>≈9 weeks"]
+    S5["Stage 5 · Building systems<br/>08 Context · 09 RAG · 10 Agents · 11 Harness<br/>17 Agentic Eng. · 18 LangChain & LangGraph<br/>≈12 weeks"]
     S6["Stage 6 · Safe & good in production<br/>12 Guardrails · 13 Evaluation · 14 LLMOps<br/>≈5 weeks"]
     S1 --> S2 --> S3 --> S4 --> S5 --> S6
     S2 -. "fast track for app engineers" .-> S5
@@ -56,7 +56,7 @@ flowchart TB
 ## Stage 3: How models are made (≈6 weeks)
 
 **Read:** [05-training](05-training/), [06-reasoning](06-reasoning/)
-**Build:** [`code/13_distillation.py`](code/13_distillation.py), then fine-tune a small open model with LoRA on a task you care about (see [projects/](projects/)).
+**Build:** [`code/13_distillation.py`](code/13_distillation.py), then fine-tune a small open model with LoRA on a task you care about ([projects/02](projects/02-fine-tune-and-distill.md)).
 
 **Checkpoint: you can**
 - [ ] Draw the full lifecycle: data → pretraining → mid-training → SFT → preference optimization → RL
@@ -78,10 +78,10 @@ flowchart TB
 - [ ] Pick a quantization scheme for a deployment and justify it
 - [ ] Define TTFT, TPOT/ITL, throughput and goodput and know what moves each
 
-## Stage 5: Building systems (≈9 weeks)
+## Stage 5: Building systems (≈12 weeks)
 
-**Read:** [08-context-engineering](08-context-engineering/), [09-rag](09-rag/), [10-agents](10-agents/), [11-harness-engineering](11-harness-engineering/), then [17-agentic-engineering](17-agentic-engineering/) (the complete path, from the raw loop to world-class practice; its chapters 07–08 overlap with Stage 6)
-**Build:** [`code/06_rag_from_scratch.py`](code/06_rag_from_scratch.py), [`code/12_knowledge_graph.py`](code/12_knowledge_graph.py), [`code/22_agent_from_scratch.py`](code/22_agent_from_scratch.py) (the raw tool-use loop), [`code/07_agent_harness.py`](code/07_agent_harness.py), [`code/23_agent_engineering_lab.py`](code/23_agent_engineering_lab.py) (reliability, cost, durability and eval math)
+**Read:** [08-context-engineering](08-context-engineering/), [09-rag](09-rag/), [10-agents](10-agents/), [11-harness-engineering](11-harness-engineering/), then [17-agentic-engineering](17-agentic-engineering/) (the complete path, from the raw loop to world-class practice; its chapters 07–08 overlap with Stage 6), then [18-langchain-and-langgraph](18-langchain-and-langgraph/) (the most widely used open-source agent stack, and how industry builds with it; follow its [six-week study guide](18-langchain-and-langgraph/11-study-guide.md))
+**Build:** [`code/06_rag_from_scratch.py`](code/06_rag_from_scratch.py), [`code/12_knowledge_graph.py`](code/12_knowledge_graph.py), [`code/22_agent_from_scratch.py`](code/22_agent_from_scratch.py) (the raw tool-use loop), [`code/07_agent_harness.py`](code/07_agent_harness.py), [`code/23_agent_engineering_lab.py`](code/23_agent_engineering_lab.py) (reliability, cost, durability and eval math), [`code/24_langgraph_from_scratch.py`](code/24_langgraph_from_scratch.py) (LangGraph's execution model rebuilt), [`code/25_langchain_langgraph.py`](code/25_langchain_langgraph.py) (the real libraries: agents, middleware, graphs, checkpoints, interrupts)
 
 **Checkpoint: you can**
 - [ ] Explain context rot and the techniques for managing a finite context budget
@@ -94,11 +94,13 @@ flowchart TB
 - [ ] Write the tool-use loop from scratch against the raw API, handling parallel calls, errors and every stop reason
 - [ ] Make an agent survive a crash without repeating side effects, and report pass^k and cost per success for it
 - [ ] Ship real work with a coding agent at professional quality: plan, test, verify, review
+- [ ] Explain LangGraph's super-step model, reducers, `Send`, `Command` and interrupts, and build a `create_agent` agent with custom middleware and human approval
+- [ ] Take a LangGraph app to production: durable checkpoints, idempotent side effects, LangSmith evals in CI, streaming UI, and a reasoned choice of when *not* to use the framework
 
 ## Stage 6: Safe & good in production (≈5 weeks)
 
 **Read:** [12-guardrails-and-safety](12-guardrails-and-safety/), [13-evaluation](13-evaluation/), [14-production](14-production/)
-**Build:** [`code/08_guardrails.py`](code/08_guardrails.py), [`code/16_refusal_direction_toy.py`](code/16_refusal_direction_toy.py), plus a capstone from [projects/](projects/)
+**Build:** [`code/08_guardrails.py`](code/08_guardrails.py), [`code/16_refusal_direction_toy.py`](code/16_refusal_direction_toy.py), plus a capstone from [projects/](projects/) (pick by target role with the [guide](projects/README.md#choose-three-or-four-by-target-role))
 
 **Checkpoint: you can**
 - [ ] Explain direct vs indirect prompt injection and the "lethal trifecta"
@@ -129,6 +131,7 @@ Rate yourself 0–3 on each row (0 = never heard of it, 1 = can explain it, 2 = 
 | Retrieval | Indexing, hybrid search, reranking, knowledge graphs, RAG evaluation | 09 |
 | Agents | Patterns, tools, MCP, memory, multi-agent | 10 |
 | Harnesses | Agent loop, permissions, hooks, guides/sensors, long-running agents | 11 |
+| Agent frameworks | LangChain agents and middleware, LangGraph state, checkpoints and interrupts, LangSmith tracing and evals, deployment | 18 |
 | Security | Threat modeling, prompt injection, guardrails, sandboxing | 12 |
 | Evaluation | Benchmarks, LLM-as-judge, eval-driven development | 13 |
 | Operations | Observability, cost/latency, reliability | 14 |

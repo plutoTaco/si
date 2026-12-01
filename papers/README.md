@@ -224,6 +224,24 @@ An annotated list of the papers and posts that define modern AI engineering, gro
 | | Barnett et al., [Seven Failure Points of RAG](https://arxiv.org/abs/2401.05856) (2024) | Error taxonomy |
 | | Es et al., [RAGAS](https://arxiv.org/abs/2309.15217) (2023) | RAG evaluation |
 | | Thakur et al., [BEIR](https://arxiv.org/abs/2104.08663) (2021); Muennighoff et al., [MTEB](https://arxiv.org/abs/2210.07316) (2022) | Retrieval and embedding benchmarks |
+| ⭐ | Reimers & Gurevych, [Sentence-BERT](https://arxiv.org/abs/1908.10084) (2019) | The sentence embedding model that made bi-encoder search practical |
+| ⭐ | van den Oord et al., [Contrastive Predictive Coding](https://arxiv.org/abs/1807.03748) (2018) | Introduces InfoNCE, the loss behind nearly every embedding model |
+| | Wang & Isola, [Alignment and Uniformity on the Hypersphere](https://arxiv.org/abs/2005.10242) (2020); Ethayarajh, [How Contextual are Contextualized Word Representations?](https://arxiv.org/abs/1909.00512) (2019) | What makes an embedding space good; why raw LM vectors are anisotropic |
+| | Gao et al., [SimCSE](https://arxiv.org/abs/2104.08821) (2021); Xiong et al., [ANCE](https://arxiv.org/abs/2007.00808) (2020); Qu et al., [RocketQA](https://arxiv.org/abs/2010.08191) (2020) | Contrastive sentence embeddings; mined and denoised hard negatives |
+| | Moreira et al., [NV-Retriever](https://arxiv.org/abs/2407.15831) (2024); Gao et al., [GradCache](https://arxiv.org/abs/2101.06983) (2021) | Positive-aware hard-negative mining; huge contrastive batches in limited memory |
+| ⭐ | Wang et al., [E5](https://arxiv.org/abs/2212.03533) (2022); Li et al., [GTE](https://arxiv.org/abs/2308.03281) (2023) | Weakly supervised contrastive pretraining at scale: the modern embedder recipe |
+| ⭐ | Kusupati et al., [Matryoshka Representation Learning](https://arxiv.org/abs/2205.13147) (2022) | Truncatable embeddings |
+| | Yamada et al., [Binary Passage Retriever](https://arxiv.org/abs/2106.00882) (2021); Gao & Long, [RaBitQ](https://arxiv.org/abs/2405.12497) (2024) | Binary embeddings with rescoring; 1-bit quantization with error bounds |
+| | Su et al., [INSTRUCTOR](https://arxiv.org/abs/2212.09741) (2022); Wang et al., [E5-Mistral](https://arxiv.org/abs/2401.00368) (2023) | Instruction-tuned embeddings; LLM-based embedders trained on synthetic data |
+| | BehnamGhader et al., [LLM2Vec](https://arxiv.org/abs/2404.05961) (2024); Lee et al., [NV-Embed](https://arxiv.org/abs/2405.17428) (2024) | Turning decoder LLMs into encoders |
+| | Zhang et al., [Qwen3 Embedding](https://arxiv.org/abs/2506.05176) (2025); Lee et al., [Gemini Embedding](https://arxiv.org/abs/2503.07891) (2025); Vera et al., [EmbeddingGemma](https://arxiv.org/abs/2509.20354) (2025) | Current open, closed and on-device embedders |
+| | Santhanam et al., [ColBERTv2](https://arxiv.org/abs/2112.01488) (2021); Santhanam et al., [PLAID](https://arxiv.org/abs/2205.09707) (2022); Dhulipala et al., [MUVERA](https://arxiv.org/abs/2405.19504) (2024) | Making late interaction compact and fast |
+| | Formal et al., [SPLADE](https://arxiv.org/abs/2107.05720) (2021); Chen et al., [BGE M3](https://arxiv.org/abs/2402.03216) (2024) | Learned sparse retrieval; one model for dense, sparse and multi-vector |
+| | Günther et al., [Late Chunking](https://arxiv.org/abs/2409.04701) (2024); Zhu et al., [LongEmbed](https://arxiv.org/abs/2404.12096) (2024) | Long-context embeddings and chunks that keep document context |
+| | Faysse et al., [ColPali](https://arxiv.org/abs/2407.01449) (2024); Zhai et al., [SigLIP](https://arxiv.org/abs/2303.15343) (2023); Liang et al., [Mind the Gap](https://arxiv.org/abs/2203.02053) (2022) | Visual document retrieval; sigmoid image–text loss; the modality gap |
+| | Enevoldsen et al., [MMTEB](https://arxiv.org/abs/2502.13595) (2025); Su et al., [BRIGHT](https://arxiv.org/abs/2407.12883) (2024) | The multilingual successor to MTEB; reasoning-intensive retrieval |
+| ⭐ | Weller et al., [On the Theoretical Limitations of Embedding-Based Retrieval](https://arxiv.org/abs/2508.21038) (2025) | The capacity limit of single-vector retrieval (LIMIT) |
+| | Morris et al., [Vec2Text: Text Embeddings Reveal (Almost) As Much As Text](https://arxiv.org/abs/2310.06816) (2023) | Embeddings can be inverted: treat them as sensitive |
 
 ## 11. Agents, tools and context engineering
 
@@ -257,6 +275,10 @@ An annotated list of the papers and posts that define modern AI engineering, gro
 | | Kimi Team, [Kimi K2: Open Agentic Intelligence](https://arxiv.org/abs/2507.20534) (2025) | Large-scale agentic data synthesis and RL |
 | | Pan et al., [SWE-Gym](https://arxiv.org/abs/2412.21139) (2024); Wei et al., [SWE-RL](https://arxiv.org/abs/2502.18449) (2025); Jain et al., [R2E-Gym](https://arxiv.org/abs/2504.07164) (2025); Yang et al., [SWE-smith](https://arxiv.org/abs/2504.21798) (2025) | Environments and RL for software agents |
 | | [The Landscape of Agentic Reinforcement Learning for LLMs: A Survey](https://arxiv.org/abs/2509.02547) (2025); Luo et al., [Agent Lightning](https://arxiv.org/abs/2508.03680) (2025) | Agentic RL |
+| | Malewicz et al., [Pregel: A System for Large-Scale Graph Processing](https://research.google/pubs/pregel-a-system-for-large-scale-graph-processing/) (SIGMOD 2010) | The super-step model LangGraph's runtime is based on ([18/04](../18-langchain-and-langgraph/04-langgraph-fundamentals.md)) |
+| | LangChain, [LangChain and LangGraph 1.0](https://blog.langchain.com/langchain-langgraph-1dot0/) (2025) | `create_agent`, middleware and the stable 1.x APIs |
+| | LinkedIn Engineering, [Practical Text-to-SQL for Data Analytics](https://www.linkedin.com/blog/engineering/ai/practical-text-to-sql-for-data-analytics) (2024) | A production multi-agent system on LangGraph ([18/09](../18-langchain-and-langgraph/09-industry-case-studies.md)) |
+| | LangChain, [How Klarna's AI assistant redefined customer support](https://blog.langchain.dev/customers-klarna/) (2025) | Controllable agent architecture and test-driven development at scale |
 
 ## 12. Harness engineering
 

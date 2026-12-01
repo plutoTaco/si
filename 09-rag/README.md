@@ -63,6 +63,8 @@ flowchart LR
 4. [Evaluating RAG](04-evaluating-rag.md): retrieval metrics, faithfulness, answer quality, failure taxonomy, building a golden set
 5. [Knowledge Graphs & Graph-Based Retrieval](05-knowledge-graphs.md): triples and ontologies, RDF vs property graphs, SPARQL and Cypher, building KGs with LLMs, entity resolution, text-to-Cypher, GraphRAG and hybrid graph+vector retrieval, KG embeddings (TransE), when a graph is worth it
 
+The embedding models behind dense retrieval have their own nine-chapter deep dive in [04 · Embedding Models](../04-foundation-models/03-embedding-models.md): how they are trained, compressed, benchmarked, chosen and served, ending with [how embeddings fit into a RAG pipeline](../04-foundation-models/embeddings/09-embeddings-in-rag.md).
+
 ## Hands-on
 
 - [`code/06_rag_from_scratch.py`](../code/06_rag_from_scratch.py): BM25 + vector search + RRF fusion + a grounded prompt, pure Python/NumPy

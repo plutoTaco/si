@@ -52,6 +52,8 @@ Managed Agents goes further than a loop: a session can be given an **outcome** w
 - **Keep your evals framework-independent** so you can switch.
 - **Check the boring things**: tracing support, async and streaming, how state is persisted, how upgrades break you.
 
+For a complete walkthrough of one stack (LangChain, LangGraph, Deep Agents and LangSmith), including industry case studies and when to skip the framework, see [module 18](../18-langchain-and-langgraph/).
+
 ## 4. Protocols
 
 ```mermaid

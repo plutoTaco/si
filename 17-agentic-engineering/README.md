@@ -43,6 +43,8 @@ flowchart TB
 11. [Frameworks, Protocols & Platforms](11-frameworks-protocols-and-platforms.md): build-vs-buy layers, Claude's four ways to build, vendor SDKs and open frameworks, MCP, A2A, AG-UI, Agent Skills, AGENTS.md, and how to choose
 12. [Becoming a World-Class Agentic Engineer](12-becoming-world-class.md): the skills matrix, a 12-week roadmap, ten projects from tiny to capstone, daily habits, and how to stay current
 
+Next: [18 · LangChain & LangGraph](../18-langchain-and-langgraph/) applies all of this with the most widely used open-source agent stack, and shows how companies build production systems with it.
+
 ## Learning path
 
 ```mermaid
